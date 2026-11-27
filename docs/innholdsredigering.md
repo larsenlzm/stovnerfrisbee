@@ -1,6 +1,6 @@
 # Redigere arrangementer og styret i regnearket
 
-Arrangementer og styret på nettsiden hentes fra Google-regnearket **Stovner Frisbee – nettsideinnhold**. Del 1 er for redaktører. Del 2 er for admin og beskriver oppsettet.
+Arrangementer og styret på nettsiden hentes fra Google-regnearket **Stovner Frisbee – nettsideinnhold**, som ligger i Drive-mappen **stovnerfrisbee.no admin** sammen med bildemappen **Nettside – styrebilder**. Del 1 er for redaktører. Del 2 er for admin og beskriver oppsettet.
 
 ## Del 1: For redaktører
 
@@ -122,8 +122,7 @@ Nettsiden leser det private arket med en tjenestekonto.
 
 ### 2. Del med tjenestekontoen
 
-- Del regnearket med tjenestekontoens e-post som **Leser**.
-- Del Drive-mappen **Nettside – styrebilder** med den samme e-posten som **Leser**.
+Del mappen **stovnerfrisbee.no admin** med tjenestekontoens e-post som **Leser**. Da får den tilgang til både regnearket og bildemappen.
 
 ### 3. Miljøvariabler
 
@@ -157,17 +156,17 @@ Hooken svarer OK så snart bygget er startet, også hvis bygget feiler etterpå 
 
 `hourlyCheck` rydder opp i rader der godkjenningen ikke stemmer med innholdet.
 
-### 6. Del arket og bildemappen
+### 6. Del mappen
 
-Del arket med godkjennerne (`td@stovnerfrisbee.no`; `admin@` er eier) og redaktørene som **Redigerer**. Godkjennerne må være delt med **før** du kjører `setup()`, ellers kan beskyttelsene feile.
+Del mappen **stovnerfrisbee.no admin** med godkjennerne (`td@stovnerfrisbee.no`; `admin@` er eier) og redaktørene som **Redigerer**. Da kan de både redigere arket og laste opp bilder. Godkjennerne må være delt med **før** du kjører `setup()`, ellers kan beskyttelsene feile.
 
-Del også bildemappen **Nettside – styrebilder** med redaktørene og godkjennerne som **Redigerer**, slik at de kan laste opp bilder.
+Mappen skal ligge i admin-kontoens Min disk, ikke i klubbens delte disk: der ville alle medlemmer av disken fått redigeringstilgang til arket og skriptet.
 
 Redaktørene kan bruke private Gmail-kontoer. Godkjenning avhenger ikke av hvem som redigerer, bare av at kolonnene er beskyttet. Arket skal ikke deles offentlig.
 
 ### Bytte godkjennere
 
-1. Del arket med den nye personen som **Redigerer** (og mappen med bilder). Gjør dette først.
+1. Del mappen **stovnerfrisbee.no admin** med den nye personen som **Redigerer**. Gjør dette først.
 2. Endre `CONFIG.approvers` øverst i `Code.gs` (og i `apps-script/Code.gs` i repoet).
 3. Lim koden inn på nytt i Apps Script.
 4. Kjør `setup()` på nytt, slik at beskyttelsene oppdateres.
