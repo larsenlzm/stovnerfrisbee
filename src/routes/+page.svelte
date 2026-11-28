@@ -1,11 +1,13 @@
 <script lang="ts">
 	import EventCard from '$lib/components/EventCard.svelte';
-	import { events } from '$lib/data/content';
+	import { events, closedCourse } from '$lib/data/content';
 	import { liveEvent, osloToday } from '$lib/events/live';
 
 	const today = osloToday();
 	const current = liveEvent(events, today);
 	const live = current?.event;
+	// Vinterstengt o.l. vises i samme stripe når ingen turnering har forrang
+	const closed = current ? undefined : closedCourse(today);
 	// Det som vises i stripen, hopper «Neste arrangement» over
 	const upcomingEvents = events.filter(e => (!e.endDate || e.endDate >= today) && e !== live);
 	const nextEvent = upcomingEvents[0];
@@ -75,6 +77,20 @@
 			{:else}
 				<a href={live.link} data-track="frontpage-live" class="shrink-0 text-sm font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {live.title}</span> <span aria-hidden="true">→</span></a>
 			{/if}
+		</div>
+	</div>
+{:else if closed?.closed}
+	<div class="border-b border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
+		<div class="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-3 text-[15px] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+			<p class="text-[var(--color-text)]">
+				<span class="mr-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-text)]">
+					<span class="h-2 w-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
+					Vinterstengt
+				</span>
+				<span class="font-semibold">{closed.name}</span>.
+				<span class="text-[var(--color-muted)]">{closed.closed.text}</span>
+			</p>
+			<a href="/banene" data-track="frontpage-closed" class="shrink-0 text-sm font-semibold text-[var(--color-primary)] hover:underline">Se banene <span aria-hidden="true">→</span></a>
 		</div>
 	</div>
 {/if}

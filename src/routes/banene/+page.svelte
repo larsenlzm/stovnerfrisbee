@@ -37,6 +37,7 @@
 	<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
 		{#each courses as course}
 			{@const status = liveEventAt(events, course.eventCourse ?? course.name, today)}
+			{@const closed = 'closed' in course && course.closed && today >= course.closed.from ? course.closed : undefined}
 			<div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-8">
 				<!-- Header -->
 				<div class="mb-1 flex items-start justify-between gap-4">
@@ -78,8 +79,13 @@
 
 				<!-- Status: arrangement på banen i dag eller i morgen, samme regler som «Pågår nå»-stripen på forsiden -->
 				<div data-event={status?.event.title} class="mb-4 flex items-start gap-2 text-sm">
-					<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {status ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-primary)]'}" aria-hidden="true"></span>
-					{#if status}
+					<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {status || closed ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-primary)]'}" aria-hidden="true"></span>
+					{#if closed}
+						<p class="text-[var(--color-text)]">
+							<span class="font-semibold">Vinterstengt.</span>
+							<span class="text-[var(--color-muted)]">{closed.text}</span>
+						</p>
+					{:else if status}
 						<p class="text-[var(--color-text)]">
 							<span class="font-semibold">{status.when === 'today' ? 'I dag' : 'I morgen'}: {status.event.title}.</span>
 							<span class="text-[var(--color-muted)]">Banen kan være stengt for andre spillere.</span>

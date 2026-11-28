@@ -24,7 +24,12 @@ export const courses = [
 			'T-bane linje 5 til Rommen, ca. 6 minutter å gå til banen.',
 			'Med bil: parker ved Rommen skole og kultursenter, Karen Platous vei 31. Sjekk skiltingen og følg parkeringsreglene der.'
 		],
-		coords: { lat: 59.967007, lng: 10.915872 }
+		coords: { lat: 59.967007, lng: 10.915872 },
+		// Vinterstengt fra og med `from` (YYYY-MM-DD). Fjern blokken når kurvene er oppe igjen.
+		closed: {
+			from: '2026-11-29',
+			text: 'Kurvene er tatt ned for vinteren. Vi åpner igjen i slutten av mars.'
+		}
 	},
 	{
 		name: 'Forsheimer DiscgolfPark 2023',
@@ -48,6 +53,11 @@ export const courses = [
 		coords: { lat: 59.957847, lng: 10.9149 }
 	}
 ];
+
+// Banen som er stengt i dag, hvis noen (vises på forsiden og banekortet)
+export function closedCourse(today: string) {
+	return courses.find((c) => 'closed' in c && c.closed && today >= c.closed.from);
+}
 
 export const events = [
 	{
