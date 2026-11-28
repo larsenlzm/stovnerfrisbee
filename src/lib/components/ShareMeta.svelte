@@ -3,7 +3,7 @@
 
 	// Forhåndsvisning når en side deles på Facebook, Messenger o.l. (Open Graph).
 	// Bildet må være en absolutt adresse; vi bruker hoveddomenet så delingene samles der.
-	const SITE = 'https://stovnerfrisbee.no';
+	const SITE = 'https://www.stovnerfrisbee.no';
 	const DEFAULT_IMAGE = '/forside/share.jpg';
 
 	interface Props {
