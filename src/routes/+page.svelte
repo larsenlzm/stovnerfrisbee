@@ -1,5 +1,6 @@
 <script lang="ts">
 	import EventCard from '$lib/components/EventCard.svelte';
+	import ShareMeta from '$lib/components/ShareMeta.svelte';
 	import { events, closedCourse } from '$lib/data/content';
 	import { liveEvent, osloToday } from '$lib/events/live';
 
@@ -58,6 +59,8 @@
 		}
 	})}</script>`}
 </svelte:head>
+
+<ShareMeta title="Stovner Frisbeeklubb" description="En discgolfperle nord i Groruddalen siden 1985." />
 
 <!-- Pågår nå / I morgen: dagen før og de dagene en turnering bruker en av klubbens baner -->
 {#if current && live}
