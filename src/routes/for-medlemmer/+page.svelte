@@ -66,6 +66,14 @@
 				</p>
 			</Disclosure>
 
+			<Disclosure id="innetrening" title="Innetrening i vinter" teaser="Fredager 16:30–18:30 på Rommen skole">
+				<p class="leading-relaxed text-[var(--color-muted)]">
+					Om vinteren trener vi inne på Rommen skole hver fredag fra 16:30 til 18:30, fram til sesongstart. Treningen
+					er mest egentrening, med god plass til det sosiale. Det krever at noen fra styret kan stille, så blir en
+					trening avlyst, gir vi beskjed.
+				</p>
+			</Disclosure>
+
 			<Disclosure id="utstyr" title="Lån utstyr" teaser="Verktøy, stoler, telt, TechDisc og mer">
 				<p class="leading-relaxed text-[var(--color-muted)]">
 					Klubben har blant annet verktøy, stoler, telt og TechDisc som medlemmer kan låne. Spør noen i

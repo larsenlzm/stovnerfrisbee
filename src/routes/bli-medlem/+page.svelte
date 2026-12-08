@@ -77,6 +77,7 @@
 					{ title: 'Delta i turneringer', desc: 'Vi arrangerer ligaspill, turnerninger og lavterskel arrangementer.' },
 					{ title: 'Støtt banene', desc: 'Medlemskontingenten går direkte til vedlikehold og utvikling av banene våre.' },
 					{ title: 'Fellesskap', desc: 'Bli en del av oss — et godt miljø med discgolfentusiaster i Groruddalen.' },
+					{ title: 'Innetrening i vinter', desc: 'Hver fredag fra 16:30 til 18:30 på Rommen skole, fram til sesongstart.', href: '/for-medlemmer#innetrening', linkText: 'Les mer om innetreningen' },
 					{ title: 'Reisestøtte til turneringer', desc: 'Skal du spille din første norgescup, NM eller turnering i utlandet, kan du søke styret om støtte. Klubben har også støtte for deg som ellers ikke har råd til å reise.', href: '/for-medlemmer#reisestotte', linkText: 'Les mer om reisestøtte' },
 					{ title: 'Klubbtur og klubbmesterskap', desc: 'Bli med på ekslusiv klubbtur og klubbmesterskap kun for medlemmer.' },
 					{ title: 'Påvirkning', desc: 'Som medlem har du stemmerett på årsmøtet og kan bidra til å forme klubbens fremtid.' },
