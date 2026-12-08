@@ -66,11 +66,10 @@
 				</p>
 			</Disclosure>
 
-			<Disclosure id="innetrening" title="Innetrening i vinter" teaser="Fredager 16:30–18:30 på Rommen skole">
+			<Disclosure id="innetrening" title="Innetrening om vinteren" teaser="Påmelding i Spond">
 				<p class="leading-relaxed text-[var(--color-muted)]">
-					Om vinteren trener vi inne på Rommen skole hver fredag fra 16:30 til 18:30, fram til sesongstart. Treningen
-					er mest egentrening, med god plass til det sosiale. Det krever at noen fra styret kan stille, så blir en
-					trening avlyst, gir vi beskjed.
+					Om vinteren har vi innetrening fram til sesongstart. Treningen er mest egentrening, med god plass til det
+					sosiale. Tid, sted og påmelding legges ut i Spond.
 				</p>
 			</Disclosure>
 
