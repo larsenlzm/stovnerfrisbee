@@ -23,6 +23,7 @@
 
 <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
 	<div class="max-w-3xl">
+		<a href="/bli-medlem" data-track="for-medlemmer-top" class="mb-10 inline-block text-sm font-medium text-[var(--color-primary)] hover:underline">Ikke medlem ennå? Bli medlem →</a>
 		<div class="border-t border-[var(--color-border)]">
 			<Disclosure id="reisestotte" title="Reisestøtte" teaser="Opptil 3 000 kr til din første store turnering">
 				<p class="leading-relaxed text-[var(--color-muted)]">
@@ -92,6 +93,18 @@
 					februar, og innkallingen kommer i desember.
 				</p>
 			</Disclosure>
+		</div>
+
+		<div class="mt-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+			<h2 class="mb-2 font-semibold text-[var(--color-text)]">Vil du bli med?</h2>
+			<p class="mb-4 text-sm text-[var(--color-muted)]">Se priser og meld deg inn via Spond.</p>
+			<a
+				href="/bli-medlem"
+				data-track="for-medlemmer-bottom"
+				class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-dark)]"
+			>
+				Bli medlem
+			</a>
 		</div>
 
 		<p class="mt-10 leading-relaxed text-[var(--color-muted)]">
