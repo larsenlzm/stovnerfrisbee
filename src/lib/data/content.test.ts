@@ -18,7 +18,7 @@ describe('content snapshots', () => {
 			name: 'Herman Walther',
 			role: 'Leder',
 			email: 'herman@stovnerfrisbee.no',
-			image: '/mansverk.jpg'
+			image: '/styret/rabb0462.jpg'
 		});
 	});
 	it('snapshot files back the exports', () => {
