@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ShareMeta from './ShareMeta.svelte';
+
 	interface Props {
 		eyebrow: string;
 		title: string;
@@ -12,6 +14,8 @@
 
 	let { eyebrow, title, subtitle, image, alt, position = 'object-center', backHref, backLabel }: Props = $props();
 </script>
+
+<ShareMeta title={`${title} · Stovner Frisbeeklubb`} description={subtitle} {image} {alt} />
 
 <header class="mx-auto max-w-6xl px-4 pt-3">
 	{#if backHref}
