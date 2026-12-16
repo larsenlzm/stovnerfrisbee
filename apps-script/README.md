@@ -2,7 +2,7 @@
 
 `Code.gs` er Apps Script-koden som ligger i regnearket «Stovner Frisbee – nettsideinnhold». Den er ikke en del av nettsidebygget; filen ligger her for versjonskontroll.
 
-Skriptet kopierer godkjente rader fra arbeidsfanene (`Arrangementer`, `Styret`) til de beskyttede fanene `Publisert – arrangementer` og `Publisert – styret`, som er det eneste nettsiden leser. Det setter ID på nye rader, varsler godkjennerne på e-post når noe venter, fjerner godkjenningen når en godkjent rad endres, og starter et nytt bygg via deploy-hooken.
+Skriptet kopierer godkjente rader fra arbeidsfanene (`Arrangementer`, `Styret`) til de beskyttede fanene `Publisert – arrangementer` og `Publisert – styret`, som er det eneste nettsiden leser. Det setter ID på nye rader, varsler godkjennerne på e-post når noe venter (ikke når en godkjenner selv har gjort endringen), fjerner godkjenningen når en godkjent rad endres, og starter et nytt bygg via deploy-hooken.
 
 ## Installering
 
@@ -24,7 +24,7 @@ Kjør i arket etter `setup()`. Bruk en testrad, og rydd opp etterpå.
 | 2 | Godkjent, Status ≠ `✅` | Kryss av Godkjent på en ufullstendig rad → krysset fjernes, toast «Kan ikke godkjennes: Mangler …». Publisert-fanen er uendret. |
 | 3 | Godkjent, Status = `✅`, Fjern ikke krysset | Kryss av Godkjent på en gyldig rad → raden finnes i Publisert-fanen (kolonnene i riktig rekkefølge, `Publisert av` = e-post eller `ukjent`, `Publisert tidspunkt` = nå), Publisering = `Publisert dd.mm.yyyy HH:mm`, Hash er fylt, nettsiden bygges (eller toast om manglende/feilende deploy-hook). Godkjenn samme rad på nytt etter en endring → raden oppdateres, ikke dupliseres. |
 | 4 | Godkjent, Fjern krysset | Kryss av Fjern (→ «Endret – venter på godkjenning»), så Godkjent → raden er slettet fra Publisert-fanen, Publisering = `Fjernet fra nettsiden dd.mm.yyyy`, deploy-hook kalt. |
-| 5 | Innhold endret på publisert rad | Endre tittelen på en publisert rad → Godkjent fjernes, Publisering = `Endret – venter på godkjenning`, godkjennerne får e-post. Publisert-fanen har fortsatt gammel versjon. Endre igjen innen 30 min → ingen ny e-post. |
+| 5 | Innhold endret på publisert rad | Endre tittelen på en publisert rad → Godkjent fjernes, Publisering = `Endret – venter på godkjenning`, godkjennerne får e-post. Publisert-fanen har fortsatt gammel versjon. Endre igjen innen 30 min → ingen ny e-post. Gjør samme endring som godkjenner (admin@ eller td@) → ingen e-post. |
 | 6 | Innhold endret, aldri publisert | Fyll ut en ny rad → Publisering = `Venter på godkjenning`, godkjennerne får én e-post (ikke én per celle). |
 | 7 | Flerradsliming | Lim inn to rader innhold samtidig → begge får ID og «Venter på godkjenning». Lim inn avkrysset Godkjent i to gyldige rader → begge publiseres, deploy-hook kalles én gang. |
 | 8 | Godkjenner fjerner kryss manuelt | Fjern krysset i Godkjent på en publisert rad → ingenting skjer; raden står fortsatt i Publisert-fanen. |

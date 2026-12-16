@@ -154,6 +154,8 @@ function onEditInstalled(e) {
   SpreadsheetApp.flush(); // sørg for at Status-formelen er regnet ut på nytt
   // Settes til true så snart en Publisert-fane faktisk er endret, også om noe feiler etterpå.
   var state = { deployNeeded: false };
+  // Godkjennernes egne endringer varsles ikke. Brukes bare til e-post, aldri til godkjenning.
+  var notify = !editorIsApprover_(ss);
 
   for (var row = firstRow; row <= lastRow; row++) {
     var values = readRow_(sheet, row);
@@ -178,7 +180,7 @@ function onEditInstalled(e) {
       }
     } else if (contentEdited) {
       try {
-        contentChanged_(ss, sheet, row, values, cols);
+        contentChanged_(ss, sheet, row, values, cols, notify);
       } catch (err) {
         ss.toast('Feil ved behandling av rad ' + row + ': ' + err.message, tabName, 15);
       }
@@ -240,21 +242,21 @@ function approveRow_(ss, sheet, row, values, cols, state) {
   ss.toast(publisering + ': ' + rowLabel_(values, cols), tabName, 5);
 }
 
-function contentChanged_(ss, sheet, row, values, cols) {
+function contentChanged_(ss, sheet, row, values, cols, notify) {
   var stored = cellString_(values, cols.hash);
   if (stored) {
     if (stored === computeHash_(values, cols)) return; // innholdet er som godkjent
-    markChanged_(ss, sheet, row, values, cols);
+    markChanged_(ss, sheet, row, values, cols, notify);
   } else {
     sheet.getRange(row, cols.publisering).setValue('Venter på godkjenning');
-    notifyApprovers_(ss, sheet, row, values, cols);
+    if (notify) notifyApprovers_(ss, sheet, row, values, cols);
   }
 }
 
-function markChanged_(ss, sheet, row, values, cols) {
+function markChanged_(ss, sheet, row, values, cols, notify) {
   sheet.getRange(row, cols.godkjent).setValue(false);
   sheet.getRange(row, cols.publisering).setValue('Endret – venter på godkjenning');
-  notifyApprovers_(ss, sheet, row, values, cols);
+  if (notify) notifyApprovers_(ss, sheet, row, values, cols);
 }
 
 // ---------------------------------------------------------------------------
@@ -379,7 +381,7 @@ function hourlyCheckTab_(ss, tabName) {
         notifyApprovers_(ss, sheet, row, values, cols);
       }
     } else if (stored !== hash) {
-      markChanged_(ss, sheet, row, values, cols);
+      markChanged_(ss, sheet, row, values, cols, true);
     }
   });
 }
@@ -403,6 +405,19 @@ function callDeployHook_(ss) {
   } catch (err) {
     ss.toast('Godkjent, men bygging av nettsiden feilet: ' + err.message, 'Deploy', 15);
   }
+}
+
+/**
+ * Er den som redigerer en godkjenner (eller eieren)? Google oppgir bare e-posten til
+ * brukere i samme Workspace-domene som eieren; private Gmail-kontoer gir tom streng og
+ * regnes som redaktører. Brukes kun til å slippe unødvendig e-post.
+ */
+function editorIsApprover_(ss) {
+  var email = '';
+  try { email = Session.getActiveUser().getEmail(); } catch (err) { email = ''; }
+  if (!email) return false;
+  email = email.toLowerCase();
+  return protectionEditors_(ss).some(function (a) { return a.toLowerCase() === email; });
 }
 
 function notifyApprovers_(ss, sheet, row, values, cols) {
