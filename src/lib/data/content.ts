@@ -21,7 +21,7 @@ export const courses = [
 		amenities: { dogs: true, cart: true, stroller: true, restrooms: false, water: false },
 		udiscLink: 'https://udisc.com/courses/stovner-discgolfpark-iohl',
 		beginners: [
-			'Kort layout med ni av de korteste hullene, laget for nybegynnere',
+			'Kort layout med ni av de korteste hullene, laget for nybegynnere.',
 			'Treningsområde med driving range finnes ved klubbhuset ved hull 2.'
 		],
 		directions: [
