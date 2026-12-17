@@ -1,0 +1,53 @@
+kind: dgscene-tournament
+title: Tråkke ned Forsheimer 2027
+slug: trakke-ned-forsheimer-2027
+course: Forsheimer DiskGolfPark
+
+dates:
+  start: 2027-04-17
+  schedule:
+    - { date: 2027-04-17, time: "09:30–12:00", label: "Runde 1", start: golfstart }
+    - { date: 2027-04-17, time: "13:00–16:00", label: "Runde 2", start: golfstart }
+
+format:
+  rounds: 2
+  start: golfstart
+  players: singles
+
+pdga:
+  sanctioned: false
+
+divisions:
+  - { code: MPO, fee: 100 }
+  - { code: FPO, fee: 100 }
+  - { code: MA3, fee: 100 }
+  - { code: FA3, fee: 100 }
+  - { code: MA4, fee: 100 }
+  - { code: FA4, fee: 100 }
+  - { code: MJ15, fee: 50 }
+
+registration:
+  where: dgscene
+
+staff:
+  - { name: Henrik Broum, role: TD }
+  - { name: Elias Sagmo Larsen, role: Datamann }
+
+prizes: "Premie til førsteplass i hver divisjon, CTP og ace pot"
+extras:
+  - "Lavterskel, for alle nivåer"
+  - "Innsamling: inntektene går til Forsheimer DiskGolfPark"
+  - "Oppmøte og spillermøte 09:00, første kast 09:30"
+  - "T-bane 5 til Rommen eller Stovner, ca. 10 min gange. Begrenset parkering."
+
+links:
+  dgscene: https://dgscene.com/ForsheimerSeasonOpener27
+  udisc:
+  flyer: ~/flyer-trakke-ned-forsheimer/trakke-ned-forsheimer-2027.svg
+
+sheet:
+  category: [Turnering]
+  link_text: Mer info på DGScene
+
+texts:
+  sheet: Sesongåpning på Forsheimer – lavterskel turnering for alle nivåer, ikke PDGA. Inntektene går til banen.

@@ -1,0 +1,24 @@
+kind: udisc-event
+title: Klubbmesterskap 2027
+slug: klubbmesterskap-2027
+course: Stovner Discgolfpark   # som i 2026, bekreft
+
+dates:
+  start: 2027-09-25            # lørdag
+
+format:
+  rounds: 2                    # som i 2026, bekreft
+
+registration:
+  where: udisc
+
+links:
+  udisc:                       # mangler – UDisc-eventet er ikke laget ennå
+  previous: https://udisc.com/events/klubbmesterskap-stovner-frisbeeklubb-2026-vv8hhl/about
+
+sheet:
+  category: [Turnering]
+  link_text: Mer info på UDisc
+
+texts:
+  sheet: Stovner Frisbeeklubbs klubbmesterskap – 2 runder på hjemmebanen, åpent for alle divisjoner.

@@ -1,0 +1,58 @@
+kind: dgscene-tournament
+title: Åpningsturnering Stovner 2027
+slug: apningsturnering-stovner-2027
+course: Stovner Discgolfpark
+
+dates:
+  start: 2027-04-24
+  schedule:
+    - { date: 2027-04-24, time: "09:00", label: "Runde 1", start: golfstart }
+    - { date: 2027-04-24, time: "13:00–16:00", label: "Runde 2", start: golfstart }
+
+format:
+  rounds: 2
+  start: golfstart
+  players: singles
+
+pdga:
+  sanctioned: true
+  tier: C
+
+divisions:
+  - { code: MPO, fee: 300 }
+  - { code: FPO, fee: 300 }
+  - { code: MA40, fee: 300 }
+  - { code: FA40, fee: 300 }
+  - { code: MA3, fee: 300 }
+  - { code: FA3, fee: 300 }
+  - { code: MA4, fee: 300 }
+  - { code: FA4, fee: 300 }
+  - { code: MJ18, fee: 100 }
+  - { code: FJ18, fee: 100 }
+
+registration:
+  where: dgscene
+  closes: 2027-04-24T02:00
+  limit: 90
+  refund: "Full tilbakebetaling minus administreringsgebyr ved avbestilling før 10. april. Ingen refusjon etter det."
+
+staff:
+  - { name: Henrik Broum, role: TD }
+  - { name: Elias Sagmo Larsen, role: Datamann }
+
+prizes: "Premiering i alle klasser"
+extras:
+  - "Overskuddet går til premiering under Norgescupen på Stovner senere i 2027"
+  - "T-bane 5 til Rommen, ca. 6 min å gå"
+
+links:
+  dgscene: https://www.discgolfscene.com/tournament/Apningsturnering_Stovner_2027
+  udisc:
+  flyer: ~/flyer-apningsturnering-stovner/apningsturnering-stovner-2027.svg
+
+sheet:
+  category: [Turnering, PDGA]
+  link_text: Mer info på DGScene
+
+texts:
+  sheet: Vi sparker i gang turneringssesongen på Stovner! PDGA C-tier med to runder shotgun-start og premiering i alle klasser. Overskuddet går til Norgescupen på Stovner.
