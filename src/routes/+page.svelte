@@ -75,7 +75,9 @@
 				<span class="font-semibold">{live.title}</span> på {live.course} {current.when === 'today' ? 'i dag' : 'i morgen'}.
 				<span class="text-[var(--color-muted)]">Banen kan være stengt for andre spillere under arrangementet.</span>
 			</p>
-			{#if live.link.startsWith('http')}
+			{#if !live.link}
+				<!-- Ingen lenke ennå: ingen «Mer info» -->
+			{:else if live.link.startsWith('http')}
 				<a href={live.link} target="_blank" rel="noopener noreferrer" data-track="frontpage-live" class="shrink-0 text-sm font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {live.title} (åpnes i ny fane)</span> <span aria-hidden="true">↗</span></a>
 			{:else}
 				<a href={live.link} data-track="frontpage-live" class="shrink-0 text-sm font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {live.title}</span> <span aria-hidden="true">→</span></a>
@@ -155,7 +157,9 @@
 						<p class="mt-1 text-[15px] text-[var(--color-muted)]">{nextEvent.course}</p>
 					{/if}
 					<div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[var(--color-primary)]">
-						{#if nextEvent.link.startsWith('http')}
+						{#if !nextEvent.link}
+							<span class="font-normal text-[var(--color-muted)]">Mer info kommer</span>
+						{:else if nextEvent.link.startsWith('http')}
 							<a href={nextEvent.link} target="_blank" rel="noopener noreferrer" class="hover:underline">{nextEvent.linkText} ↗</a>
 						{:else}
 							<a href={nextEvent.link} class="hover:underline">{nextEvent.linkText} →</a>

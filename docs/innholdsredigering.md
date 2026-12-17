@@ -28,8 +28,8 @@ Arrangementer og styret på nettsiden hentes fra Google-regnearket **Stovner Fri
 | Datotekst | Dato eller Startdato/Sluttdato | Fritekst som vises på siden, for eksempel «Hver tirsdag kl. 18». Tom: siden lager teksten fra datoene |
 | Bane | Nei | Må være nøyaktig «Stovner Discgolfpark» eller «Forsheimer DiskGolfPark» (nedtrekk; annen tekst godtas, men gir ingen banestatus). Brukes til status på /banene og forsiden. For at en ukentlig liga skal vises som «spilles i dag», må Kategori inneholde «Ukentlig», og Ukedag, Startdato, Sluttdato og Bane må være satt |
 | Beskrivelse | Ja | Kort tekst om arrangementet |
-| Lenke | Ja | Må starte med `https://` eller `/` |
-| Lenketekst | Ja | Teksten på knappen, for eksempel «Meld deg på» |
+| Lenke | Nei | Må starte med `https://` eller `/`. Tom: siden viser «Mer info kommer» til lenken er klar |
+| Lenketekst | Når Lenke er fylt ut | Teksten på knappen, for eksempel «Meld deg på» |
 | Kategori | Ja | Nedtrekk: Ukentlig, Liga, Turnering, PDGA, DOUBLES. Du kan velge flere |
 | Resultatlenke | Nei | Hvis satt: må starte med `https://` eller `/` |
 | Fjern | Nei | Se «Fjerne noe» |
@@ -72,9 +72,8 @@ Status viser den første feilen i raden. Rett opp feilen, så skifter den til `�
 | `Mangler dato` | Fyll ut Startdato, Sluttdato eller Datotekst |
 | `Sluttdato før startdato` | Rett datoene |
 | `Mangler beskrivelse` | Fyll ut Beskrivelse |
-| `Mangler lenke` | Fyll ut Lenke |
 | `Lenken må starte med https:// eller /` | Rett Lenke |
-| `Mangler lenketekst` | Fyll ut Lenketekst |
+| `Mangler lenketekst` | Fyll ut Lenketekst, eller tøm Lenke |
 | `Mangler kategori` | Velg Kategori |
 | `Resultatlenken må starte med https:// eller /` | Rett Resultatlenke eller tøm den |
 | `Mangler rekkefølge` | Skriv et tall i Rekkefølge |

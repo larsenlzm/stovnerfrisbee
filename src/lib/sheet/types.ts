@@ -8,8 +8,8 @@ export type SiteEvent = {
 	weekday?: number;
 	course?: string;
 	description: string;
-	link: string;
-	linkText: string;
+	link?: string;
+	linkText?: string;
 	category: string;
 	resultsLink?: string;
 };

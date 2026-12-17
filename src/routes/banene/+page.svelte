@@ -89,7 +89,9 @@
 						<p class="text-[var(--color-text)]">
 							<span class="font-semibold">{status.when === 'today' ? 'I dag' : 'I morgen'}: {status.event.title}.</span>
 							<span class="text-[var(--color-muted)]">Banen kan være stengt for andre spillere.</span>
-							{#if status.event.link.startsWith('http')}
+							{#if !status.event.link}
+								<!-- Ingen lenke ennå: ingen «Mer info» -->
+							{:else if status.event.link.startsWith('http')}
 								<a href={status.event.link} target="_blank" rel="noopener noreferrer" data-track="banene-status" class="font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {status.event.title} (åpnes i ny fane)</span> <span aria-hidden="true">↗</span></a>
 							{:else}
 								<a href={status.event.link} data-track="banene-status" class="font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {status.event.title}</span> <span aria-hidden="true">→</span></a>

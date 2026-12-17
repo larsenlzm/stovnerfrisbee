@@ -125,9 +125,9 @@ export function parseEvents(rows: Cell[][]): { items: SiteEvent[]; warnings: str
 		else if (!startDate && !endDate && !dateText) problem = 'Mangler dato';
 		else if (startDate && endDate && endDate < startDate) problem = 'Sluttdato før startdato';
 		else if (!get('Beskrivelse')) problem = 'Mangler beskrivelse';
-		else if (!link) problem = 'Mangler lenke';
-		else if (!okLink(link)) problem = 'Lenken må starte med https:// eller /';
-		else if (!get('Lenketekst')) problem = 'Mangler lenketekst';
+		// Lenke er valgfri: uten lenke viser siden «Mer info kommer».
+		else if (link && !okLink(link)) problem = 'Lenken må starte med https:// eller /';
+		else if (link && !get('Lenketekst')) problem = 'Mangler lenketekst';
 		else if (!get('Kategori')) problem = 'Mangler kategori';
 		else if (resultsLink && !okLink(resultsLink)) problem = 'Resultatlenken må starte med https:// eller /';
 		if (problem) {
@@ -146,8 +146,7 @@ export function parseEvents(rows: Cell[][]): { items: SiteEvent[]; warnings: str
 			...(weekday !== undefined ? { weekday } : {}),
 			...(course ? { course } : {}),
 			description: get('Beskrivelse'),
-			link,
-			linkText: get('Lenketekst'),
+			...(link ? { link, linkText: get('Lenketekst') } : {}),
 			category: get('Kategori'),
 			...(resultsLink ? { resultsLink } : {})
 		};

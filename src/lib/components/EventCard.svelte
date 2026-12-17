@@ -3,8 +3,8 @@
 		title: string;
 		date: string;
 		description: string;
-		link: string;
-		linkText: string;
+		link?: string;
+		linkText?: string;
 		category: string;
 		ended?: boolean;
 		resultsLink?: string;
@@ -21,7 +21,7 @@
 	};
 
 	// Interne lenker åpnes i samme fane og får ikke pil for ekstern side
-	const external = $derived(link.startsWith('http'));
+	const external = $derived(link?.startsWith('http') ?? false);
 
 	const tags = $derived(category.split(',').map(t => t.trim()).filter(Boolean));
 
@@ -57,19 +57,23 @@
 		{/if}
 	</div>
 	<div class="flex flex-wrap items-center gap-3">
-		<a  href={link}
-			target={external ? '_blank' : undefined}
-			rel={external ? 'noopener noreferrer' : undefined}
-			class="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-dark)] transition-colors"
-		>
-			{linkText}
-			{#if external}
-				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-					<path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-				</svg>
-			{:else}
-				<span aria-hidden="true">→</span>
-			{/if}
-		</a>
+		{#if link}
+			<a  href={link}
+				target={external ? '_blank' : undefined}
+				rel={external ? 'noopener noreferrer' : undefined}
+				class="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-dark)] transition-colors"
+			>
+				{linkText}
+				{#if external}
+					<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+						<path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				{:else}
+					<span aria-hidden="true">→</span>
+				{/if}
+			</a>
+		{:else if !ended}
+			<span class="text-sm text-[var(--color-muted)]">Mer info kommer</span>
+		{/if}
 	</div>
 </div>

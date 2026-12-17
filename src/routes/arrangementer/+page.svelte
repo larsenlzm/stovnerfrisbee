@@ -35,7 +35,7 @@
 				"name": "Stovner Frisbeeklubb",
 				"url": "https://stovnerfrisbee.no"
 			},
-			"url": e.link
+			...(e.link ? { "url": e.link } : {})
 		}))
 	};
 </script>

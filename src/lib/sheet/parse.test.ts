@@ -127,7 +127,6 @@ describe('parseEvents', () => {
 		[{ Startdato: '30.05.2026', Sluttdato: '', Datotekst: '' }, 'Mangler dato'],
 		[{ Startdato: '2026-05-31', Sluttdato: '2026-05-30' }, 'Sluttdato før startdato'],
 		[{ Beskrivelse: '' }, 'Mangler beskrivelse'],
-		[{ Lenke: '' }, 'Mangler lenke'],
 		[{ Lenke: 'http://x.no' }, 'Lenken må starte med https:// eller /'],
 		[{ Lenketekst: '' }, 'Mangler lenketekst'],
 		[{ Kategori: '' }, 'Mangler kategori'],
@@ -136,6 +135,13 @@ describe('parseEvents', () => {
 		const { items, warnings } = parseEvents([eventHeader, ev(over)]);
 		expect(items).toEqual([]);
 		expect(warnings).toEqual([`${TAB} rad 2 (${over.Tittel ?? 'Stovner Open 2026'}): ${msg}`]);
+	});
+	it('accepts a row without link and drops the link text', () => {
+		const { items, warnings } = parseEvents([eventHeader, ev({ Lenke: '', Lenketekst: 'Meld deg på' })]);
+		expect(warnings).toEqual([]);
+		expect(items).toHaveLength(1);
+		expect(items[0]).not.toHaveProperty('link');
+		expect(items[0]).not.toHaveProperty('linkText');
 	});
 	it('accepts relative links', () => {
 		const { items } = parseEvents([eventHeader, ev({ Lenke: '/om', Resultatlenke: '/res' })]);
@@ -161,7 +167,7 @@ describe('parseEvents', () => {
 
 describe('sortEvents', () => {
 	const e = (title: string, startDate?: string): SiteEvent => ({
-		title, date: '', ...(startDate ? { startDate } : {}), description: '', link: '', linkText: '', category: ''
+		title, date: '', ...(startDate ? { startDate } : {}), description: '', category: ''
 	});
 	it('puts undated first (stable), then ascending', () => {
 		const out = sortEvents([e('c', '2026-05-30'), e('a'), e('d', '2026-04-29'), e('b')]);
