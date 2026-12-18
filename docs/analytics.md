@@ -51,7 +51,21 @@ Merking i markup:
 
 Nye lenker spores automatisk (eksterne, interne og e-post), med `section` fra området de står i. Legg til `data-track` bare når samme lenke finnes flere steder i samme seksjon og vi vil skille dem. For knapper og andre ting som ikke er lenker: kall `track('navn', { … })` fra `$lib/analytics` og legg hendelsen i tabellen over.
 
-## Tratter å bygge når det er trafikk
+## Dashboard
+
+[«Stovner Frisbee – nettsiden»](https://eu.posthog.com/project/348042/dashboard/1190868) (id 1190868, festet) er hovedoversikten. Alle ruter viser siste 30 dager.
+
+- **Øverst (fra 2026-12-08):** besøk, besøk per dag, klikk til Spond, medlemstrakten «Bli medlem» → Spond, mobil eller PC, mest besøkte sider, trafikkilder, «Bli medlem»-klikk etter plassering (`location`), utgående klikk etter mål og klikk per arrangement.
+- **Gruppen «Hvordan folk bruker sidene» (fra 2026-12-18):** klikk på forsiden (SQL-tabell med `section`, `label` og type), nybegynnertrakten forside → Ny til discgolf → «Bli medlem», interne klikk etter `section`, hvor folk går videre (`to_path`) og hvor langt ned folk scroller per side (`$pageleave`).
+- **Gruppen «Detaljer» (fra 2026-12-18):** e-postklikk, lys eller mørk modus (`theme`), knapper og menyer, hva folk åpner på For medlemmer, divisjoner på resultatsiden og sider som ikke finnes (404).
+
+Rutene for hendelsene fra redesignet (`internal_click`, `contact_click`, `theme`, `section` osv.) er tomme til redesignet er lansert. Utgangspunkt før lansering (siste 30 dager per 2026-12-18): 1 av 77 som besøkte forsiden gikk videre til «Ny til discgolf», og folk scrollet i snitt rundt 20 % ned på «Bli medlem».
+
+Ny hendelse eller ny `data-track`? Legg den i tabellen over, og legg til en rute på dashboardet hvis den skal følges over tid.
+
+## Tratter og spørsmål
+
+Nummer 1 og 4 ligger allerede på dashboardet. Resten kan bygges når det er nok trafikk.
 
 1. «Bli medlem»-klikk (`member_cta_click`) → `/bli-medlem` → utgående klikk til Spond (`location` `bli-medlem-spond`).
 2. `/arrangementer` → `outbound_click`, fordelt på `destination` og `event_title`.
@@ -62,5 +76,6 @@ Nye lenker spores automatisk (eksterne, interne og e-post), med `section` fra om
 ## Prosjekt
 
 - Nytt PostHog-prosjekt «Stovner frisbee no» (EU, id 348042) fra 2026-11-13, med cookieless tracking og tidssone Europe/Oslo. Det gamle prosjektet fra 2026-11-05, med testklikk fra localhost, er slettet.
+- `posthog-js` 1.467.0 (oppdatert 2026-12-18).
 - Prosjektinnstillinger: autocapture av, heatmaps og web vitals på, session recordings av. Authorized URLs: `stovnerfrisbee.no`, `www.stovnerfrisbee.no` og `nc.stovnerfrisbee.no`.
 - De første hendelsene (2026-11-13 ca. kl. 09:48–09:52) er testbesøk på `/banene` og `/arrangementer`.

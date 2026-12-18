@@ -26,10 +26,17 @@ npm run check
 ```
 src/
   lib/
-    components/   # Reusable UI components (Nav, Footer, EventCard, ...)
-    data/         # Site content (events, board members, social links)
-  routes/         # Pages (/, /om-klubben, /banene, /arrangementer, /bli-medlem, /kontakt)
+    components/   # Reusable UI components (Nav, Footer, StatusBanner, PageHeader, EventRow, Disclosure, ...)
+    data/         # Site content (courses, events, board members, social links)
+    analytics.ts  # PostHog setup and tracking (see docs/analytics.md)
+  routes/         # Pages (/, /ny-til-discgolf, /banene, /arrangementer, /om-klubben, /bli-medlem, /kontakt, /for-medlemmer)
 ```
+
+## Design and docs
+
+- `design.md`: design principles, colours, dark mode, typography and components. Read it before changing any UI.
+- `docs/analytics.md`: PostHog setup, events and the dashboard.
+- `docs/innholdsredigering.md`: how events and the board are edited in the Google Sheet.
 
 ## Norges Cup subdomain
 
