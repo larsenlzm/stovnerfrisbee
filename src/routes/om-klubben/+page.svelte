@@ -46,7 +46,7 @@
 			</p>
 		</div>
 		<div class="ph aspect-[4/5] min-w-0 flex-[1_1_280px] bg-green-2">
-			<img src="/rocker.jpg" alt="Stovner Frisbeeklubb" fetchpriority="high" />
+			<img src="/wulf.jpg" alt="Spiller i Stovner Frisbeeklubb-drakt ser utover banen" class="object-[50%_30%]" fetchpriority="high" />
 		</div>
 	</div>
 </section>
