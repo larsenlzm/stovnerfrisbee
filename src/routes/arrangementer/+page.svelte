@@ -1,6 +1,6 @@
 <script lang="ts">
 	import PageHeader from '$lib/components/PageHeader.svelte';
-	import EventCard from '$lib/components/EventCard.svelte';
+	import EventRow from '$lib/components/EventRow.svelte';
 	import { events } from '$lib/data/content';
 	import { osloToday } from '$lib/events/live';
 
@@ -10,6 +10,10 @@
 	const ended = events
 		.filter(e => e.endDate && e.endDate < today)
 		.sort((a, b) => b.endDate!.localeCompare(a.endDate!));
+
+	// Ukentlig golf som går nå («Hver torsdag …») får et eget mørkegrønt felt over lista
+	const weekly = upcoming.find(e => e.date.startsWith('Hver'));
+	const listed = upcoming.filter(e => e !== weekly);
 
 	const eventSchema = {
 		"@context": "https://schema.org",
@@ -38,6 +42,13 @@
 			...(e.link ? { "url": e.link } : {})
 		}))
 	};
+
+	const dgscene = 'https://www.discgolfscene.com/course/2776/stovner-disc-golf-park/tournaments';
+	const platforms = [
+		{ name: 'DGScene', href: dgscene },
+		{ name: 'UDisc', href: 'https://udisc.com/events?courseId=ZiBrXtmJjmsj8DWRe' },
+		{ name: 'Tjing', href: 'https://tjing.se/courses/236c64b2-652b-4b8c-aa41-93e2144877c7' }
+	];
 </script>
 
 <svelte:head>
@@ -47,67 +58,68 @@
 	{/if}
 </svelte:head>
 
-<PageHeader eyebrow="Kalender" title="Arrangementer" subtitle="Turneringer, ukentlig golf og ligaspill" image="/ncmaster.jpg" alt="Sponsor" />
+<PageHeader title="Arrangementer" subtitle="Turneringer, ukentlig golf og ligaspill. Mange av arrangementene passer for alle nivåer." />
 
-<section class="mx-auto max-w-6xl px-4 py-16">
-	<h2 class="mb-6 text-xl font-semibold text-[var(--color-text)]">
-		Kommende
-		{#if upcoming.length > 0}
-			<span class="ml-2 rounded-full bg-[var(--color-primary)]/10 px-2.5 py-0.5 text-sm font-medium text-[var(--color-primary)]">{upcoming.length}</span>
-		{/if}
-	</h2>
-	{#if upcoming.length > 0}
-		<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-			{#each upcoming as event}
-				<EventCard {...event} />
-			{/each}
-		</div>
-	{:else}
-		<!-- Utenom sesongen: si hva som skjer og hvor man får beskjed, i stedet for en tom liste -->
-		<p class="max-w-xl leading-relaxed text-[var(--color-muted)]">
-			Ingen arrangementer er satt opp akkurat nå. Nye turneringer legges ut her og på
-			<a href="https://www.discgolfscene.com/course/2776/stovner-disc-golf-park/tournaments" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--color-primary)] hover:underline">DGScene</a>
-			så snart de er klare. Følg oss på
-			<a href="https://www.facebook.com/Stovnerfrisbeeklubb" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--color-primary)] hover:underline">Facebook</a>
-			for å få beskjed. Banene er åpne og gratis for alle, så du kan spille når du vil.
-		</p>
+<div class="wrap flex flex-col gap-20 pb-24 md:gap-24">
+	{#if weekly}
+		{@const ext = weekly.link?.startsWith('http') ?? false}
+		<!-- Fast mørkegrønn i begge modusene, så tekstfargene settes her -->
+		<section data-event={weekly.title} class="flex flex-wrap items-center gap-8 rounded-md bg-green p-8 text-[#F2F0E8] md:p-10">
+			<div class="flex min-w-0 flex-[999_1_420px] flex-col gap-2">
+				<p class="text-[15px] font-bold tracking-[0.04em] text-peach uppercase">{weekly.date}</p>
+				<h2 class="font-display text-[40px] leading-none font-extrabold md:text-[44px]">{weekly.title}</h2>
+				<p class="text-on-green">{weekly.description}</p>
+			</div>
+			{#if weekly.link}
+				<a href={weekly.link} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined} class="btn btn-peach whitespace-nowrap">
+					{weekly.linkText ?? 'Les mer'}<span class="sr-only"> om {weekly.title}{ext ? ' (åpnes i ny fane)' : ''}</span>
+				</a>
+			{/if}
+		</section>
 	{/if}
+
+	<section aria-labelledby="kommende" class="grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_2.6fr]">
+		<div>
+			<h2 id="kommende" class="h2">Kommende</h2>
+		</div>
+		{#if listed.length > 0}
+			<ul class="border-t border-line">
+				{#each listed as event}
+					<EventRow {...event} />
+				{/each}
+			</ul>
+		{:else}
+			<!-- Utenom sesongen: si hva som skjer og hvor man får beskjed, i stedet for en tom liste -->
+			<p class="max-w-xl text-muted">
+				Ingen arrangementer er satt opp akkurat nå. Nye turneringer legges ut her og på
+				<a href={dgscene} target="_blank" rel="noopener noreferrer" class="link">DGScene</a>
+				så snart de er klare. Følg oss på
+				<a href="https://www.facebook.com/Stovnerfrisbeeklubb" target="_blank" rel="noopener noreferrer" class="link">Facebook</a>
+				for å få beskjed. Banene er åpne og gratis for alle, så du kan spille når du vil.
+			</p>
+		{/if}
+	</section>
 
 	{#if ended.length > 0}
-		<div class="mt-16">
-			<div class="mb-6 flex items-center gap-4">
-				<h2 class="text-xl font-semibold text-[var(--color-muted)]">Avsluttede</h2>
-				<div class="h-px flex-1 bg-[var(--color-border)]"></div>
+		<section aria-labelledby="avsluttede" class="grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_2.6fr]">
+			<div>
+				<h2 id="avsluttede" class="font-display text-[34px] leading-none font-extrabold md:text-[36px]">Avsluttede</h2>
+				<p class="mt-3 text-muted">Resultater finner du på arrangementets side.</p>
 			</div>
-			<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+			<ul class="border-t border-line">
 				{#each ended as event}
-					<EventCard {...event} ended />
+					<EventRow {...event} ended />
 				{/each}
-			</div>
-		</div>
+			</ul>
+		</section>
 	{/if}
 
-	<!-- External platforms note -->
-	<div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
-		{#each [
-			{ name: 'UDisc', desc: 'Banescorer og klubbturneringer', href: 'https://udisc.com/events?courseId=ZiBrXtmJjmsj8DWRe', logo: '/udisclogo.png' },
-			{ name: 'Tjing', desc: 'Ligapåmeldinger og resultater', href: 'https://tjing.se/courses/236c64b2-652b-4b8c-aa41-93e2144877c7', logo: '/tjinglogo.png' },
-			{ name: 'DGScene', desc: 'Offisielle turneringer', href: 'https://www.discgolfscene.com/course/2776/stovner-disc-golf-park/tournaments', logo: '/dgscenelogo.jpg' }
-		] as platform}
-			<a
-				href={platform.href}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="group flex items-center gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-all hover:border-[var(--color-primary)]/40"
-			>
-				<img src={platform.logo} alt={platform.name} class="h-10 w-10 shrink-0 rounded-lg object-cover" loading="lazy" decoding="async" />
-				<div>
-					<p class="font-semibold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors">
-						{platform.name} ↗
-					</p>
-					<p class="text-xs text-[var(--color-muted)]">{platform.desc}</p>
-				</div>
+	<section class="flex flex-wrap items-center gap-x-6 gap-y-2 border-t-2 border-ink pt-8">
+		<p class="min-w-0 flex-[999_1_400px]">Påmelding og resultater finner du på DGScene, UDisc og Tjing.</p>
+		{#each platforms as p}
+			<a href={p.href} target="_blank" rel="noopener noreferrer" class="link inline-flex min-h-11 items-center">
+				{p.name}<span class="sr-only"> (åpnes i ny fane)</span>
 			</a>
 		{/each}
-	</div>
-</section>
+	</section>
+</div>

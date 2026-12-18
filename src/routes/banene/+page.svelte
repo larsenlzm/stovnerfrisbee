@@ -8,182 +8,121 @@
 	function formatRoundTime(minutes: number): string {
 		const h = Math.floor(minutes / 60);
 		const m = minutes % 60;
-		return m === 0 ? `~${h} t` : `~${h} t ${m} min`;
+		return m === 0 ? `ca. ${h} t` : `ca. ${h} t ${m} min`;
 	}
 
-	function starFill(rating: number, index: number): string {
-		const filled = rating - index;
-		if (filled >= 1) return 'full';
-		if (filled > 0) return 'half';
-		return 'empty';
+	// «Hund, vogn og barnevogn er lov. Ingen toalett eller vann.» ut fra fasilitetene i content.ts
+	const amenityNames = { dogs: 'hund', cart: 'vogn', stroller: 'barnevogn', restrooms: 'toalett', water: 'vann' } as const;
+	type AmenityKey = keyof typeof amenityNames;
+	function list(words: string[]): string {
+		return words.length > 1 ? `${words.slice(0, -1).join(', ')} og ${words.at(-1)}` : (words[0] ?? '');
+	}
+	function amenityText(amenities: Record<AmenityKey, boolean>): string {
+		const keys = Object.keys(amenityNames) as AmenityKey[];
+		const yes = list(keys.filter((k) => amenities[k]).map((k) => amenityNames[k]));
+		const no = list(keys.filter((k) => !amenities[k]).map((k) => amenityNames[k]));
+		return [yes && `${yes[0].toUpperCase()}${yes.slice(1)} er lov.`, no && `Ingen ${no}.`].filter(Boolean).join(' ');
 	}
 
-	const amenityLabels = [
-		{ key: 'dogs', label: 'Hund' },
-		{ key: 'cart', label: 'Vogn' },
-		{ key: 'stroller', label: 'Barnevogn' },
-		{ key: 'restrooms', label: 'Toalett' },
-		{ key: 'water', label: 'Vann' }
-	] as const;
+	// Bare ekte bilder. Forsheimer har ikke bilde ennå.
+	const photos: Record<string, { src: string; alt: string }> = {
+		'Stovner Discgolfpark': { src: '/bane.jpg', alt: 'Gul DISCatcher-kurv i skogkanten på Stovner Discgolfpark' }
+	};
 </script>
 
 <svelte:head>
 	<title>Banene · Stovner Frisbeeklubb</title>
 </svelte:head>
 
-<PageHeader eyebrow="Baner" title="Banene" subtitle="Discgolfbanene vi driver på Stovner i Oslo" image="/bane.jpg" alt="Stovner Discgolfpark" position="object-top" />
+<PageHeader
+	title="Banene"
+	subtitle="Vi driver to 18-hullsbaner i Groruddalen. Begge er gratis og åpne for alle. Vis hensyn, og rydd etter deg."
+/>
 
-<section class="mx-auto max-w-6xl px-4 py-16">
-	<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-		{#each courses as course}
-			{@const status = liveEventAt(events, course.eventCourse ?? course.name, today)}
-			{@const closed = 'closed' in course && course.closed && today >= course.closed.from ? course.closed : undefined}
-			<div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-8">
-				<!-- Header -->
-				<div class="mb-1 flex items-start justify-between gap-4">
-					<div class="flex-1">
-						<div class="flex flex-wrap items-center gap-2">
-							<h2 class="text-xl font-bold text-[var(--color-text)]">{course.name}</h2>
-						</div>
-						<p class="mt-1 text-sm text-[var(--color-muted)]">Est. {course.established}{course.designer ? ` · Design: ${course.designer}` : ''}</p>
-					</div>
-					<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)]/15 text-[var(--color-primary)]">
-						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-							<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
-							<ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.5"/>
-							<circle cx="12" cy="12" r="3" fill="currentColor"/>
-						</svg>
-					</span>
+<div class="wrap flex flex-col gap-24 pb-24">
+	{#each courses as course, i}
+		{@const status = liveEventAt(events, course.eventCourse ?? course.name, today)}
+		{@const closed = 'closed' in course && course.closed && today >= course.closed.from ? course.closed : undefined}
+		{@const photo = photos[course.name]}
+		{@const id = `bane-${i + 1}`}
+		<section aria-labelledby={id} class="flex flex-col gap-8">
+			{#if photo}
+				<div class="ph aspect-[3/2] rounded-[4px] md:aspect-[21/9]">
+					<img src={photo.src} alt={photo.alt} class="object-[50%_40%]" />
 				</div>
+			{/if}
 
-				<!-- Rating -->
-				<div class="mb-4 flex items-center gap-2">
-					<span class="flex gap-0.5">
-						{#each [0, 1, 2, 3, 4] as i}
-							{@const fill = starFill(course.rating, i)}
-							<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" class={fill === 'empty' ? 'text-[var(--color-border)]' : 'text-yellow-400'}>
-								{#if fill === 'full'}
-									<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor"/>
-								{:else if fill === 'half'}
-									<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor" clip-path="inset(0 50% 0 0)"/>
-									<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="none" stroke="currentColor" stroke-width="1.5"/>
-								{:else}
-									<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+			<div class="grid gap-12 md:grid-cols-[1.7fr_1fr]">
+				<div class="flex min-w-0 flex-col gap-4">
+					<p class="label">{i === 0 ? 'Hjemmebanen · ' : ''}Siden {course.established}</p>
+					<h2 {id} class="h2">{course.name}</h2>
+
+					<!-- Status: arrangement på banen i dag eller i morgen, samme regler som statusstripen på forsiden -->
+					<p data-event={status?.event.title} class="flex items-start gap-2.5">
+						<span class="mt-[0.55em] size-2.5 shrink-0 rounded-full {status || closed ? 'bg-clay' : 'bg-green dark:bg-link'}" aria-hidden="true"></span>
+						<span>
+							{#if closed}
+								<strong>Vinterstengt.</strong> <span class="text-muted">{closed.text}</span>
+							{:else if status}
+								<strong>{status.when === 'today' ? 'I dag' : 'I morgen'}: {status.event.title}.</strong>
+								<span class="text-muted">Banen kan være stengt for andre spillere.</span>
+								{#if status.event.link}
+									{@const ext = status.event.link.startsWith('http')}
+									<a
+										href={status.event.link}
+										target={ext ? '_blank' : undefined}
+										rel={ext ? 'noopener noreferrer' : undefined}
+										data-track="banene-status"
+										class="link">Mer info<span class="sr-only"> om {status.event.title}{ext ? ' (åpnes i ny fane)' : ''}</span></a
+									>
 								{/if}
-							</svg>
-						{/each}
-					</span>
-					<span class="text-sm font-medium text-[var(--color-text)]">{course.rating.toFixed(1)}</span>
-					<span class="text-sm text-[var(--color-muted)]">({course.ratingCount.toLocaleString('nb-NO')} anmeldelser)</span>
-				</div>
-
-				<!-- Status: arrangement på banen i dag eller i morgen, samme regler som «Pågår nå»-stripen på forsiden -->
-				<div data-event={status?.event.title} class="mb-4 flex items-start gap-2 text-sm">
-					<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {status || closed ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-primary)]'}" aria-hidden="true"></span>
-					{#if closed}
-						<p class="text-[var(--color-text)]">
-							<span class="font-semibold">Vinterstengt.</span>
-							<span class="text-[var(--color-muted)]">{closed.text}</span>
-						</p>
-					{:else if status}
-						<p class="text-[var(--color-text)]">
-							<span class="font-semibold">{status.when === 'today' ? 'I dag' : 'I morgen'}: {status.event.title}.</span>
-							<span class="text-[var(--color-muted)]">Banen kan være stengt for andre spillere.</span>
-							{#if !status.event.link}
-								<!-- Ingen lenke ennå: ingen «Mer info» -->
-							{:else if status.event.link.startsWith('http')}
-								<a href={status.event.link} target="_blank" rel="noopener noreferrer" data-track="banene-status" class="font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {status.event.title} (åpnes i ny fane)</span> <span aria-hidden="true">↗</span></a>
 							{:else}
-								<a href={status.event.link} data-track="banene-status" class="font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {status.event.title}</span> <span aria-hidden="true">→</span></a>
+								<span class="text-muted">Ingen arrangementer på banen i dag eller i morgen.</span>
 							{/if}
-						</p>
-					{:else}
-						<p class="text-[var(--color-muted)]">Ingen arrangementer på banen i dag eller i morgen.</p>
-					{/if}
-				</div>
-
-				<p class="mb-6 text-sm leading-relaxed text-[var(--color-muted)]">{course.description}</p>
-
-				<!-- Stats grid -->
-				<div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-					<div class="rounded-lg bg-[var(--color-surface-2)] px-4 py-3">
-						<p class="text-xs text-[var(--color-muted)]">Hull / Par</p>
-						<p class="text-lg font-bold text-[var(--color-text)]">{course.holes} / {course.par}</p>
-					</div>
-					<div class="rounded-lg bg-[var(--color-surface-2)] px-4 py-3">
-						<p class="text-xs text-[var(--color-muted)]">Distanse</p>
-						<p class="text-lg font-bold text-[var(--color-text)]">{course.distanceM} m</p>
-					</div>
-					<div class="rounded-lg bg-[var(--color-surface-2)] px-4 py-3">
-						<p class="text-xs text-[var(--color-muted)]">Rundetid</p>
-						<p class="text-lg font-bold text-[var(--color-text)]">{formatRoundTime(course.roundTimeMin)}</p>
-					</div>
-					<div class="rounded-lg bg-[var(--color-surface-2)] px-4 py-3">
-						<p class="text-xs text-[var(--color-muted)]">Vanskegrad</p>
-						<p class="text-lg font-bold text-[var(--color-text)]">{course.difficulty}</p>
-					</div>
-				</div>
-
-				<!-- Amenities -->
-				<div class="mb-6 flex flex-wrap gap-3">
-					{#each amenityLabels as { key, label }}
-						{@const ok = course.amenities[key]}
-						<span class="flex items-center gap-1 text-sm {ok ? 'text-[var(--color-primary)]' : 'text-[var(--color-muted)] opacity-50'}">
-							<span>{ok ? '✓' : '✗'}</span>
-							<span>{label}</span>
 						</span>
-					{/each}
-				</div>
+					</p>
 
-				{#if 'beginners' in course}
-					<div class="mb-6">
-						<p class="text-sm font-semibold text-[var(--color-text)]">For nybegynnere og trening</p>
-						{#each course.beginners as line}
-							<p class="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">{line}</p>
-						{/each}
+					<p>{course.description}{'designer' in course && course.designer ? ` Banen er tegnet av ${course.designer}.` : ''}</p>
+					{#if 'beginners' in course && course.beginners}
+						<p><strong>For nybegynnere:</strong> {course.beginners.join(' ')}</p>
+					{/if}
+					<p><strong>Kom deg dit:</strong> {course.directions.join(' ')}</p>
+
+					<div class="flex flex-wrap gap-x-6 gap-y-1">
+						<a href={course.udiscLink} target="_blank" rel="noopener noreferrer" class="link inline-flex min-h-11 items-center">
+							Se banen i UDisc<span class="sr-only"> (åpnes i ny fane)</span>
+						</a>
+						<a
+							href="https://www.google.com/maps?q={course.coords.lat},{course.coords.lng}"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="link inline-flex min-h-11 items-center"
+						>
+							Kart til hull 1<span class="sr-only"> (åpnes i ny fane)</span>
+						</a>
 					</div>
-				{/if}
-
-				<!-- Veibeskrivelse -->
-				<div class="mb-6">
-					<p class="text-sm font-semibold text-[var(--color-text)]">Slik kommer du deg hit</p>
-					{#each course.directions as line}
-						<p class="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">{line}</p>
-					{/each}
 				</div>
 
-				<!-- Basket/tee info -->
-				<p class="mb-6 text-xs text-[var(--color-muted)]">Kurver: {course.baskets} · Tee: {course.tees}</p>
-
-				<!-- Links -->
-				<div class="flex flex-wrap gap-3">
-					<a
-						href={course.udiscLink}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)]/15 px-4 py-2 text-sm font-medium text-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary)]/25"
-					>
-						Se på UDisc ↗
-					</a>
-					<a
-						href="https://www.google.com/maps?q={course.coords.lat},{course.coords.lng}"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
-					>
-						Kart til hull 1 ↗
-					</a>
+				<div class="content-start border-t-2 border-ink pt-5">
+					<dl class="grid grid-cols-2 gap-x-6 gap-y-5">
+						<div><dt class="text-[15px] text-muted">Hull</dt><dd class="font-display text-[32px] leading-tight font-extrabold">{course.holes}</dd></div>
+						<div><dt class="text-[15px] text-muted">Par</dt><dd class="font-display text-[32px] leading-tight font-extrabold">{course.par}</dd></div>
+						<div><dt class="text-[15px] text-muted">Lengde</dt><dd class="font-display text-[32px] leading-tight font-extrabold">{course.distanceM.toLocaleString('nb-NO')} m</dd></div>
+						<div><dt class="text-[15px] text-muted">Runde</dt><dd class="font-display text-[32px] leading-tight font-extrabold">{formatRoundTime(course.roundTimeMin)}</dd></div>
+					</dl>
+					<p class="mt-5 text-base text-muted2">
+						Vanskegrad: {course.difficulty.toLowerCase()}. Kurver: {course.baskets}. Utkast: {course.tees.toLowerCase()}. {amenityText(course.amenities)}
+					</p>
 				</div>
 			</div>
-		{/each}
-	</div>
+		</section>
+	{/each}
 
-	<!-- Info box -->
-	<div class="mt-10 rounded-xl border border-[var(--color-primary)]/25 bg-[var(--color-primary)]/5 p-6">
-		<h3 class="mb-2 font-semibold text-[var(--color-text)]">Gratis å spille</h3>
-		<p class="text-sm leading-relaxed text-[var(--color-muted)]">
-			Banene er åpne og gratis for alle å bruke. Husk å vise hensyn og rydde etter deg.
+	<section class="flex flex-wrap items-center gap-8 rounded-md bg-panel p-8 md:p-9">
+		<p class="min-w-0 flex-[999_1_420px] text-xl">
+			Første gang? Banene er gratis, så du trenger bare en disc.
+			<a href="/ny-til-discgolf" class="link">Slik spiller du discgolf</a>
 		</p>
-		<a href="/ny-til-discgolf" class="mt-3 inline-block text-sm font-semibold text-[var(--color-primary)] hover:underline">Første gang? Slik spiller du discgolf <span aria-hidden="true">→</span></a>
-	</div>
-</section>
+		<a href="/bli-medlem" class="btn btn-clay">Bli medlem</a>
+	</section>
+</div>

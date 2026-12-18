@@ -24,51 +24,6 @@
 		return diff > 0 ? `+${diff}` : `${diff}`;
 	}
 
-	function medal(pos: number): string {
-		if (pos === 1) return '🥇';
-		if (pos === 2) return '🥈';
-		if (pos === 3) return '🥉';
-		return String(pos);
-	}
-
-	// Row tint only — no border, border lives on the sticky td so it doesn't scroll away
-	function podiumRowClass(pos: number): string {
-		if (pos === 1) return 'bg-amber-50 dark:bg-amber-900/15';
-		if (pos === 2) return 'bg-slate-50 dark:bg-slate-800/25';
-		if (pos === 3) return 'bg-orange-50 dark:bg-orange-900/15';
-		return '';
-	}
-
-	function podiumCellClass(pos: number): string {
-		if (pos === 1) return 'bg-amber-50 dark:bg-amber-900/15';
-		if (pos === 2) return 'bg-slate-50 dark:bg-slate-800/25';
-		if (pos === 3) return 'bg-orange-50 dark:bg-orange-900/15';
-		return '';
-	}
-
-	// Fully opaque + colored left border on the first sticky td — stays fixed on scroll
-	function podiumStickyClass(pos: number): string {
-		if (pos === 1) return 'bg-amber-50 dark:bg-[var(--color-surface)] border-l-[3px] border-l-amber-400';
-		if (pos === 2) return 'bg-slate-50 dark:bg-[var(--color-surface)] border-l-[3px] border-l-slate-400';
-		if (pos === 3) return 'bg-orange-50 dark:bg-[var(--color-surface)] border-l-[3px] border-l-orange-400';
-		return '';
-	}
-
-	// Name cell — opaque but no left border (border is on the # cell only)
-	function podiumNameStickyClass(pos: number): string {
-		if (pos === 1) return 'bg-amber-50 dark:bg-[var(--color-surface)]';
-		if (pos === 2) return 'bg-slate-50 dark:bg-[var(--color-surface)]';
-		if (pos === 3) return 'bg-orange-50 dark:bg-[var(--color-surface)]';
-		return '';
-	}
-
-	function podiumNameClass(pos: number): string {
-		if (pos === 1) return 'font-bold text-[var(--color-primary)]';
-		if (pos === 2) return 'font-semibold text-[var(--color-text)]';
-		if (pos === 3) return 'font-semibold text-[var(--color-text)]';
-		return 'font-medium text-[var(--color-text)]';
-	}
-
 	function calcPot(divCode: string): number {
 		return data.rounds.reduce((total, round) => {
 			const div = round.divisions.find(d => d.code === divCode);
@@ -152,72 +107,77 @@
 	<title>Vårligaen 2026 · Stovner Frisbeeklubb</title>
 </svelte:head>
 
-<PageHeader eyebrow="Resultater" title="Vårligaen 2026" subtitle="8 runder · Stovner Discgolfpark · Layout 2025 · Par 57" image="/bane.jpg" alt="Stovner Discgolfpark" position="object-top" backHref="/arrangementer" backLabel="Arrangementer" />
+<PageHeader
+	eyebrow="Resultater · Stovner Discgolfpark"
+	title="Vårligaen 2026"
+	subtitle="8 runder · Layout 2025 · Par 57. Topp 6 av 8 runder teller i sammendraget."
+	image="/bane.jpg"
+	alt="Gul DISCatcher-kurv på Stovner Discgolfpark"
+	position="object-[60%_40%]"
+	backHref="/arrangementer"
+	backLabel="Arrangementer"
+/>
 
-<div class="mx-auto max-w-6xl px-4 py-10 space-y-6">
+{#snippet pill(active: boolean, label: string, onclick: () => void, sub?: string)}
+	<button
+		{onclick}
+		aria-pressed={active}
+		class="flex min-h-11 shrink-0 cursor-pointer flex-col items-center justify-center rounded-full px-5 py-1.5 font-bold transition-colors {active
+			? 'bg-clay text-white'
+			: 'border border-line text-ink hover:bg-panel'}"
+	>
+		<span class="leading-tight">{label}</span>
+		{#if sub}<span class="text-[14px] leading-tight font-normal {active ? 'text-white' : 'text-muted'}">{sub}</span>{/if}
+	</button>
+{/snippet}
 
-	<!-- Division tabs -->
-	<div class="flex gap-1 overflow-x-auto pb-1">
-		<button
-			onclick={() => selectedDiv = 'alle'}
-			class="shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition-colors {selectedDiv === 'alle'
-				? 'bg-[var(--color-primary)] text-white'
-				: 'bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)]'}"
-		>
-			Alle
-		</button>
+<div class="wrap space-y-8 pb-24">
+	<!-- Divisjoner -->
+	<div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Divisjon">
+		{@render pill(selectedDiv === 'alle', 'Alle', () => (selectedDiv = 'alle'))}
 		{#each availableDivs as div}
-			<button
-				onclick={() => { selectedDiv = div; selectedView = 'totalt'; }}
-				class="shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition-colors {selectedDiv === div
-					? 'bg-[var(--color-primary)] text-white'
-					: 'bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)]'}"
-			>
-				{div}
-			</button>
+			{@render pill(selectedDiv === div, div, () => { selectedDiv = div; selectedView = 'totalt'; })}
 		{/each}
 	</div>
 
 	<!-- ── ALLE DIVISJONER (oversikt) ── -->
 	{#if selectedDiv === 'alle'}
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
 			{#each overviewData as div}
-				<div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden">
-					<div class="border-b border-[var(--color-border)] bg-[var(--color-surface-2)] px-5 py-3 flex items-center justify-between">
-						<span class="font-bold text-[var(--color-text)]">{div.code}</span>
-						<button
-							onclick={() => { selectedDiv = div.code; selectedView = 'totalt'; }}
-							class="text-xs font-medium text-[var(--color-primary)] hover:underline"
-						>
-							Full stilling →
+				<section aria-labelledby="div-{div.code}">
+					<div class="flex items-baseline justify-between gap-4 border-b-2 border-ink pb-2">
+						<h2 id="div-{div.code}" class="h3">{div.code}</h2>
+						<button onclick={() => { selectedDiv = div.code; selectedView = 'totalt'; }} class="link min-h-11 cursor-pointer">
+							Full stilling<span class="sr-only"> for {div.code}</span>
 						</button>
 					</div>
-					<div class="divide-y divide-[var(--color-border)]">
+					<ol>
 						{#each div.top3 as player}
-							<div class="flex items-center gap-3 px-5 py-3.5">
-								<span class="text-xl w-8 shrink-0 text-center">{medal(player.position)}</span>
-								<span class="flex-1 text-sm font-medium text-[var(--color-text)] truncate">{player.name}</span>
-								<span class="text-sm font-bold text-[var(--color-primary)] shrink-0">{player.total} p</span>
-							</div>
+							<li class="flex items-baseline gap-4 border-b border-line py-3">
+								<span class="date w-6 shrink-0">{player.position}</span>
+								<span class="min-w-0 flex-1 truncate {player.position === 1 ? 'font-bold' : ''}">{player.name}</span>
+								<span class="shrink-0 font-bold">{player.total} p</span>
+							</li>
 						{/each}
-					</div>
-					<div class="border-t border-[var(--color-border)] bg-[var(--color-surface-2)]/50 px-5 py-3 flex items-center justify-between">
-						<span class="text-xs text-[var(--color-muted)]">Sammenlagtpremie</span>
-						<span class="text-sm font-bold text-[var(--color-primary)]">{div.pot.toLocaleString('no-NO')} kr</span>
-					</div>
-				</div>
+					</ol>
+					<p class="mt-3 flex justify-between text-muted">
+						<span>Sammenlagtpremie</span>
+						<strong class="text-ink">{div.pot.toLocaleString('no-NO')} kr</strong>
+					</p>
+				</section>
 			{/each}
 		</div>
 
 	{:else}
-		<!-- View toggle — only shown when a specific division is selected -->
-		<div class="flex border-b border-[var(--color-border)]">
-			{#each [['totalt', 'Poengstilling'], ['runder', 'Runder'], ['baner', 'Baner']] as [v, label]}
+		<!-- Visning, bare når en divisjon er valgt -->
+		<div class="flex gap-6 border-b border-line" role="group" aria-label="Visning">
+			{#each [['totalt', 'Poengstilling'], ['runder', 'Runder'], ['baner', 'Hull']] as [v, label]}
 				<button
-					onclick={() => selectedView = v as 'totalt' | 'runder' | 'baner'}
-					class="px-5 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px {selectedView === v
-						? 'border-[var(--color-primary)] text-[var(--color-primary)]'
-						: 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-text)]'}"
+					onclick={() => (selectedView = v as 'totalt' | 'runder' | 'baner')}
+					aria-pressed={selectedView === v}
+					class="-mb-px min-h-11 cursor-pointer border-b-[3px] py-2 font-bold transition-colors {selectedView === v
+						? 'border-clay-text text-ink'
+						: 'border-transparent text-muted hover:text-ink'}"
 				>
 					{label}
 				</button>
@@ -226,181 +186,147 @@
 
 	<!-- ── POENGSTILLING ── -->
 	{#if selectedView === 'totalt'}
-		<div class="flex items-start gap-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-muted)]">
-			<svg class="mt-0.5 shrink-0 text-[var(--color-primary)]" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-				<circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor"/>
-				<path d="M7.5 5V7.5M7.5 10V10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-			</svg>
-			<span>Topp 6 av 8 runder teller. Sammenlagtpremie: <strong class="text-[var(--color-primary)]">{calcPot(selectedDiv).toLocaleString('no-NO')} kr</strong></span>
-		</div>
-		<div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
-				<table class="w-full text-sm">
-					<thead>
-						<tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-2)]">
-							<th class="sticky left-0 z-10 bg-[var(--color-surface-2)] w-10 px-4 py-3 text-left font-semibold text-[var(--color-text)]">#</th>
-							<th class="sticky left-10 z-10 bg-[var(--color-surface-2)] px-4 py-3 text-left font-semibold text-[var(--color-text)] min-w-36">Navn</th>
-							{#each data.rounds as round}
-								<th class="px-3 py-3 text-center font-semibold text-[var(--color-text)] min-w-16">
-									<div>R{round.roundNumber}</div>
-									<div class="text-xs font-normal text-[var(--color-muted)]">{fmtDate(round.date)}</div>
-								</th>
-							{/each}
-							<th class="px-4 py-3 text-center font-bold text-[var(--color-text)] min-w-20">Totalt</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each standings as player, i}
-							{@const isPodium = player.position <= 3}
-							{@const dropped = droppedIndices(player.roundPoints)}
-							{@const computedTotal = player.roundPoints.reduce((sum: number, pts, ri) => (!dropped.has(ri) && pts != null) ? sum + pts : sum, 0)}
-							<tr class="border-b border-[var(--color-border)] last:border-0 {isPodium ? podiumRowClass(player.position) : (i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-surface-2)]/40')}">
-								<td class="sticky left-0 z-10 px-4 py-3 text-center text-base {isPodium ? podiumStickyClass(player.position) : (i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-surface-2)]')}">
-									{medal(player.position)}
-								</td>
-								<td class="sticky left-10 z-10 px-4 py-3 {isPodium ? podiumNameClass(player.position) + ' ' + podiumNameStickyClass(player.position) : 'font-medium text-[var(--color-text)] ' + (i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-surface-2)]')}">
-									{player.name}
-								</td>
-								{#each player.roundPoints as pts, ri}
-									<td class="px-3 py-3 text-center {dropped.has(ri) ? 'text-[var(--color-muted)] opacity-50' : pts != null ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'}">
-										{#if dropped.has(ri) && pts != null}
-											<span class="line-through">({pts})</span>
-										{:else}
-											{pts ?? '–'}
-										{/if}
-									</td>
-								{/each}
-								<td class="px-4 py-3 text-center font-bold {isPodium ? 'text-[var(--color-primary)] text-base' : 'text-[var(--color-primary)]'}">{computedTotal}</td>
-							</tr>
+		<p class="text-muted">
+			Topp 6 av 8 runder teller. Sammenlagtpremie: <strong class="text-ink">{calcPot(selectedDiv).toLocaleString('no-NO')} kr</strong>
+		</p>
+		<div class="overflow-x-auto rounded-md border border-line">
+			<table class="w-full text-base">
+				<thead>
+					<tr class="border-b border-line bg-panel">
+						<th class="sticky left-0 z-10 w-12 bg-panel px-4 py-3 text-left font-bold">#</th>
+						<th class="sticky left-12 z-10 min-w-36 bg-panel px-4 py-3 text-left font-bold">Navn</th>
+						{#each data.rounds as round}
+							<th class="min-w-16 px-3 py-3 text-center font-bold">
+								<div>R{round.roundNumber}</div>
+								<div class="text-[14px] font-normal text-muted">{fmtDate(round.date)}</div>
+							</th>
 						{/each}
-					</tbody>
-				</table>
+						<th class="min-w-20 px-4 py-3 text-center font-bold">Totalt</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each standings as player}
+						{@const isPodium = player.position <= 3}
+						{@const dropped = droppedIndices(player.roundPoints)}
+						{@const computedTotal = player.roundPoints.reduce((sum: number, pts, ri) => (!dropped.has(ri) && pts != null) ? sum + pts : sum, 0)}
+						<tr class="border-b border-line last:border-0">
+							<td class="sticky left-0 z-10 bg-bg px-4 py-3 {isPodium ? 'date text-[20px]' : 'text-muted'}">{player.position}</td>
+							<td class="sticky left-12 z-10 bg-bg px-4 py-3 {isPodium ? 'font-bold' : ''}">{player.name}</td>
+							{#each player.roundPoints as pts, ri}
+								<td class="px-3 py-3 text-center {dropped.has(ri) || pts == null ? 'text-muted3' : ''}">
+									{#if dropped.has(ri) && pts != null}
+										<span class="line-through">({pts})</span>
+									{:else}
+										{pts ?? '–'}
+									{/if}
+								</td>
+							{/each}
+							<td class="px-4 py-3 text-center font-bold">{computedTotal}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
 		</div>
-		<p class="text-xs text-[var(--color-muted)]">Poengene er beregnet av Tjing. Vinneren av en runde får 100 poeng, øvrige proporsjonal under.</p>
+		<p class="text-[15px] text-muted">Poengene er beregnet av Tjing. Vinneren av en runde får 100 poeng, øvrige proporsjonal under. Overstrøkne runder teller ikke.</p>
 
 	<!-- ── RUNDER ── -->
 	{:else if selectedView === 'runder'}
-		<div class="flex gap-1.5 overflow-x-auto pb-1">
+		<div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Runde">
 			{#each data.rounds as round}
-				<button
-					onclick={() => selectedRound = round.roundNumber}
-					class="shrink-0 flex flex-col items-center rounded-lg px-3 py-2 text-xs transition-colors {selectedRound === round.roundNumber
-						? 'bg-[var(--color-primary)] text-white'
-						: 'bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)]'}"
-				>
-					<span class="font-semibold">R{round.roundNumber}</span>
-					<span class="opacity-80">{fmtDate(round.date)}</span>
-				</button>
+				{@render pill(selectedRound === round.roundNumber, `R${round.roundNumber}`, () => (selectedRound = round.roundNumber), fmtDate(round.date))}
 			{/each}
 		</div>
 
 		{#if roundDivision}
 			{@const roundPrize = roundDivision.players.length * 30}
-			<div class="flex items-center justify-between rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm">
-				<div class="flex items-center gap-2 text-[var(--color-muted)]">
-					<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true" class="shrink-0 text-[var(--color-primary)]">
-						<path d="M3 2h9v5a4.5 4.5 0 0 1-9 0V2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-						<path d="M7.5 11.5V13M5 13h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-						<path d="M3 4H1.5a1.5 1.5 0 0 0 0 3H3M12 4h1.5a1.5 1.5 0 0 1 0 3H12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-					</svg>
-					<span>Rundevinnerpremie</span>
-				</div>
-				<div class="text-right">
-					<span class="font-bold text-[var(--color-primary)]">{roundPrize} kr</span>
-					<p class="text-xs text-[var(--color-muted)]">{roundDivision.players.length} påmeldte × 30 kr · faktisk beløp kan avvike noe grunnet gebyrer</p>
-				</div>
-			</div>
-			<div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
-					<table class="w-full text-sm">
-						<thead>
-							<tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-2)]">
-								<th class="sticky left-0 z-10 bg-[var(--color-surface-2)] w-10 px-3 py-3 text-center font-semibold text-[var(--color-text)]">#</th>
-								<th class="sticky left-10 z-10 bg-[var(--color-surface-2)] px-4 py-3 text-left font-semibold text-[var(--color-text)] min-w-36">Navn</th>
-								{#each data.holePars as par, i}
-									<th class="px-1.5 py-3 text-center min-w-11">
-										<div class="font-semibold text-[var(--color-text)]">{i + 1}</div>
-										<div class="text-xs font-normal text-[var(--color-muted)]">p{par}</div>
-										<div class="text-xs font-normal text-[var(--color-muted)]">{data.holeMeters[i]}m</div>
-									</th>
-								{/each}
-								<th class="px-3 py-3 text-center font-semibold text-[var(--color-text)] min-w-16">Total</th>
-								<th class="px-3 py-3 text-center font-semibold text-[var(--color-text)] min-w-14">±par</th>
-							</tr>
-						</thead>
-						<tbody>
-							{#each roundDivision.players as player, i}
-								{@const totalDiff = player.scores.reduce((acc, s, hi) => s != null ? acc + s - data.holePars[hi] : acc, 0)}
-								<tr class="border-b border-[var(--color-border)] last:border-0 {i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-surface-2)]/40'}">
-									<td class="sticky left-0 z-10 px-3 py-2.5 font-semibold text-[var(--color-muted)] text-center {i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-surface-2)]'}">{player.place}</td>
-									<td class="sticky left-10 z-10 px-4 py-2.5 font-medium text-[var(--color-text)] {i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-surface-2)]'}">{player.name}</td>
-									{#each player.scores as score, hi}
-										{@const diff = score != null ? score - data.holePars[hi] : null}
-										<td class="px-1 py-2.5 text-center">
-											{#if score != null && diff != null}
-												<span class="inline-flex items-center justify-center w-7 h-7 rounded text-xs font-semibold score-{scoreClass(diff)}">
-													{score}
-												</span>
-											{:else}
-												<span class="text-[var(--color-muted)]">–</span>
-											{/if}
-										</td>
-									{/each}
-									<td class="px-3 py-2.5 text-center font-semibold text-[var(--color-text)]">{player.total}</td>
-									<td class="px-3 py-2.5 text-center font-semibold {totalDiff < 0 ? 'text-[var(--color-primary)]' : totalDiff > 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'}">
-										{fmtDiff(totalDiff)}
-									</td>
-								</tr>
+			<p class="text-muted">
+				Rundevinnerpremie: <strong class="text-ink">{roundPrize} kr</strong>
+				<span class="block text-[15px]">{roundDivision.players.length} påmeldte × 30 kr. Faktisk beløp kan avvike noe på grunn av gebyrer.</span>
+			</p>
+			<div class="overflow-x-auto rounded-md border border-line">
+				<table class="w-full text-[15px]">
+					<thead>
+						<tr class="border-b border-line bg-panel">
+							<th class="sticky left-0 z-10 w-10 bg-panel px-3 py-3 text-center font-bold">#</th>
+							<th class="sticky left-10 z-10 min-w-36 bg-panel px-4 py-3 text-left font-bold">Navn</th>
+							{#each data.holePars as par, i}
+								<th class="min-w-11 px-1.5 py-3 text-center">
+									<div class="font-bold">{i + 1}</div>
+									<div class="text-[13px] font-normal text-muted">p{par}</div>
+									<div class="text-[13px] font-normal text-muted">{data.holeMeters[i]}m</div>
+								</th>
 							{/each}
-						</tbody>
-					</table>
+							<th class="min-w-16 px-3 py-3 text-center font-bold">Total</th>
+							<th class="min-w-14 px-3 py-3 text-center font-bold">±par</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each roundDivision.players as player}
+							{@const totalDiff = player.scores.reduce((acc, s, hi) => s != null ? acc + s - data.holePars[hi] : acc, 0)}
+							<tr class="border-b border-line last:border-0">
+								<td class="sticky left-0 z-10 bg-bg px-3 py-2.5 text-center font-bold text-muted">{player.place}</td>
+								<td class="sticky left-10 z-10 bg-bg px-4 py-2.5 font-semibold">{player.name}</td>
+								{#each player.scores as score, hi}
+									{@const diff = score != null ? score - data.holePars[hi] : null}
+									<td class="px-1 py-2.5 text-center">
+										{#if score != null && diff != null}
+											<span class="inline-flex h-7 w-7 items-center justify-center rounded text-[14px] font-bold score-{scoreClass(diff)}">{score}</span>
+										{:else}
+											<span class="text-muted3">–</span>
+										{/if}
+									</td>
+								{/each}
+								<td class="px-3 py-2.5 text-center font-bold">{player.total}</td>
+								<td class="px-3 py-2.5 text-center font-bold {totalDiff > 0 ? 'text-clay-text' : totalDiff === 0 ? 'text-muted' : ''}">{fmtDiff(totalDiff)}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
 			</div>
 
-			<div class="flex flex-wrap gap-3 text-xs text-[var(--color-muted)]">
-				<span class="flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded score-eagle"></span> Eagle</span>
-				<span class="flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded score-birdie"></span> Birdie</span>
-				<span class="flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded border border-[var(--color-border)] score-par"></span> Par</span>
-				<span class="flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded score-bogey"></span> Bogey</span>
-				<span class="flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded score-double"></span> Dobbelt bogey</span>
-				<span class="flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded score-triple"></span> Triple+</span>
+			<div class="flex flex-wrap gap-x-4 gap-y-2 text-[15px] text-muted">
+				<span class="flex items-center gap-1.5"><span class="inline-block h-4 w-4 rounded score-eagle"></span> Eagle</span>
+				<span class="flex items-center gap-1.5"><span class="inline-block h-4 w-4 rounded score-birdie"></span> Birdie</span>
+				<span class="flex items-center gap-1.5"><span class="inline-block h-4 w-4 rounded border border-line score-par"></span> Par</span>
+				<span class="flex items-center gap-1.5"><span class="inline-block h-4 w-4 rounded score-bogey"></span> Bogey</span>
+				<span class="flex items-center gap-1.5"><span class="inline-block h-4 w-4 rounded score-double"></span> Dobbelt bogey</span>
+				<span class="flex items-center gap-1.5"><span class="inline-block h-4 w-4 rounded score-triple"></span> Trippel+</span>
 			</div>
 		{:else}
-			<div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-12 text-center text-[var(--color-muted)]">
-				Ingen data for {selectedDiv} i runde {selectedRound}.
-			</div>
+			<p class="border-y border-line py-12 text-center text-muted">Ingen data for {selectedDiv} i runde {selectedRound}.</p>
 		{/if}
 
-	<!-- ── BANER ── -->
+	<!-- ── HULL ── -->
 	{:else}
-		<p class="text-xs text-[var(--color-muted)]">Rangert etter vanskelighet · Basert på alle scorer i {selectedDiv} over 8 runder</p>
-		<div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
-			<table class="w-full text-sm">
+		<p class="text-[15px] text-muted">Rangert etter vanskelighet. Basert på alle scorer i {selectedDiv} over 8 runder.</p>
+		<div class="overflow-x-auto rounded-md border border-line">
+			<table class="w-full text-base">
 				<thead>
-					<tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-2)]">
-						<th class="px-4 py-3 text-left font-semibold text-[var(--color-text)]">Hull</th>
-						<th class="px-4 py-3 text-center font-semibold text-[var(--color-text)]">Par</th>
-						<th class="px-4 py-3 text-center font-semibold text-[var(--color-text)]">Meter</th>
-						<th class="px-4 py-3 text-center font-semibold text-[var(--color-text)]">Snittscor</th>
-						<th class="px-4 py-3 text-center font-semibold text-[var(--color-text)]">±par</th>
-						<th class="px-4 py-3 text-left font-semibold text-[var(--color-text)] min-w-48">Vanskelighet</th>
+					<tr class="border-b border-line bg-panel">
+						<th class="px-4 py-3 text-left font-bold">Hull</th>
+						<th class="px-4 py-3 text-center font-bold">Par</th>
+						<th class="px-4 py-3 text-center font-bold">Meter</th>
+						<th class="px-4 py-3 text-center font-bold">Snittscore</th>
+						<th class="px-4 py-3 text-center font-bold">±par</th>
+						<th class="min-w-48 px-4 py-3 text-left font-bold">Vanskelighet</th>
 					</tr>
 				</thead>
 				<tbody>
-					{#each sortedHoleStats as h, i}
+					{#each sortedHoleStats as h}
 						{@const isHard = (h.avgVsPar ?? 0) > 0}
-						<tr class="border-b border-[var(--color-border)] last:border-0 {i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-surface-2)]/40'}">
-							<td class="px-4 py-3 font-semibold text-[var(--color-text)]">Hull {h.hole}</td>
-							<td class="px-4 py-3 text-center text-[var(--color-muted)]">{h.par}</td>
-							<td class="px-4 py-3 text-center text-[var(--color-muted)]">{h.meters} m</td>
-							<td class="px-4 py-3 text-center font-medium text-[var(--color-text)]">
-								{h.avg != null ? h.avg.toFixed(2) : '–'}
-							</td>
-							<td class="px-4 py-3 text-center font-semibold {isHard ? 'text-[var(--color-accent)]' : (h.avgVsPar ?? 0) < 0 ? 'text-[var(--color-primary)]' : 'text-[var(--color-muted)]'}">
+						<tr class="border-b border-line last:border-0">
+							<td class="px-4 py-3 font-bold">Hull {h.hole}</td>
+							<td class="px-4 py-3 text-center text-muted">{h.par}</td>
+							<td class="px-4 py-3 text-center text-muted">{h.meters} m</td>
+							<td class="px-4 py-3 text-center">{h.avg != null ? h.avg.toFixed(2) : '–'}</td>
+							<td class="px-4 py-3 text-center font-bold {isHard ? 'text-clay-text' : 'text-muted'}">
 								{h.avgVsPar != null ? (h.avgVsPar >= 0 ? '+' : '') + h.avgVsPar.toFixed(2) : '–'}
 							</td>
 							<td class="px-4 py-3">
 								{#if h.avgVsPar != null}
-									<div class="h-2 rounded-full bg-[var(--color-border)] overflow-hidden">
+									<div class="h-2 overflow-hidden rounded-full bg-line">
 										<div
-											class="h-full rounded-full transition-all {isHard ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-primary)]'}"
+											class="h-full rounded-full {isHard ? 'bg-clay' : 'bg-green-2 dark:bg-link'}"
 											style="width: {Math.min(100, Math.abs(h.avgVsPar) / maxAbsAvgVsPar * 100)}%"
 										></div>
 									</div>
@@ -417,16 +343,11 @@
 </div>
 
 <style>
-	:global(.score-eagle)  { background: #3b82f6; color: white; }
-	:global(.score-birdie) { background: var(--color-primary); color: white; }
-	:global(.score-par)    { background: transparent; color: var(--color-text); }
-	:global(.score-bogey)  { background: #fbbf24; color: #1a1a1a; }
-	:global(.score-double) { background: #f97316; color: white; }
-	:global(.score-triple) { background: #ef4444; color: white; }
-
-	/* bogey text contrast in dark mode */
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-theme="light"]) .score-bogey) { color: var(--color-text); }
-	}
-	:global([data-theme="dark"] .score-bogey) { color: var(--color-text); }
+	/* Scorefarger er data, ikke tema: like i begge modusene */
+	:global(.score-eagle)  { background: #2563EB; color: #FFFFFF; }
+	:global(.score-birdie) { background: #2E5440; color: #FFFFFF; }
+	:global(.score-par)    { background: transparent; color: var(--ink); }
+	:global(.score-bogey)  { background: #FBBF24; color: #1A1F1B; }
+	:global(.score-double) { background: #C2562A; color: #FFFFFF; }
+	:global(.score-triple) { background: #B91C1C; color: #FFFFFF; }
 </style>
