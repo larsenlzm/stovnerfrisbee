@@ -23,9 +23,16 @@ describe('decideSource', () => {
 	it('uses snapshot locally without credentials', () => {
 		expect(decideSource({})).toBe('snapshot');
 	});
-	it('errors on Vercel without credentials', () => {
-		const r = decideSource({ VERCEL: '1' });
+	it('errors on Vercel production without credentials', () => {
+		const r = decideSource({ VERCEL: '1', VERCEL_ENV: 'production' });
 		expect(typeof r === 'object' && 'error' in r).toBe(true);
+	});
+	it('errors on Vercel without credentials when VERCEL_ENV is missing', () => {
+		expect(decideSource({ VERCEL: '1' })).toHaveProperty('error');
+	});
+	it('uses snapshot on Vercel preview without credentials', () => {
+		expect(decideSource({ VERCEL: '1', VERCEL_ENV: 'preview' })).toBe('snapshot');
+		expect(decideSource({ VERCEL: '1', VERCEL_ENV: 'development' })).toBe('snapshot');
 	});
 	it('uses sheet when both are set, with or without VERCEL', () => {
 		const env = { GOOGLE_SERVICE_ACCOUNT_JSON: '{}', CONTENT_SHEET_ID: 'id' };

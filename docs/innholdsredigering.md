@@ -130,7 +130,7 @@ Del mappen **stovnerfrisbee.no admin** med tjenestekontoens e-post som **Leser**
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Hele innholdet i JSON-nøkkelen, på én linje. Lag den med `jq -c . nøkkel.json` |
 | `CONTENT_SHEET_ID` | ID-en fra arkets URL: `docs.google.com/spreadsheets/d/<ID>/edit` |
 
-- **Vercel**: Project → Settings → Environment Variables. Legg inn begge for alle miljøer (Production, Preview, Development).
+- **Vercel**: Project → Settings → Environment Variables. Legg inn begge for Production. Der stopper bygget hvis de mangler, så forrige deploy beholdes. Forhåndsvisninger fra grener (Preview) trenger dem ikke: uten dem brukes den innsjekkede kopien, og med dem hentes ferskt innhold.
 - **Lokalt**: legg dem i `.env` (se `.env.example`). Uten dem brukes den innsjekkede kopien i `src/lib/data/sheet/`.
 
 ### 4. Vercel Deploy Hook
