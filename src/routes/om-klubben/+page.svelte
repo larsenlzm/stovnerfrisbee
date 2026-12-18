@@ -1,6 +1,13 @@
 <script lang="ts">
-	import PageHeader from '$lib/components/PageHeader.svelte';
+	import ShareMeta from '$lib/components/ShareMeta.svelte';
 	import { boardMembers } from '$lib/data/content';
+
+	const values = [
+		{ title: 'Inkludering', desc: 'Discgolf er for alle aldre, bakgrunner og nivåer.' },
+		{ title: 'Fellesskap', desc: 'Vi er mer enn en idrettsklubb, vi er en gjeng som liker å kaste disc.' },
+		{ title: 'Friluftsliv', desc: 'Banene ligger i naturen, og vi bruker uteområdene i Groruddalen.' },
+		{ title: 'Dugnad', desc: 'Frivillig innsats holder klubben og banene i gang.' }
+	];
 
 	const milestones = [
 		{ year: 1985, text: 'Stovner Frisbeeklubb stiftes 7. august.' },
@@ -21,111 +28,107 @@
 	<title>Om klubben · Stovner Frisbeeklubb</title>
 </svelte:head>
 
-<PageHeader eyebrow="Om oss" title="Om klubben" subtitle="En av Norges eldste discidrettsklubber siden 1985" image="/rocker.jpg" alt="Stovner Frisbeeklubb" />
+<ShareMeta
+	title="Om klubben · Stovner Frisbeeklubb"
+	description="En av Norges eldste discidrettsklubber siden 1985"
+	image="/rocker.jpg"
+	alt="Stovner Frisbeeklubb"
+/>
 
-<!-- History -->
-<section class="mx-auto max-w-6xl px-4 py-16">
-	<div class="grid grid-cols-1 gap-12 md:grid-cols-2">
-		<div>
-			<h2 class="mb-4 text-xl font-bold text-[var(--color-text)]">Historien vår</h2>
-			<div class="space-y-4 text-[var(--color-muted)] leading-relaxed">
-				<p>
-					Stovner Frisbeeklubb ble stiftet i 1985 og er en av Norges eldste discidrettsklubber.
-					Klubben har sitt hjem på Stovner i Oslo, i hjertet av Groruddalen.
-				</p>
-				<p>
-					Gjennom fire tiår har vi bygd opp et sterkt miljø for discgolf, og vi er stolte av å
-					tilby baner som passer for alle — fra de aller yngste til erfarne turneringsspillere.
-				</p>
-				<p>
-					I 2025 feiret vi 40-årsjubileum, og ser frem til mange nye tiår med discgolf i Groruddalen.
-				</p>
-			</div>
+<!-- Mørkegrønn toppseksjon, fast farge i begge modusene -->
+<section class="bg-green text-[#F2F0E8]">
+	<div class="wrap flex flex-wrap items-center gap-12 py-16">
+		<div class="flex min-w-0 flex-[999_1_460px] flex-col gap-5">
+			<p class="font-display text-[clamp(96px,18vw,180px)] leading-[0.85] font-extrabold tracking-[-0.04em] text-peach" aria-hidden="true">1985</p>
+			<h1 class="font-display text-[clamp(36px,5vw,44px)] leading-[1.05] font-extrabold text-balance">Over 40 år med frisbee i Groruddalen</h1>
+			<p class="max-w-[560px] text-xl text-on-green">
+				Stovner Frisbeeklubb er en av Norges eldste discidrettsklubber, med hjem på Stovner i Oslo. Vi fylte 40 i 2025, og miljøet er bygget opp av frivillige gjennom fire tiår.
+			</p>
 		</div>
-
-		<div>
-			<h2 class="mb-4 text-xl font-bold text-[var(--color-text)]">Verdier</h2>
-			<dl class="space-y-5">
-				{#each [
-					{ title: 'Inkludering', desc: 'Discgolf er for alle. Vi ønsker alle velkomne uansett alder, bakgrunn og nivå.' },
-					{ title: 'Fellesskap', desc: 'Vi er mer enn en idrettsklubb — vi er en gjeng mennesker som elsker å kaste disc.' },
-					{ title: 'Friluftsliv', desc: 'Banene våre er midt i naturen. Vi setter pris på å bruke uterommet i Groruddalen.' },
-					{ title: 'Engasjement', desc: 'Frivillig innsats er livsnerven i klubben. Uten ildsjeler — ingen klubb.' }
-				] as value}
-					<div>
-						<dt class="font-semibold text-[var(--color-text)]">{value.title}</dt>
-						<dd class="mt-1 leading-relaxed text-[var(--color-muted)]">{value.desc}</dd>
-					</div>
-				{/each}
-			</dl>
+		<div class="ph aspect-[4/5] min-w-0 flex-[1_1_280px] bg-green-2">
+			<img src="/rocker.jpg" alt="Stovner Frisbeeklubb" fetchpriority="high" />
 		</div>
 	</div>
 </section>
 
-<!-- Milepæler: en ekte tidslinje, så årstallene får egen kolonne -->
-<section class="mx-auto max-w-6xl px-4 pb-16">
-	<div class="grid grid-cols-1 gap-10 md:grid-cols-[1fr_auto] md:gap-16">
-		<div class="max-w-2xl">
-			<h2 class="text-xl font-bold text-[var(--color-text)]">Milepæler</h2>
-			<p class="mt-3 leading-relaxed text-[var(--color-muted)]">
+<div class="wrap flex flex-col gap-20 pt-16 pb-20 md:gap-[88px] md:pt-20 md:pb-[88px]">
+	<section aria-labelledby="verdier" class="flex flex-col gap-7">
+		<h2 id="verdier" class="h2">Det vi står for</h2>
+		<div class="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-8">
+			{#each values as v}
+				<div class="flex flex-col gap-1.5 border-t-[3px] border-ink pt-4">
+					<h3 class="font-display text-2xl font-extrabold">{v.title}</h3>
+					<p class="text-muted">{v.desc}</p>
+				</div>
+			{/each}
+		</div>
+	</section>
+
+	<!-- Milepæler: årstall i egen kolonne, linjer mellom radene -->
+	<section aria-labelledby="milepaeler" class="flex flex-wrap gap-12">
+		<div class="flex min-w-0 flex-[1_1_260px] flex-col gap-4">
+			<h2 id="milepaeler" class="h2">Milepæler</h2>
+			<p class="text-muted">
 				Klubben har fostret verdensmestere, europamestere og norgesmestere, men holder fast ved røttene: lave skuldre, alle skal med, og det skal være moro.
 			</p>
-			<ol class="mt-8 space-y-3.5">
+			<!-- Svart strektegning: alltid på hvit rund bunn, så den leses i begge modusene -->
+			<img
+				src="/arkiv/stovner-disc-club-logo.png"
+				alt="Fra arkivet: et gammelt klubbmerke (Stovner Disc Club, Frisbee Team Oslo, Norway)"
+				width="720"
+				height="716"
+				class="mt-4 size-40 rounded-full bg-white p-3"
+				loading="lazy"
+				decoding="async"
+			/>
+		</div>
+		<div class="min-w-0 flex-[999_1_560px]">
+			<ol>
 				{#each milestones as m}
-					<li class="grid grid-cols-[3.5rem_1fr] gap-x-4">
-						<span class="font-bold tabular-nums text-[var(--color-primary)]">{m.year}</span>
-						<span class="leading-relaxed text-[var(--color-muted)]">{m.text}</span>
+					<li class="grid grid-cols-[4.5rem_1fr] gap-x-4 border-b border-line py-3.5">
+						<span class="date text-xl tabular-nums">{m.year}</span>
+						<span>{m.text}</span>
 					</li>
 				{/each}
 			</ol>
-			<p class="mt-8 text-sm text-[var(--color-muted)]">
-				Nasjonale førstegangsår fra <a href="https://dgno.no/milepaeler" target="_blank" rel="noopener noreferrer" class="text-[var(--color-primary)] hover:underline">dgno.no</a>.
+			<p class="mt-4 text-base text-muted">
+				Nasjonale førstegangsår fra <a href="https://dgno.no/milepaeler" target="_blank" rel="noopener noreferrer" class="link">dgno.no<span class="sr-only"> (åpnes i ny fane)</span></a>.
 			</p>
 		</div>
-		<!-- Svart strektegning: alltid på hvit rund bunn, som logoen i menyen, så den leses i begge temaer -->
-		<img
-			src="/arkiv/stovner-disc-club-logo.png"
-			alt="Fra arkivet: et gammelt klubbmerke (Stovner Disc Club, Frisbee Team Oslo, Norway)"
-			title="Fra arkivet: et gammelt klubbmerke"
-			width="720"
-			height="716"
-			class="h-40 w-40 rounded-full bg-white p-3 md:mt-12 md:h-52 md:w-52"
-			loading="lazy"
-			decoding="async"
-		/>
-	</div>
-</section>
+	</section>
 
-<!-- Styret er et fullbredde bånd som går helt ned til footeren, så layoutens luft (pb-24) nulles ut -->
-<section id="styret" class="-mb-24 scroll-mt-[68px] bg-[var(--color-surface-2)]">
-	<div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
-		<h2 class="text-xl font-bold text-[var(--color-text)]">Styret</h2>
-
-		<ul class="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+	<section id="styret" aria-labelledby="styret-h" class="flex scroll-mt-24 flex-wrap gap-12">
+		<div class="min-w-0 flex-[1_1_260px]">
+			<h2 id="styret-h" class="h2">Styret</h2>
+		</div>
+		<ul class="grid min-w-0 flex-[999_1_560px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-6">
 			{#each boardMembers as member}
-				<li>
-					<img
-						src={member.image}
-						alt={member.name}
-						width="400"
-						height="400"
-						class="aspect-square w-full rounded-2xl object-cover"
-						loading="lazy"
-						decoding="async"
-					/>
-					<p class="mt-4 font-semibold text-[var(--color-text)]">{member.name}</p>
-					<p class="text-sm text-[var(--color-primary)]">{member.role}</p>
-					{#if member.email}
-						<a href="mailto:{member.email}" class="mt-1 block break-words text-[13px] text-[var(--color-muted)] transition-colors hover:text-[var(--color-primary)]">
-							{member.email}
-						</a>
-					{/if}
+				<li class="flex items-center gap-3.5">
+					<div class="ph size-20 shrink-0 rounded-full">
+						<img src={member.image} alt="" width="160" height="160" loading="lazy" decoding="async" />
+					</div>
+					<div class="min-w-0">
+						<p class="font-bold">{member.name}</p>
+						<p class="text-muted">{member.role}</p>
+						{#if member.email}
+							<a href="mailto:{member.email}" class="link inline-flex min-h-11 items-center text-base break-all">{member.email}</a>
+						{/if}
+					</div>
 				</li>
 			{/each}
 		</ul>
+	</section>
 
-		<p class="mt-14 text-sm text-[var(--color-muted)]">
-			For generelle henvendelser: <a href="mailto:kontakt@stovnerfrisbee.no" class="text-[var(--color-primary)] hover:underline">kontakt@stovnerfrisbee.no</a>
-		</p>
-	</div>
-</section>
+	<section id="kontakt" aria-labelledby="kh" class="flex flex-wrap gap-10 rounded-md bg-panel p-8 md:p-10">
+		<div class="flex min-w-0 flex-[999_1_400px] flex-col gap-2.5">
+			<h2 id="kh" class="font-display text-[34px] leading-[1.05] font-extrabold md:text-[40px]">Ta kontakt</h2>
+			<p class="text-muted2">Lurer du på noe om baner, arrangementer eller medlemskap? Send oss en e-post.</p>
+			<a href="mailto:kontakt@stovnerfrisbee.no" class="font-display text-[22px] font-extrabold break-all text-link underline underline-offset-4 sm:text-[28px]">kontakt@stovnerfrisbee.no</a>
+		</div>
+		<div class="flex min-w-0 flex-[1_1_220px] flex-col gap-1 text-muted2">
+			<strong class="text-ink">Stovner Frisbeeklubb</strong>
+			<span>Idas vei 35, 0981 Oslo</span>
+			<span>Org.nr. 894 417 382</span>
+		</div>
+	</section>
+</div>

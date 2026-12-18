@@ -19,104 +19,100 @@
 	/>
 </svelte:head>
 
-<PageHeader eyebrow="Medlemskap" title="For medlemmer" subtitle="Dette får du som medlem av Stovner Frisbeeklubb" />
+<PageHeader eyebrow="Medlemskap" title="For medlemmer" subtitle="Dette får du som medlem av Stovner Frisbeeklubb." />
 
-<section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+<section class="wrap pb-20 md:pb-[88px]">
 	<div class="max-w-3xl">
-		<a href="/bli-medlem" data-track="for-medlemmer-top" class="mb-10 inline-block text-sm font-medium text-[var(--color-primary)] hover:underline">Ikke medlem ennå? Bli medlem →</a>
-		<div class="border-t border-[var(--color-border)]">
+		<a href="/bli-medlem" data-track="for-medlemmer-top" class="link mb-8 inline-flex min-h-11 items-center">Ikke medlem ennå? Bli medlem</a>
+		<div class="border-t border-line">
 			<Disclosure id="reisestotte" title="Reisestøtte" teaser="Opptil 3 000 kr til din første store turnering">
-				<p class="leading-relaxed text-[var(--color-muted)]">
+				<p class="text-muted">
 					Klubben vil at flere medlemmer skal spille større turneringer, og hele Grasrotandelen fra året før går til
 					reisestøtte.
 				</p>
 
 				<div class="mt-6 space-y-4">
-					<p class="leading-relaxed text-[var(--color-muted)]">
-						<strong class="font-semibold text-[var(--color-text)]">Første norgescup eller NM.</strong>
+					<p class="text-muted">
+						<strong class="font-bold text-ink">Første norgescup eller NM.</strong>
 						Opptil 1 000 kr til påmelding. For deg som aldri har spilt norgescup eller NM, og skal spille en utenfor
 						Oslo. Pengene utbetales etter turneringen.
 					</p>
-					<p class="leading-relaxed text-[var(--color-muted)]">
-						<strong class="font-semibold text-[var(--color-text)]">Første turnering i utlandet.</strong>
+					<p class="text-muted">
+						<strong class="font-bold text-ink">Første turnering i utlandet.</strong>
 						Opptil 3 000 kr til påmelding og billigste overnatting. For deg som aldri har spilt turnering i utlandet.
 						Turneringen må være Eurotour eller høyere. Pengene utbetales etter turneringen, og du må dokumentere
 						utgiftene til overnatting.
 					</p>
-					<p class="leading-relaxed text-[var(--color-muted)]">
-						<strong class="font-semibold text-[var(--color-text)]">Inkludering.</strong>
+					<p class="text-muted">
+						<strong class="font-bold text-ink">Inkludering.</strong>
 						Opptil 1 500 kr til påmelding, billigste overnatting og reise. For deg som ellers ikke har råd til å reise
 						på turnering. Du trenger ikke begrunne hvorfor. Ordningen bygger på tillit. Sender du en oversikt over
 						utgiftene, kan pengene utbetales på forhånd. Etterpå dokumenterer du de faktiske utgiftene.
 					</p>
 				</div>
 
-				<h3 class="mt-8 font-semibold text-[var(--color-text)]">Slik søker du</h3>
+				<h3 class="mt-8 text-[22px] leading-snug font-bold">Slik søker du</h3>
 				<ol class="mt-4 space-y-4">
 					{#each steps as step, i}
 						<li class="grid grid-cols-[2rem_1fr] gap-x-3">
-							<span class="text-xl font-bold leading-snug text-[var(--color-primary)] tabular-nums" aria-hidden="true">{i + 1}</span>
-							<p class="leading-relaxed text-[var(--color-muted)]">{step}</p>
+							<span class="date text-xl tabular-nums" aria-hidden="true">{i + 1}</span>
+							<p class="text-muted">{step}</p>
 						</li>
 					{/each}
 				</ol>
-				<p class="mt-6 leading-relaxed text-[var(--color-muted)]">
+				<p class="mt-6 text-muted">
 					Send søknaden til
-					<a href="mailto:{BOARD_EMAIL}?subject={encodeURIComponent('Søknad om reisestøtte')}" class="text-[var(--color-primary)] hover:underline">{BOARD_EMAIL}</a>.
+					<a href="mailto:{BOARD_EMAIL}?subject={encodeURIComponent('Søknad om reisestøtte')}" class="link">{BOARD_EMAIL}</a>.
 				</p>
 			</Disclosure>
 
 			<Disclosure id="innetrening" title="Innetrening om vinteren" teaser="Påmelding i Spond">
-				<p class="leading-relaxed text-[var(--color-muted)]">
+				<p class="text-muted">
 					Om vinteren har vi innetrening fram til sesongstart. Treningen er mest egentrening, med god plass til det
 					sosiale. Tid, sted og påmelding legges ut i Spond.
 				</p>
 			</Disclosure>
 
 			<Disclosure id="utstyr" title="Lån utstyr" teaser="Verktøy, stoler, telt, TechDisc og mer">
-				<p class="leading-relaxed text-[var(--color-muted)]">
+				<p class="text-muted">
 					Klubben har blant annet verktøy, stoler, telt og TechDisc som medlemmer kan låne. Spør noen i
-					<a href="/om-klubben#styret" class="text-[var(--color-primary)] hover:underline">styret</a>, eller send e-post til
-					<a href="mailto:{BOARD_EMAIL}" class="text-[var(--color-primary)] hover:underline">{BOARD_EMAIL}</a>.
+					<a href="/om-klubben#styret" class="link">styret</a>, eller send e-post til
+					<a href="mailto:{BOARD_EMAIL}" class="link">{BOARD_EMAIL}</a>.
 				</p>
 			</Disclosure>
 
 			<Disclosure id="rabatt" title="Rabatt på utstyr" teaser="Rabatt hos wearediscgolf">
-				<p class="leading-relaxed text-[var(--color-muted)]">
+				<p class="text-muted">
 					Medlemmer får rabatt hos wearediscgolf. Si at du er medlem i Stovner Frisbeeklubb ved kassen i den fysiske
 					butikken.
 				</p>
 			</Disclosure>
 
 			<Disclosure id="klubbtur" title="Klubbtur og klubbmesterskap" teaser="Bare for medlemmer, kunngjøres i Spond">
-				<p class="leading-relaxed text-[var(--color-muted)]">
+				<p class="text-muted">
 					Klubben arrangerer klubbtur og klubbmesterskap bare for medlemmer. Begge kunngjøres i Spond.
 				</p>
 			</Disclosure>
 
 			<Disclosure id="arsmote" title="Årsmøtet" teaser="Stemmerett, hvert år i februar">
-				<p class="leading-relaxed text-[var(--color-muted)]">
+				<p class="text-muted">
 					Som medlem har du stemmerett på årsmøtet og kan være med på å forme klubbens fremtid. Årsmøtet holdes i
 					februar, og innkallingen kommer i desember.
 				</p>
 			</Disclosure>
 		</div>
 
-		<div class="mt-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-			<h2 class="mb-2 font-semibold text-[var(--color-text)]">Vil du bli med?</h2>
-			<p class="mb-4 text-sm text-[var(--color-muted)]">Se priser og meld deg inn via Spond.</p>
-			<a
-				href="/bli-medlem"
-				data-track="for-medlemmer-bottom"
-				class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-dark)]"
-			>
-				Bli medlem
-			</a>
+		<div class="mt-12 flex flex-wrap items-center gap-6 rounded-md bg-peach p-8 text-peach-ink">
+			<div class="min-w-0 flex-[999_1_280px]">
+				<h2 class="font-display text-[32px] leading-[1.05] font-extrabold">Vil du bli med?</h2>
+				<p class="mt-2">Se priser og meld deg inn via Spond.</p>
+			</div>
+			<a href="/bli-medlem" data-track="for-medlemmer-bottom" class="btn bg-[#1A1F1B] text-[#F2F0E8] hover:bg-[#2E5440]">Bli medlem</a>
 		</div>
 
-		<p class="mt-10 leading-relaxed text-[var(--color-muted)]">
+		<p class="mt-10 text-muted">
 			Spørsmål? Send e-post til
-			<a href="mailto:{BOARD_EMAIL}" class="text-[var(--color-primary)] hover:underline">{BOARD_EMAIL}</a>.
+			<a href="mailto:{BOARD_EMAIL}" class="link">{BOARD_EMAIL}</a>.
 		</p>
 	</div>
 </section>
