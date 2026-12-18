@@ -123,9 +123,6 @@
 	eyebrow="Resultater · Stovner Discgolfpark"
 	title="Vårligaen 2026"
 	subtitle="8 runder · Layout 2025 · Par 57. Topp 6 av 8 runder teller i sammendraget."
-	image="/bane.jpg"
-	alt="Gul DISCatcher-kurv på Stovner Discgolfpark"
-	position="object-[60%_40%]"
 	backHref="/arrangementer"
 	backLabel="Arrangementer"
 />
