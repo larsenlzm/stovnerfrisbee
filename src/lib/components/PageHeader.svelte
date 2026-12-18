@@ -24,7 +24,7 @@
 			<span aria-hidden="true" class="mr-1.5">←</span>{backLabel}
 		</a>
 	{/if}
-	<div class="grid gap-10 {image ? 'md:grid-cols-[1.5fr_1fr] md:items-end md:gap-16' : ''}">
+	<div class="grid gap-10 {image ? 'md:grid-cols-[1.6fr_1fr] md:items-center md:gap-16' : ''}">
 		<div class="max-w-3xl">
 			{#if eyebrow}
 				<p class="label mb-4">{eyebrow}</p>

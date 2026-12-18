@@ -1,35 +1,31 @@
 <script lang="ts">
-	import PageHeader from '$lib/components/PageHeader.svelte';
+	import ShareMeta from '$lib/components/ShareMeta.svelte';
 	import HoleIllustration from '$lib/components/HoleIllustration.svelte';
 
 	const steps = [
-		{ title: 'Utkastet (tee)', text: 'Hvert hull starter fra det oppmerkede utkastet. Den som brukte færrest kast på forrige hull, kaster først.' },
-		{ title: 'Spill fra der discen landet (lie)', text: 'Alle kast etter utkastet tar du fra stedet der discen ble liggende. Dette stedet kalles lie.' },
-		{ title: 'Hvem kaster neste?', text: 'Den som ligger lengst fra kurven, kaster først, også om det betyr flere kast på rad. Alle andre står bak den som kaster.' },
-		{ title: 'Fullfør hullet', text: 'Hullet er ferdig når discen ligger i kurven eller henger fast i kjettingene.' },
-		{ title: 'Hvem vinner?', text: 'Målet er å komme gjennom banen på færrest mulig kast. Den som har brukt færrest kast når runden er ferdig, vinner.' }
+		{
+			title: 'Ta T-banen til Rommen',
+			text: 'Linje 5, så seks minutter å gå til Stovner Discgolfpark. Med bil parkerer du ved Rommen skole og kultursenter.',
+			link: { href: '/banene', label: 'Se banene' }
+		},
+		{
+			title: 'Spill kortbanen først',
+			text: 'Hele banen er 18 hull og regnes som vanskelig. Begynn med de ni korteste hullene.'
+		},
+		{
+			title: 'Kom på Torsdagsgolf',
+			text: 'Hver torsdag 17:30–20:30 i sesongen, for alle nivåer. Den beste måten å bli kjent med folk på banen.',
+			link: { href: '/arrangementer', label: 'Se arrangementer' }
+		}
 	];
 
 	const rules = [
-		{ term: 'Støttepunkt', text: 'Når du kaster, må du ha ett støttepunkt på bakken rett bak lie.' },
-		{ term: '10-metersregelen', text: 'Lenger enn 10 meter fra kurven kan du ta tilløp og gå forbi lie etter at discen er sluppet. Nærmere enn 10 meter må du holde balansen og bli stående bak lie.' },
-		{ term: 'Natur og hindringer', text: 'Trær, busker og greiner er en del av banen. Du skal aldri knekke greiner eller fjerne noe for å få et bedre kast.' },
-		{ term: 'Utenfor banen (OB)', text: 'Lander discen utenfor banens grenser (out of bounds), får du ett straffekast. Neste kast tar du fra der discen krysset grensen.' }
-	];
-
-	const etiquette = [
-		'Kast aldri hvis du kan treffe mennesker eller dyr.',
-		'Går et kast mot noen, rop «FORE!» så høyt du kan.',
-		'Stå stille og vær stille når andre kaster.',
-		'Vent til gruppen foran er ferdig med hullet før du kaster.',
-		'Vil du gå forbi en gruppe, spør dem først.',
-		'Ta med deg søppel og tomgods hjem.'
-	];
-
-	const backhand = [
-		{ title: 'Utgangsstilling', text: 'Stå med beina i skulderbreddes avstand. Før kastearmen så langt bakover du klarer, i brysthøyde.' },
-		{ title: 'Drag', text: 'Trekk armen og discen fram i en rett linje så raskt du kan, fortsatt i brysthøyde.' },
-		{ title: 'Gjennomføring', text: 'Følg kastet ved å rotere overkroppen og flytte vekten over på foten foran.' }
+		'Hvert hull starter fra et merket utkast. Den med færrest kast på forrige hull kaster først.',
+		'Neste kast tas fra der discen landet. Den som er lengst fra kurven, kaster først.',
+		'Ha ett støttepunkt på bakken rett bak der discen ligger.',
+		'Mer enn 10 meter fra kurven kan du løpe inn. Nærmere må du bli stående bak der discen lå.',
+		'Utenfor banen gir ett straffekast. Du kaster videre fra der discen krysset grensen.',
+		'Hullet er ferdig når discen ligger i kurven eller henger i kjettingene. Færrest kast gjennom banen vinner.'
 	];
 </script>
 
@@ -37,107 +33,86 @@
 	<title>Ny til discgolf · Stovner Frisbeeklubb</title>
 </svelte:head>
 
-<PageHeader eyebrow="Kom i gang" title="Ny til discgolf" subtitle="Slik prøver du sporten" image="/rocker.jpg" alt="Discgolfkurv på Stovner" />
+<ShareMeta
+	title="Ny til discgolf · Stovner Frisbeeklubb"
+	description="Som golf, bare med en disc og en kurv. Slik kommer du i gang på Stovner."
+	image="/arkiv/kurv-stovner.jpg"
+	alt="Kurv med gult flagg mellom trærne på Stovner"
+/>
 
-{#snippet numbered(items: { title: string; text: string }[])}
-	<ol class="mt-6 space-y-6">
-		{#each items as item, i}
-			<li class="grid grid-cols-[2rem_1fr] gap-x-3">
-				<span class="text-xl font-bold leading-snug text-[var(--color-primary)] tabular-nums" aria-hidden="true">{i + 1}</span>
-				<div>
-					<p class="font-semibold text-[var(--color-text)]">{item.title}</p>
-					<p class="mt-1 leading-relaxed text-[var(--color-muted)]">{item.text}</p>
-				</div>
-			</li>
-		{/each}
-	</ol>
-{/snippet}
-
-<section class="mx-auto max-w-3xl px-4 py-16">
-	<div class="space-y-14">
-		<div>
-			<h2 class="mb-2 text-xl font-semibold text-[var(--color-text)]">Hva er discgolf?</h2>
-			<p class="leading-relaxed text-[var(--color-muted)]">
-				Discgolf spilles som vanlig golf, men du kaster en disc mot en kurv i stedet for å slå en ball i et hull.
-				Målet er å bruke færrest mulig kast gjennom banen.
+<div class="wrap flex flex-col gap-[88px] pt-16 pb-[88px]">
+	<!-- Topp: overskriften dominerer, kvadratisk bilde til høyre -->
+	<section class="flex flex-wrap items-center gap-12">
+		<div class="flex min-w-0 flex-[999_1_480px] flex-col gap-5">
+			<p class="label">Ny til discgolf</p>
+			<h1 class="h1">Som golf, bare med en disc og en kurv</h1>
+			<p class="max-w-[560px] text-[21px]">
+				Du kaster fra utkastet og prøver å få discen i kurven på færrest mulig kast. Banen er gratis og åpen for alle, så du trenger bare en disc for å komme i gang.
 			</p>
 		</div>
+		<div class="ph aspect-square min-w-0 flex-[1_1_380px] rounded">
+			<img src="/arkiv/kurv-stovner.jpg" alt="Kurv med gult flagg mellom trærne på Stovner" width="640" height="640" fetchpriority="high" />
+		</div>
+	</section>
 
-		<div class="grid gap-6 md:grid-cols-[1fr_15rem] md:gap-10">
-			<div>
-				<h2 class="mb-2 text-xl font-semibold text-[var(--color-text)]">Hvor kan du spille?</h2>
-				<p class="leading-relaxed text-[var(--color-muted)]">
-					Stovner Discgolfpark er en 18-hulls bane i Stovnerlia. En runde tar omtrent to timer, og banen er vurdert som vanskelig. Er du ny, finnes det en kort layout med ni av de korteste hullene.
-					Banene våre er åpne og gratis for alle. Du kan ha med hund, vogn og barnevogn, men det er ikke toalett eller vann på banen.
-				</p>
-				<a href="/banene" class="mt-3 inline-block text-sm font-medium text-[var(--color-primary)] hover:underline">Se banene →</a>
+	<!-- Slik kommer du i gang -->
+	<section aria-labelledby="start" class="flex flex-col gap-7">
+		<h2 id="start" class="h2">Slik kommer du i gang</h2>
+		<ol class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-8">
+			{#each steps as step, i}
+				<li class="flex flex-col gap-2 border-t-[3px] border-green pt-4 dark:border-line">
+					<span class="font-display text-[40px] leading-none font-extrabold text-clay-text" aria-hidden="true">{i + 1}</span>
+					<strong class="text-xl">{step.title}</strong>
+					<span class="text-muted">{step.text}</span>
+					{#if step.link}
+						<a href={step.link.href} class="link inline-flex min-h-11 items-center self-start">{step.link.label}</a>
+					{/if}
+				</li>
+			{/each}
+		</ol>
+	</section>
+
+	<!-- Reglene -->
+	<section aria-labelledby="regler" class="flex flex-wrap gap-14">
+		<div class="min-w-0 flex-[1_1_260px]">
+			<h2 id="regler" class="h2 mb-3">Reglene, kort fortalt</h2>
+			<p class="text-muted">Det er alt du trenger for din første runde.</p>
+			<div class="mt-8 w-full max-w-[15rem]">
+				<HoleIllustration />
 			</div>
-			<img src="/arkiv/kurv-stovner.jpg" alt="Kurv med gult flagg mellom trærne på Stovner" width="640" height="640" class="aspect-square w-full max-w-[15rem] rounded-2xl object-cover" loading="lazy" decoding="async" />
 		</div>
+		<ul class="min-w-0 flex-[999_1_560px]">
+			{#each rules as rule, i}
+				<li class="py-3.5 {i < rules.length - 1 ? 'border-b border-line' : ''}">{rule}</li>
+			{/each}
+		</ul>
+	</section>
 
-		<div>
-			<h2 class="text-xl font-semibold text-[var(--color-text)]">Slik spiller du</h2>
-			<!-- Tegningen står over stegene på mobil og til høyre for dem fra md -->
-			<div class="mt-6 grid gap-8 md:grid-cols-[1fr_15rem] md:gap-10">
-				<div class="mx-auto w-full max-w-[15rem] md:order-2 md:mt-1">
-					<HoleIllustration />
-				</div>
-				<div class="md:order-1 [&>ol]:mt-0">
-					{@render numbered(steps)}
-				</div>
-			</div>
-		</div>
-
-		<div>
-			<h2 class="text-xl font-semibold text-[var(--color-text)]">Grunnregler</h2>
-			<dl class="mt-6 space-y-5">
-				{#each rules as rule}
-					<div>
-						<dt class="font-semibold text-[var(--color-text)]">{rule.term}</dt>
-						<dd class="mt-1 leading-relaxed text-[var(--color-muted)]">{rule.text}</dd>
-					</div>
-				{/each}
-			</dl>
-		</div>
-
-		<div>
-			<h2 class="text-xl font-semibold text-[var(--color-text)]">Vis hensyn</h2>
-			<p class="mt-2 leading-relaxed text-[var(--color-muted)]">Discgolf har en lang tradisjon for fair play, der spillerne selv passer på reglene.</p>
-			<ul class="mt-5 space-y-2.5">
-				{#each etiquette as line}
-					<li class="flex gap-3 leading-relaxed text-[var(--color-muted)]">
-						<span class="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]" aria-hidden="true"></span>
-						{line}
-					</li>
-				{/each}
-			</ul>
-		</div>
-
-		<div>
-			<h2 class="text-xl font-semibold text-[var(--color-text)]">Slik kaster du backhand</h2>
-			<p class="mt-2 leading-relaxed text-[var(--color-muted)]">Det vanligste kastet, og det de fleste lærer først.</p>
-			{@render numbered(backhand)}
-		</div>
-
-		<div>
-			<h2 class="mb-2 text-xl font-semibold text-[var(--color-text)]">Prøv sammen med andre</h2>
-			<p class="leading-relaxed text-[var(--color-muted)]">
-				Gjennom sesongen arrangerer klubben ligaspill og turneringer, og mange av dem passer for alle nivåer.
-				Se hva som er satt opp på arrangementssiden.
+	<!-- Vis hensyn og backhand: fast mørkegrønt felt, tekstfargene settes her -->
+	<section class="flex flex-wrap gap-10 rounded-md bg-green p-8 text-[#F2F0E8] sm:p-10">
+		<div class="flex min-w-0 flex-[1_1_300px] flex-col gap-3">
+			<h2 class="h3 text-4xl">Vis hensyn</h2>
+			<p class="text-on-green">
+				Ikke kast hvis du kan treffe folk eller dyr, og rop «FORE!» hvis kastet går mot noen. Stå stille når andre kaster. Vent til gruppa foran er ferdig, og spør før du går forbi. Knekk ingen greiner, og ta med søppelet hjem.
 			</p>
-			<a href="/arrangementer" class="mt-3 inline-block text-sm font-medium text-[var(--color-primary)] hover:underline">Se arrangementer →</a>
 		</div>
-
-		<div>
-			<h2 class="mb-2 text-xl font-semibold text-[var(--color-text)]">Utstyr</h2>
-			<p class="leading-relaxed text-[var(--color-muted)]">
-				Medlemmer kan låne utstyr fra klubben og får rabatt på discgolfutstyr fra wearediscgolf.
-				Lurer du på hva du trenger, er du velkommen til å ta kontakt.
+		<div class="flex min-w-0 flex-[1_1_300px] flex-col gap-3">
+			<h2 class="h3 text-4xl">Backhand</h2>
+			<p class="text-on-green">
+				Det vanligste kastet, og det de fleste lærer først. Stå med beina på skulderbredde og før armen bakover i brysthøyde. Trekk discen fram i en rett linje, roter overkroppen og flytt vekten over på forfoten.
 			</p>
-			<div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-				<a href="/bli-medlem" class="text-[var(--color-primary)] hover:underline">Om medlemskap →</a>
-				<a href="/kontakt" class="text-[var(--color-primary)] hover:underline">Kontakt oss →</a>
-			</div>
 		</div>
-	</div>
-</section>
+	</section>
+
+	<!-- Utstyr -->
+	<section aria-labelledby="utstyr" class="flex flex-wrap items-center gap-10 border-t-2 border-ink pt-10">
+		<div class="flex min-w-0 flex-[999_1_420px] flex-col gap-2.5">
+			<h2 id="utstyr" class="h3 text-4xl">Trenger du utstyr?</h2>
+			<p class="text-muted2">Medlemmer kan låne utstyr fra klubben og får rabatt hos WeAreDiscgolf. Spør oss om hvordan lånet fungerer.</p>
+		</div>
+		<div class="flex flex-[1_1_260px] flex-wrap items-center gap-4">
+			<a href="/bli-medlem" class="btn btn-clay">Bli medlem</a>
+			<a href="/kontakt" class="link inline-flex min-h-11 items-center">Kontakt oss</a>
+		</div>
+	</section>
+</div>

@@ -1,22 +1,27 @@
 <script lang="ts">
-	import EventCard from '$lib/components/EventCard.svelte';
+	import EventRow from '$lib/components/EventRow.svelte';
 	import ShareMeta from '$lib/components/ShareMeta.svelte';
-	import { events, closedCourse } from '$lib/data/content';
+	import StatusBanner from '$lib/components/StatusBanner.svelte';
+	import { events, courses } from '$lib/data/content';
 	import { liveEvent, osloToday } from '$lib/events/live';
 
 	const today = osloToday();
-	const current = liveEvent(events, today);
-	const live = current?.event;
-	// Vinterstengt o.l. vises i samme stripe når ingen turnering har forrang
-	const closed = current ? undefined : closedCourse(today);
-	// Det som vises i stripen, hopper «Neste arrangement» over
-	const upcomingEvents = events.filter(e => (!e.endDate || e.endDate >= today) && e !== live);
-	const nextEvent = upcomingEvents[0];
+	// Det som vises i statusstripen, hopper «Det skjer» over
+	const live = liveEvent(events, today)?.event;
+	const notEnded = (e: (typeof events)[number]) => !e.endDate || e.endDate >= today;
+	const isWeekly = (e: (typeof events)[number]) => e.category.includes('Ukentlig');
 
-	const cards = [
-		{ href: '/ny-til-discgolf', title: 'Ny til discgolf', text: 'Slik prøver du sporten.', image: '/forside/ny-til-discgolf.webp' },
-		{ href: '/banene', title: 'Banene', text: 'Hull, lengde og kart.', image: '/forside/banene.webp' },
-		{ href: '/arrangementer', title: 'Arrangementer', text: 'Turneringer og ligaspill.', image: '/forside/arrangementer.webp' }
+	// Kommende enkeltarrangementer og ligaer, men Torsdagsgolf får egen rad nederst (som i designet)
+	const torsdagsgolf = events.find((e) => e.title === 'Torsdagsgolf' && notEnded(e));
+	const upcoming = events.filter((e) => notEnded(e) && e !== live && e.title !== 'Torsdagsgolf').slice(0, torsdagsgolf ? 2 : 3);
+
+	const [stovner, forsheimer] = courses;
+	const km = (m: number) => m.toLocaleString('nb-NO');
+
+	const strip = [
+		{ src: '/wulf.jpg', alt: 'Spiller i Stovner Frisbeeklubb-drakt ser utover banen', position: 'object-[50%_30%]' },
+		{ src: '/ncmaster.jpg', alt: 'Gruppebilde av spillere samlet etter en turnering', position: 'object-center' },
+		{ src: '/sponsor.jpg', alt: 'Spillere samlet under WeAreDiscgolf-teltet ved banen', position: 'object-[50%_40%]' }
 	];
 </script>
 
@@ -62,149 +67,97 @@
 
 <ShareMeta title="Stovner Frisbeeklubb" description="En discgolfperle nord i Groruddalen siden 1985." />
 
-<!-- Pågår nå / I morgen: dagen før og de dagene en turnering bruker en av klubbens baner -->
-{#if current && live}
-	<div data-event={live.title} class="border-b border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
-		<div class="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-3 text-[15px] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-			<p class="text-[var(--color-text)]">
-				<span class="mr-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-text)]">
-					<!-- Oransje bare på prikken: oransje tekst på den lyse oransje flaten når ikke AA-kontrast -->
-					<span class="h-2 w-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
-					{current.when === 'today' ? 'Pågår nå' : 'I morgen'}
-				</span>
-				<span class="font-semibold">{live.title}</span> på {live.course} {current.when === 'today' ? 'i dag' : 'i morgen'}.
-				<span class="text-[var(--color-muted)]">Banen kan være stengt for andre spillere under arrangementet.</span>
+<StatusBanner />
+
+<!-- Toppseksjon: fast mørkegrønn i begge modusene, så tekstfargene settes her -->
+<section class="bg-green text-[#F2F0E8]">
+	<div class="wrap flex flex-wrap items-end gap-10 pt-16">
+		<div class="flex min-w-0 flex-[999_1_460px] flex-col gap-[22px] pb-16">
+			<p class="label text-peach">Siden 1985</p>
+			<h1 class="h1">Discgolf i Groruddalen</h1>
+			<p class="max-w-[540px] text-[21px]">
+				Vi er en av Norges eldste discidrettsklubber. Vi driver to gratis baner, Stovner og Forsheimer, og arrangerer ligaer, turneringer og Torsdagsgolf for alle nivåer.
 			</p>
-			{#if !live.link}
-				<!-- Ingen lenke ennå: ingen «Mer info» -->
-			{:else if live.link.startsWith('http')}
-				<a href={live.link} target="_blank" rel="noopener noreferrer" data-track="frontpage-live" class="shrink-0 text-sm font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {live.title} (åpnes i ny fane)</span> <span aria-hidden="true">↗</span></a>
-			{:else}
-				<a href={live.link} data-track="frontpage-live" class="shrink-0 text-sm font-semibold text-[var(--color-primary)] hover:underline">Mer info<span class="sr-only"> om {live.title}</span> <span aria-hidden="true">→</span></a>
-			{/if}
-		</div>
-	</div>
-{:else if closed?.closed}
-	<div class="border-b border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
-		<div class="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-3 text-[15px] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-			<p class="text-[var(--color-text)]">
-				<span class="mr-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-text)]">
-					<span class="h-2 w-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
-					Vinterstengt
-				</span>
-				<span class="font-semibold">{closed.name}</span>.
-				<span class="text-[var(--color-muted)]">{closed.closed.text}</span>
-			</p>
-			<a href="/banene" data-track="frontpage-closed" class="shrink-0 text-sm font-semibold text-[var(--color-primary)] hover:underline">Se banene <span aria-hidden="true">→</span></a>
-		</div>
-	</div>
-{/if}
-
-<!-- Hero -->
-<section class="mx-auto max-w-6xl px-4 pt-3">
-	<div class="aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--color-surface-2)] md:aspect-[21/9]">
-		<img
-			src="/forside/hero.webp"
-			alt="Spillere på banen på Stovner, sett gjennom blomstrende busker"
-			width="1400"
-			height="1050"
-			class="h-full w-full object-cover object-[50%_38%]"
-			fetchpriority="high"
-		/>
-	</div>
-
-	<div class="max-w-2xl pb-12 pt-7 md:pb-20 md:pt-12">
-		<p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">
-			Stovner Frisbeeklubb · Siden 1985
-		</p>
-		<h1 class="mb-4 mt-3.5 text-balance text-3xl font-bold leading-[1.08] tracking-tight text-[var(--color-text)] sm:text-4xl md:text-5xl">
-			En discgolfperle nord i Groruddalen
-		</h1>
-		<p class="max-w-lg text-base text-[var(--color-muted)] md:text-lg">
-			En av Norges eldste discidrettsklubber. Banene er åpne og gratis for alle.
-		</p>
-		<div class="mt-7 flex flex-wrap gap-2.5">
-			<a
-				href="/bli-medlem"
-				data-track="frontpage-hero"
-				class="rounded-lg bg-[var(--color-accent)] px-[22px] py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-dark)]"
-			>
-				Bli medlem
-			</a>
-			<a
-				href="/banene"
-				class="rounded-lg border border-[var(--color-text)]/25 px-[22px] py-3 text-sm font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-			>
-				Se banene
-			</a>
-		</div>
-	</div>
-</section>
-
-<!-- Next event -->
-{#if nextEvent}
-	<section data-event={nextEvent.title} class="bg-[var(--color-surface-2)] py-14 md:py-20">
-		<div class="mx-auto max-w-6xl px-4">
-			<div class="grid gap-7 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-16">
-				<div>
-					<p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">Neste arrangement</p>
-					<h2 class="mt-2.5 text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-text)] md:text-3xl">{nextEvent.title}</h2>
-					<p class="mt-3.5 max-w-[30rem] text-[15px] text-[var(--color-muted)]">{nextEvent.description}</p>
-				</div>
-				<div>
-					<p class="text-xl font-semibold tracking-tight text-[var(--color-text)] md:text-2xl">{nextEvent.date}</p>
-					{#if nextEvent.course}
-						<p class="mt-1 text-[15px] text-[var(--color-muted)]">{nextEvent.course}</p>
-					{/if}
-					<div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[var(--color-primary)]">
-						{#if !nextEvent.link}
-							<span class="font-normal text-[var(--color-muted)]">Mer info kommer</span>
-						{:else if nextEvent.link.startsWith('http')}
-							<a href={nextEvent.link} target="_blank" rel="noopener noreferrer" class="hover:underline">{nextEvent.linkText} ↗</a>
-						{:else}
-							<a href={nextEvent.link} class="hover:underline">{nextEvent.linkText} →</a>
-						{/if}
-						<a href="/arrangementer" class="hover:underline">Alle arrangementer →</a>
-					</div>
-				</div>
+			<div class="flex flex-wrap items-center gap-5">
+				<a href="/ny-til-discgolf" data-track="frontpage-hero" class="btn btn-peach">Ny til discgolf? Start her</a>
+				<a href="/banene" class="inline-flex min-h-11 items-center font-bold text-[#F2F0E8] underline underline-offset-3 hover:decoration-2">Se banene</a>
 			</div>
 		</div>
-	</section>
-{/if}
-
-<!-- Get started -->
-<section class="py-14 md:py-20">
-	<div class="mx-auto max-w-6xl px-4">
-		<p class="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">Kom i gang</p>
-		<h2 class="mt-2.5 text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--color-text)] md:text-3xl">Alt du trenger for å spille</h2>
-		<div class="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-7">
-			{#each cards as card}
-				<a href={card.href} class="group block">
-					<div class="aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--color-surface-2)]">
-						<img src={card.image} alt="" class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" loading="lazy" decoding="async" />
-					</div>
-					<h3 class="mb-0.5 mt-3.5 text-[17px] font-semibold tracking-tight text-[var(--color-text)] transition-colors group-hover:text-[var(--color-primary)]">{card.title}</h3>
-					<p class="text-sm text-[var(--color-muted)]">{card.text}</p>
-				</a>
-			{/each}
+		<div class="ph aspect-[4/5] min-w-0 flex-[1_1_420px] rounded-t bg-green-2 max-sm:aspect-[4/3]">
+			<img
+				src="/forside/hero.webp"
+				alt="Spillere på banen på Stovner, sett gjennom blomstrende busker"
+				width="1400"
+				height="1050"
+				class="object-[50%_40%]"
+				fetchpriority="high"
+			/>
 		</div>
 	</div>
 </section>
 
-<!-- Grasrotandelen -->
-<section class="bg-[var(--color-surface-2)] py-10 md:py-12">
-	<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 md:flex-row md:items-center md:justify-between md:gap-8">
-		<p class="text-[15px] text-[var(--color-text)]">
-			<span class="font-semibold">Støtt oss gratis via Grasrotandelen.</span>
-			<span class="text-[var(--color-muted)]">7 % av ditt Norsk Tipping-spill går til klubben.</span>
-		</p>
-		<a
-			href="https://www.norsk-tipping.no/grasrotandelen/din-mottaker/894417382"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="shrink-0 text-sm font-medium text-[var(--color-primary)] hover:underline"
-		>
-			Velg oss ↗
-		</a>
-	</div>
-</section>
+<div class="wrap flex flex-col gap-[88px] pt-[72px] pb-[88px]">
+	<!-- Det skjer -->
+	<section aria-labelledby="det-skjer" class="flex flex-wrap gap-x-12 gap-y-4">
+		<div class="min-w-0 flex-[1_1_260px]">
+			<h2 id="det-skjer" class="h2 mb-3">Det skjer</h2>
+			<a href="/arrangementer" class="link inline-flex min-h-11 items-center">Alle arrangementer</a>
+		</div>
+		<ul class="min-w-0 flex-[999_1_560px] border-t border-line">
+			{#each upcoming as event}
+				<EventRow title={event.title} date={event.date} description={event.description} link={event.link} linkText={event.linkText} />
+			{/each}
+			{#if torsdagsgolf}
+				<EventRow title="Torsdagsgolf" date="Torsdager" description={`${torsdagsgolf.date}. ${torsdagsgolf.description}`} link={torsdagsgolf.link} linkText={torsdagsgolf.linkText} />
+			{/if}
+			{#if upcoming.length === 0 && !torsdagsgolf}
+				<li class="border-b border-line py-6 text-muted">Ingen arrangementer er satt opp ennå. Følg med her og i UDisc.</li>
+			{/if}
+		</ul>
+	</section>
+
+	<!-- Banene -->
+	<section aria-labelledby="baner" class="flex flex-col gap-6">
+		<div class="flex flex-wrap items-baseline justify-between gap-3">
+			<h2 id="baner" class="h2">To baner, begge gratis</h2>
+			<a href="/banene" class="link inline-flex min-h-11 items-center">Mer om banene</a>
+		</div>
+		<div class="flex flex-wrap gap-6">
+			<a href="/banene" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-ink no-underline">
+				<div class="ph aspect-[3/2] rounded">
+					<img src="/forside/banene.webp" alt="Kurv i skogkanten på Stovner Discgolfpark" width="800" height="450" loading="lazy" decoding="async" />
+				</div>
+				<span class="h3 text-[28px] group-hover:underline">{stovner.name}</span>
+				<span class="text-muted">{stovner.holes} hull, par {stovner.par}, {km(stovner.distanceM)} m. Teknisk og bratt i Stovnerlia, med kortbane for nybegynnere. T-bane til Rommen.</span>
+			</a>
+			<!-- Forskjøvet 48px ned. Vi har ikke eget bilde fra Forsheimer ennå, så kortet er bare tekst. -->
+			<a href="/banene" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 border-t-[3px] border-green pt-5 text-ink no-underline sm:mt-12 dark:border-line">
+				<span class="h3 text-[28px] group-hover:underline">Forsheimer DiscgolfPark</span>
+				<span class="text-muted">{forsheimer.holes} hull, par {forsheimer.par}, {km(forsheimer.distanceM)} m. Utfordrende terreng med stor høydeforskjell. T-bane til Rommen eller Stovner.</span>
+			</a>
+		</div>
+	</section>
+
+	<!-- Bli med i klubben: fremhevet felt -->
+	<section aria-labelledby="bli-med" class="flex flex-wrap items-center gap-10 rounded-md bg-panel p-8 sm:p-10">
+		<div class="flex min-w-0 flex-[999_1_420px] flex-col gap-3">
+			<h2 id="bli-med" class="h2 text-[40px]">Bli med i klubben</h2>
+			<p class="text-muted2">
+				Medlemskap gir deg ligaer, klubbtur, klubbmesterskap, innetrening om vinteren og rabatt hos WeAreDiscgolf. Kontingenten går rett til banene.
+			</p>
+		</div>
+		<div class="flex flex-[1_1_240px] flex-col gap-3">
+			<p><span class="font-display text-5xl leading-none font-extrabold">500 kr</span> <span class="text-muted">senior per år</span></p>
+			<a href="/bli-medlem" data-track="frontpage-membership" class="btn btn-clay self-start">Se medlemskap</a>
+		</div>
+	</section>
+
+	<!-- Bildestripe 3:4, midterste bilde 48px ned. På mobil en rad man sveiper sidelengs. -->
+	<section aria-label="Bilder fra klubben" class="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-1 sm:mx-0 sm:px-0">
+		{#each strip as photo, i}
+			<div class="ph aspect-[3/4] flex-[1_0_240px] snap-start rounded {i === 1 ? 'mt-12' : ''}">
+				<img src={photo.src} alt={photo.alt} class={photo.position} loading="lazy" decoding="async" />
+			</div>
+		{/each}
+	</section>
+</div>
