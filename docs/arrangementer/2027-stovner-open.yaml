@@ -1,0 +1,58 @@
+kind: dgscene-tournament
+title: Stovner Open 2027
+slug: stovner-open-2027
+course: Stovner Discgolfpark
+
+dates:
+  start: 2027-05-29
+  end: 2027-05-30
+  schedule:
+    - { date: 2027-05-29, time: "09:00", label: "Runde 1", start: golfstart }   # blandede grupper på tvers av klasser
+    - { date: 2027-05-30, time: "09:00", label: "Runde 2", start: golfstart }   # klassevise grupper etter resultat
+
+format:
+  rounds: 2
+  start: golfstart
+  layout: "Tilnærmet samme turneringslayout som Stovner Open 2026, caddybok kommer"
+  players: singles
+
+pdga:
+  sanctioned: true
+  tier: C
+
+divisions:
+  - { code: MPO, fee: 600 }
+  - { code: FPO, fee: 600 }
+  - { code: MP40, fee: 600 }
+  - { code: FP40, fee: 300 }
+  - { code: MA3, fee: 600 }
+  - { code: FA3, fee: 300 }
+  - { code: MA4, fee: 600 }
+  - { code: FA4, fee: 300 }
+  - { code: MJ18, fee: 300 }
+  - { code: FJ18, fee: 300 }
+  min_players_per_division: 6   # 5 eller færre kan slås sammen
+
+registration:
+  where: dgscene
+  closes: 2027-05-28T23:59
+  priority: none
+  refund: "Avmelding innen 15. mai 2027: refusjon minus 75 kr i administrasjonsgebyr. Etter det kun med legeerklæring."
+
+staff:
+  - { name: Henrik Broum, role: TD }
+  - { name: Elias Sagmo Larsen, role: Datamann }
+
+player_pack: "Kommer senere"
+prizes: "Kommer senere"
+
+links:
+  dgscene: https://www.discgolfscene.com/tournament/Stovner_Open_2027
+  udisc:
+
+sheet:
+  category: [Turnering, PDGA]
+  link_text: Mer info på DGScene
+
+texts:
+  sheet: Årets store turnering på hjemmebanen – PDGA C-tier over to dager med golfstart, og spillere fra hele landet.

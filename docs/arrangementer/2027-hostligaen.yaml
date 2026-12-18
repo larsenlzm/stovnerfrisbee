@@ -1,0 +1,22 @@
+kind: dgscene-league
+title: Høstligaen 2027
+slug: hostligaen-2027
+course: Stovner Discgolfpark
+
+dates:
+  start: 2027-08-11
+  end: 2027-09-15
+  weekday: onsdag
+
+registration:
+  where: dgscene
+
+links:
+  dgscene:        # ikke opprettet ennå: siden viser «Mer info kommer»
+
+sheet:
+  category: [Ukentlig, Liga]
+  link_text: Mer info på DGScene
+
+texts:
+  sheet: Ligaspill på Stovner hver onsdag fra august til midten av september, åpent for alle nivåer.

@@ -1,0 +1,22 @@
+kind: dgscene-league
+title: Vårligaen 2027
+slug: varligaen-2027
+course: Stovner Discgolfpark
+
+dates:
+  start: 2027-04-28
+  end: 2027-06-16
+  weekday: onsdag
+
+registration:
+  where: dgscene
+
+links:
+  dgscene:        # ikke opprettet ennå: siden viser «Mer info kommer»
+
+sheet:
+  category: [Ukentlig, Liga]
+  link_text: Mer info på DGScene
+
+texts:
+  sheet: Ligaspill på Stovner hver onsdag gjennom våren, åpent for alle nivåer.

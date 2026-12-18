@@ -1,6 +1,6 @@
 kind: dgscene-tournament
-title: Åpningsturnering Stovner 2027
-slug: apningsturnering-stovner-2027
+title: Sesongåpning Stovner 2027
+slug: sesongapning-stovner-2027
 course: Stovner Discgolfpark
 
 dates:
@@ -48,7 +48,7 @@ extras:
 links:
   dgscene: https://www.discgolfscene.com/tournament/Apningsturnering_Stovner_2027
   udisc:
-  flyer: ~/flyer-apningsturnering-stovner/apningsturnering-stovner-2027.svg
+  flyer: ~/flyer-sesongapning-stovner/sesongapning-stovner-2027.svg
 
 sheet:
   category: [Turnering, PDGA]
