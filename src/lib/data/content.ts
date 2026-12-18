@@ -21,8 +21,8 @@ export const courses = [
 		amenities: { dogs: true, cart: true, stroller: true, restrooms: false, water: false },
 		udiscLink: 'https://udisc.com/courses/stovner-discgolfpark-iohl',
 		beginners: [
-			'Kort layout med ni av de korteste hullene, laget for nybegynnere.',
-			'Treningsområde med driving range finnes ved klubbhuset ved hull 2.'
+			'Nybegynnere kan spille en kortbane med de ni korteste hullene.',
+			'Det er en kasteplass ved klubbhuset ved hull 2.'
 		],
 		directions: [
 			'T-bane linje 5 til Rommen, ca. 6 minutter å gå til banen.',

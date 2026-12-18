@@ -100,6 +100,7 @@
 	<section id="styret" aria-labelledby="styret-h" class="flex scroll-mt-24 flex-wrap gap-12">
 		<div class="min-w-0 flex-[1_1_260px]">
 			<h2 id="styret-h" class="h2">Styret</h2>
+			<p class="mt-4 text-muted">Spørsmål om turneringer går til <a href="mailto:td@stovnerfrisbee.no" class="link">td@stovnerfrisbee.no</a>.</p>
 		</div>
 		<ul class="grid min-w-0 flex-[999_1_560px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-6">
 			{#each boardMembers as member}

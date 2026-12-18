@@ -101,6 +101,7 @@
 	<section aria-labelledby="det-skjer" class="flex flex-wrap gap-x-12 gap-y-4">
 		<div class="min-w-0 flex-[1_1_260px]">
 			<h2 id="det-skjer" class="h2 mb-3">Det skjer</h2>
+			<p class="mb-3 text-muted">Sesongen starter i april.</p>
 			<a href="/arrangementer" class="link inline-flex min-h-11 items-center">Alle arrangementer</a>
 		</div>
 		<ul class="min-w-0 flex-[999_1_560px] border-t border-line">

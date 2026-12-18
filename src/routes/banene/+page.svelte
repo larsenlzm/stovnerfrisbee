@@ -84,7 +84,7 @@
 
 					<p>{course.description}{'designer' in course && course.designer ? ` Banen er tegnet av ${course.designer}.` : ''}</p>
 					{#if 'beginners' in course && course.beginners}
-						<p><strong>For nybegynnere:</strong> {course.beginners.join(' ')}</p>
+						<p>{course.beginners.join(' ')}</p>
 					{/if}
 					<p><strong>Kom deg dit:</strong> {course.directions.join(' ')}</p>
 
@@ -120,8 +120,7 @@
 
 	<section class="flex flex-wrap items-center gap-8 rounded-md bg-panel p-8 md:p-9">
 		<p class="min-w-0 flex-[999_1_420px] text-xl">
-			Første gang? Banene er gratis, så du trenger bare en disc.
-			<a href="/ny-til-discgolf" class="link">Slik spiller du discgolf</a>
+			Banene drives av medlemskontingent og dugnad. Vil du hjelpe til, er medlemskap det beste stedet å starte.
 		</p>
 		<a href="/bli-medlem" class="btn btn-clay">Bli medlem</a>
 	</section>
