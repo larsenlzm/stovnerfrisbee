@@ -124,7 +124,7 @@
 			<a href="/banene" class="link inline-flex min-h-11 items-center">Mer om banene</a>
 		</div>
 		<div class="flex flex-wrap gap-6">
-			<a href="/banene" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-ink no-underline">
+			<a href="/banene#stovner" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-ink no-underline">
 				<div class="ph aspect-[3/2] rounded">
 					<img src="/rocker.jpg" alt="Kurv med gult flagg på gresset foran det røde klubbhuset på Stovner" width="1920" height="1080" loading="lazy" decoding="async" />
 				</div>
@@ -132,7 +132,7 @@
 				<span class="text-muted">{stovner.holes} hull, par {stovner.par}, {km(stovner.distanceM)} m. Teknisk og bratt i Stovnerlia, med kortbane for nybegynnere. T-bane til Rommen.</span>
 			</a>
 			<!-- Forskjøvet 48px ned -->
-			<a href="/banene" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-ink no-underline sm:mt-12">
+			<a href="/banene#forsheimer" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-ink no-underline sm:mt-12">
 				<div class="ph aspect-[3/2] rounded">
 					<img src="/forsheimer.jpg" alt="Kurv med en oransje disc på en bergknaus i solnedgang på Forsheimer" width="1600" height="1200" loading="lazy" decoding="async" />
 				</div>
@@ -151,7 +151,7 @@
 			</p>
 		</div>
 		<div class="flex flex-[1_1_240px] flex-col gap-3">
-			<p><span class="font-display text-5xl leading-none font-extrabold">500 kr</span> <span class="text-muted">senior per år</span></p>
+			<p><span class="block font-display text-5xl leading-none font-extrabold">500 kr</span> <span class="mt-1 block whitespace-nowrap text-muted">senior per år</span></p>
 			<a href="/bli-medlem" data-track="frontpage-membership" class="btn btn-clay self-start">Se medlemskap</a>
 		</div>
 	</section>

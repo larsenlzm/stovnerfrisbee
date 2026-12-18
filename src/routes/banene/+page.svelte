@@ -45,7 +45,7 @@
 		{@const closed = 'closed' in course && course.closed && today >= course.closed.from ? course.closed : undefined}
 		{@const photo = photos[course.name]}
 		{@const id = `bane-${i + 1}`}
-		<section aria-labelledby={id} class="flex flex-col gap-8">
+		<section id={i === 0 ? 'stovner' : 'forsheimer'} aria-labelledby={id} class="flex scroll-mt-24 flex-col gap-8">
 			{#if photo}
 				<div class="ph aspect-[3/2] rounded-[4px] md:aspect-[21/9]">
 					<img src={photo.src} alt={photo.alt} class="object-[50%_40%]" />
