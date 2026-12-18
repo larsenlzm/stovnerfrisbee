@@ -33,6 +33,7 @@
     "xlsx": "^0.18.5"
   },
   "dependencies": {
+    "@auth/sveltekit": "^1.11.3",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/source-sans-3": "^5.3.2",
     "@neondatabase/serverless": "^1.2.2",

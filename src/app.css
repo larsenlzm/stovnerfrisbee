@@ -212,3 +212,24 @@ body {
 		padding-inline: 24px;
 	}
 }
+
+@layer components {
+/* Admin: lys bakgrunn, hvite kort, 16px tekst (design.md, Admin) */
+.admin { background: #f4f3ee; color: #1a1f1b; font-size: 16px; line-height: 1.5; }
+.admin a { color: #1f3d2b; }
+.admin a:hover { color: #ad4a21; }
+.a-card { background: #fff; border: 1px solid #e0dccf; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.a-in { font: inherit; font-size: 16px; color: #1a1f1b; background: #fff; border: 1px solid #c9c4b4; border-radius: 8px; padding: 10px 12px; min-height: 44px; width: 100%; }
+.a-in:focus { outline: 3px solid #e8a27c; outline-offset: 1px; border-color: #1f3d2b; }
+.a-lb { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+.a-hint { font-weight: 400; font-size: 14px; color: #5a615b; }
+.a-badge { display: inline-block; font-weight: 600; font-size: 14px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.a-published { background: #ddebe1; color: #14381f; }
+.a-draft { background: #f7e3d6; color: #7a2e0e; }
+.a-neutral { background: #e9e6dc; color: #3b423d; }
+.a-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 700; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.a-btn-primary { background: #c2562a; color: #fff !important; border: none; }
+.a-btn-primary:hover { background: #a84820; }
+.a-btn-outline { background: #fff; color: #1a1f1b !important; border: 1.5px solid #1a1f1b; }
+.a-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+}

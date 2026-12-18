@@ -43,7 +43,9 @@ export function initAnalytics() {
 		cookieless_mode: 'always',
 		capture_pageview: 'history_change',
 		capture_pageleave: true,
-		disable_session_recording: true
+		disable_session_recording: true,
+		// Admin spores ikke
+		before_send: (e) => (e && location.pathname.startsWith('/admin') ? null : e)
 	});
 	initialized = true;
 
