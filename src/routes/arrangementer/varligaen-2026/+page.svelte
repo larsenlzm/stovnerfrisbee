@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { track } from '$lib/analytics';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import data from '$lib/data/varligaen2026.json';
 
@@ -48,6 +49,17 @@
 	let selectedDiv = $state('alle');
 	let selectedView = $state<'totalt' | 'runder' | 'baner'>('totalt');
 	let selectedRound = $state(1);
+
+	// Hvilke divisjoner, visninger og runder folk ser på. Første kjøring er startvisningen, den telles ikke.
+	let firstView = true;
+	$effect(() => {
+		const props = { division: selectedDiv, view: selectedView, round: selectedView === 'runder' ? selectedRound : undefined };
+		if (firstView) {
+			firstView = false;
+			return;
+		}
+		track('results_view', { event_title: 'Vårligaen 2026', ...props });
+	});
 
 	const overviewData = $derived(
 		availableDivs.map(divCode => {

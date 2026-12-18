@@ -70,7 +70,7 @@
 <StatusBanner />
 
 <!-- Toppseksjon: fast mørkegrønn i begge modusene, så tekstfargene settes her -->
-<section class="bg-green text-[#F2F0E8]">
+<section data-track-section="hero" class="bg-green text-[#F2F0E8]">
 	<div class="wrap flex flex-wrap items-end gap-10 pt-16">
 		<div class="flex min-w-0 flex-[999_1_460px] flex-col gap-[22px] pb-16">
 			<p class="label text-peach">Siden 1985</p>

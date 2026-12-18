@@ -3,6 +3,7 @@
 	import EventRow from '$lib/components/EventRow.svelte';
 	import { events } from '$lib/data/content';
 	import { osloToday } from '$lib/events/live';
+	import { track } from '$lib/analytics';
 
 	const today = osloToday();
 	const upcoming = events.filter(e => !e.endDate || e.endDate >= today);
@@ -120,7 +121,10 @@
 				{#if ended.length > ENDED_CUTOFF}
 					<button
 						type="button"
-						onclick={() => (showAllEnded = !showAllEnded)}
+						onclick={() => {
+							showAllEnded = !showAllEnded;
+							track('ended_events_toggle', { open: showAllEnded });
+						}}
 						aria-expanded={showAllEnded}
 						aria-controls="avsluttede-liste"
 						class="btn btn-outline mt-6 cursor-pointer"

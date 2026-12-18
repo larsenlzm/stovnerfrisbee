@@ -1,6 +1,6 @@
 # Analytics
 
-Bruksstatistikk med PostHog (EU, uten cookies). Mål: se hvor mange som går fra arrangementssiden til eksterne lenker, og hvor mange som trykker «Bli medlem» og videre til Spond.
+Bruksstatistikk med PostHog (EU, uten cookies). Mål: måle så mye som er nyttig for å vite hva vi skal forbedre. Hvilke knapper og kort som brukes, hvor folk går videre (eksternt og internt), hvem som trykker «Bli medlem» og går videre til Spond, hvilke resultater som leses og hvilke sider som ikke finnes.
 
 ## Oppsett
 
@@ -26,21 +26,38 @@ Bruksstatistikk med PostHog (EU, uten cookies). Mål: se hvor mange som går fra
 | `outbound_click` | Klikk på lenke til annet domene | `destination`, `href`, `from_path`, `location`, `label`, `event_title` |
 | `member_cta_click` | Klikk på lenke til `/bli-medlem` | `href`, `from_path`, `location`, `label` |
 | `calendar_click` | Klikk på «Legg i kalenderen» eller «Google Kalender» (`data-calendar`) | `href`, `from_path`, `location`, `label`, `method` (`ics`/`google`) |
+| `internal_click` | Klikk på intern lenke (ikke `/bli-medlem`) | `to_path`, `to_hash`, `href`, `from_path`, `location`, `section`, `label`, `event_title` |
+| `contact_click` | Klikk på `mailto:` eller `tel:` | `method` (`email`/`phone`), `address`, `from_path`, `location`, `section`, `label` |
+| `theme_toggle` | Bytte mellom lys og mørk modus | `to` (`light`/`dark`), `source` (`header`/`mobile-menu`) |
+| `mobile_menu_open` | Åpne menyen på mobil | `from_path` |
+| `ended_events_toggle` | «Vis flere»/«Vis færre» under Avsluttede på Arrangementer | `open` |
+| `disclosure_toggle` | Åpne eller lukke en sammenleggbar seksjon (For medlemmer) | `id`, `title`, `open` |
+| `results_view` | Bytte divisjon, visning eller runde på resultatsiden | `event_title`, `division`, `view`, `round` |
+| `page_error` | Feilside vises (404 o.l.) | `status`, `path`, `referrer` |
+
+Alle hendelser har superegenskapen `theme` (`light`/`dark`), så vi ser hvor mange som bruker mørk modus. Alle lenkeklikk har `section`: nærmeste `data-track-section` (`header`, `mobile-menu`, `footer`, `hero`, `page-header`, `status-banner`), ellers id-en til seksjonens overskrift (`aria-labelledby`, f.eks. `det-skjer`, `baner`, `bli-med`).
+
+`$pageleave` (på) gir hvor langt ned folk scroller (`$prev_pageview_max_scroll_percentage`) og tid på siden. Heatmaps og web vitals er slått på i prosjektet.
 
 Merking i markup:
 
 - `nc.stovnerfrisbee.no` deler stier med hovedsiden (f.eks. `/`), så filtrer eller del opp på `$host` i innsikter.
 - Kalenderlenkene på Norges Cup-siden har `location` `nc-ics` og `nc-google`.
-- `data-track="<navn>"` på en lenke gir `location` (f.eks. `nav-desktop` for «Bli medlem» i toppmenyen på alle skjermbredder, `frontpage-hero`, `frontpage-live` og `frontpage-closed` for statusstripen, `frontpage-membership`, `footer-grasrot`, `bli-medlem-spond`, `banene-status` for statuslinjen på Banene). `nav-mobile-menu` brukes ikke lenger etter redesignet i desember 2026. Uten den brukes sidens sti.
+- `data-track="<navn>"` på en lenke gir `location` (f.eks. `nav` for «Bli medlem» i toppmenyen, `frontpage-hero` for «Ny til discgolf? Start her», `frontpage-live` og `frontpage-closed` for statusstripen, `frontpage-membership`, `footer-grasrot`, `bli-medlem-spond`, `banene-status` for statuslinjen på Banene). Uten den brukes sidens sti.
+- Endret i redesignet desember 2026: `nav-desktop` og `nav-mobile-menu` ble til `nav` (knappen står nå i toppmenyen på alle skjermbredder; bruk `$device_type` for å skille). `frontpage-hero` satt før på «Bli medlem» og sitter nå på «Ny til discgolf? Start her».
+- `data-track-section="<navn>"` på et område gir `section` på alle lenkeklikk inni det.
 - `data-calendar="ics|google"` på kalenderlenker gir `calendar_click` med `method`. Slike lenker telles ikke i tillegg som `outbound_click`.
 - `data-event="<tittel>"` på en arrangementskort gir `event_title` på klikk inni kortet.
 
-Nye eksterne lenker spores automatisk. Legg til `data-track` bare når samme lenke finnes flere steder og vi vil skille dem.
+Nye lenker spores automatisk (eksterne, interne og e-post), med `section` fra området de står i. Legg til `data-track` bare når samme lenke finnes flere steder i samme seksjon og vi vil skille dem. For knapper og andre ting som ikke er lenker: kall `track('navn', { … })` fra `$lib/analytics` og legg hendelsen i tabellen over.
 
 ## Tratter å bygge når det er trafikk
 
-1. «Bli medlem»-klikk (`member_cta_click`) → `/bli-medlem` → utgående klikk til Spond.
+1. «Bli medlem»-klikk (`member_cta_click`) → `/bli-medlem` → utgående klikk til Spond (`location` `bli-medlem-spond`).
 2. `/arrangementer` → `outbound_click`, fordelt på `destination` og `event_title`.
+3. Forsiden: `internal_click` fordelt på `section` og `label`. Hvilke deler av forsiden fører folk videre?
+4. Nybegynnere: `/` → `/ny-til-discgolf` (`frontpage-hero`) → `/banene` eller `/bli-medlem`.
+5. `page_error` fordelt på `path` og `referrer`, for å finne døde lenker.
 
 ## Prosjekt
 

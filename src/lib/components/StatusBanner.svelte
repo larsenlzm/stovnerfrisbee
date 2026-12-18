@@ -11,7 +11,7 @@
 
 <!-- Peach-stripe under toppmenyen. Fast farge i begge modusene, så teksten er alltid mørk. -->
 {#if current && live}
-	<div data-event={live.title} class="bg-peach text-peach-ink">
+	<div data-event={live.title} data-track-section="status-banner" class="bg-peach text-peach-ink">
 		<div class="wrap flex flex-col gap-1 py-3 text-[17px] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
 			<p>
 				<span class="mr-1.5 font-bold tracking-[0.04em] uppercase">{current.when === 'today' ? 'Pågår nå:' : 'I morgen:'}</span>
@@ -32,7 +32,7 @@
 		</div>
 	</div>
 {:else if closed?.closed}
-	<div class="bg-peach text-peach-ink">
+	<div data-track-section="status-banner" class="bg-peach text-peach-ink">
 		<div class="wrap flex flex-col gap-1 py-3 text-[17px] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
 			<p>
 				<span class="mr-1.5 font-bold tracking-[0.04em] uppercase">Vinterstengt:</span>

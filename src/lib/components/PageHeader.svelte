@@ -18,7 +18,7 @@
 <ShareMeta title={`${title} · Stovner Frisbeeklubb`} description={subtitle} {image} {alt} />
 
 <!-- Stor overskrift som dominerer, valgfritt bilde (4:5) til høyre -->
-<header class="wrap pt-12 pb-14 md:pt-20 md:pb-20">
+<header data-track-section="page-header" class="wrap pt-12 pb-14 md:pt-20 md:pb-20">
 	{#if backHref}
 		<a href={backHref} class="link mb-6 inline-flex min-h-11 items-center">
 			<span aria-hidden="true" class="mr-1.5">←</span>{backLabel}

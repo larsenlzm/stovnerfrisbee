@@ -1,7 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 
+	import { track } from '$lib/analytics';
+
 	const notFound = $derived(page.status === 404);
+
+	// Døde lenker: hvilke adresser folk lander på som ikke finnes, og hvor de kom fra
+	$effect(() => {
+		track('page_error', { status: page.status, path: page.url.pathname, referrer: document.referrer || undefined });
+	});
 </script>
 
 <svelte:head>

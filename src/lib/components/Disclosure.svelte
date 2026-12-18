@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
+	import { track } from '$lib/analytics';
 
 	interface Props {
 		id: string;
@@ -22,7 +23,7 @@
 	});
 </script>
 
-<details {id} bind:open class="group scroll-mt-24 border-b border-line">
+<details {id} bind:open ontoggle={(e) => track('disclosure_toggle', { id, title, open: e.currentTarget.open })} class="group scroll-mt-24 border-b border-line">
 	<summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
 		<span>
 			<h2 class="text-[22px] leading-snug font-bold">{title}</h2>

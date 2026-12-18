@@ -45,8 +45,35 @@ export function initAnalytics() {
 		capture_pageleave: true,
 		disable_session_recording: true
 	});
+	initialized = true;
+
+	// Følger med på hver hendelse, så vi ser hvor mange som bruker mørk modus
+	posthog.register({ theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' });
 
 	document.addEventListener('click', trackLinkClick, { capture: true });
+}
+
+let initialized = false;
+
+// Egne hendelser fra komponenter (knapper, filtre o.l.). Gjør ingenting når sporing er av.
+export function track(event: string, props: Record<string, unknown> = {}) {
+	if (!initialized) return;
+	posthog.capture(event, { from_path: location.pathname, ...props });
+}
+
+// Kalles når besøkende bytter tema, så `theme` på senere hendelser stemmer
+export function setThemeProperty(theme: 'light' | 'dark') {
+	if (!initialized) return;
+	posthog.register({ theme });
+}
+
+// Hvor på siden lenken står: nærmeste data-track-section (toppmeny, mobilmeny, bunntekst, hero …),
+// ellers seksjonens overskrift-id
+function sectionOf(a: HTMLElement): string | undefined {
+	const marked = a.closest<HTMLElement>('[data-track-section]');
+	if (marked) return marked.dataset.trackSection;
+	const section = a.closest('section');
+	return section?.getAttribute('aria-labelledby') ?? (section?.id || undefined);
 }
 
 function trackLinkClick(e: MouseEvent) {
@@ -58,11 +85,22 @@ function trackLinkClick(e: MouseEvent) {
 		href: a.href,
 		from_path: location.pathname,
 		location: a.dataset.track ?? location.pathname,
+		section: sectionOf(a),
 		label: a.textContent?.trim().replace(/\s+/g, ' ')
 	};
 
 	if (a.dataset.calendar) {
 		posthog.capture('calendar_click', { ...props, method: a.dataset.calendar });
+		return;
+	}
+
+	// E-post og telefon: egen hendelse, ikke «utgående lenke» uten domene
+	if (url.protocol === 'mailto:' || url.protocol === 'tel:') {
+		posthog.capture('contact_click', {
+			...props,
+			method: url.protocol === 'mailto:' ? 'email' : 'phone',
+			address: decodeURIComponent(url.pathname)
+		});
 		return;
 	}
 
@@ -74,5 +112,13 @@ function trackLinkClick(e: MouseEvent) {
 		});
 	} else if (url.pathname === '/bli-medlem') {
 		posthog.capture('member_cta_click', props);
+	} else {
+		// Interne lenker: hvilke knapper og kort som faktisk brukes for å komme videre
+		posthog.capture('internal_click', {
+			...props,
+			to_path: url.pathname,
+			to_hash: url.hash || undefined,
+			event_title: a.closest<HTMLElement>('[data-event]')?.dataset.event
+		});
 	}
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { navLinks } from '$lib/data/content';
+	import { track, setThemeProperty } from '$lib/analytics';
 
 	let menuOpen = $state(false);
 	let dark = $state(false);
@@ -13,8 +14,11 @@
 		dark = document.documentElement.classList.contains('dark');
 	});
 
-	function toggleTheme() {
+	function toggleTheme(source: 'header' | 'mobile-menu') {
 		dark = !dark;
+		const theme = dark ? 'dark' : 'light';
+		setThemeProperty(theme);
+		track('theme_toggle', { to: theme, source });
 		document.documentElement.classList.toggle('dark', dark);
 		try {
 			localStorage.setItem('theme', dark ? 'dark' : 'light');
@@ -43,7 +47,7 @@
 	{/if}
 {/snippet}
 
-<header class="sticky top-0 z-50 border-b border-line bg-bg text-ink">
+<header data-track-section="header" class="sticky top-0 z-50 border-b border-line bg-bg text-ink">
 	<div class="wrap flex min-h-[70px] items-center gap-6 py-3">
 		<a href="/" class="flex grow items-center gap-3 text-ink no-underline" onclick={closeMenu}>
 			<img src="/stovnerlogo.jpg" alt="" width="44" height="44" class="size-11 rounded-full dark:invert" />
@@ -67,12 +71,12 @@
 				{/each}
 			</ul>
 			{#if cta}
-				<a href={cta.href} data-track="nav-desktop" class="btn btn-clay min-h-11 whitespace-nowrap px-[18px] py-2.5 text-[17px]">
+				<a href={cta.href} data-track="nav" class="btn btn-clay min-h-11 whitespace-nowrap px-[18px] py-2.5 text-[17px]">
 					{cta.label}
 				</a>
 			{/if}
 			<button
-				onclick={toggleTheme}
+				onclick={() => toggleTheme('header')}
 				aria-label="Mørk modus"
 				aria-pressed={dark}
 				class="hidden size-11 cursor-pointer place-items-center rounded-full border border-line text-ink hover:bg-panel min-[900px]:grid"
@@ -80,7 +84,10 @@
 				{@render themeIcon()}
 			</button>
 			<button
-				onclick={() => (menuOpen = !menuOpen)}
+				onclick={() => {
+					menuOpen = !menuOpen;
+					if (menuOpen) track('mobile_menu_open');
+				}}
 				aria-label="Meny"
 				aria-expanded={menuOpen}
 				aria-controls="mobilmeny"
@@ -98,7 +105,7 @@
 	</div>
 
 	{#if menuOpen}
-		<div id="mobilmeny" class="border-t border-line bg-bg pb-6 min-[900px]:hidden">
+		<div id="mobilmeny" data-track-section="mobile-menu" class="border-t border-line bg-bg pb-6 min-[900px]:hidden">
 			<ul class="wrap">
 				{#each [{ href: '/', label: 'Hjem' }, ...links] as link}
 					<li>
@@ -114,7 +121,7 @@
 				{/each}
 				<li>
 					<button
-						onclick={toggleTheme}
+						onclick={() => toggleTheme('mobile-menu')}
 						aria-pressed={dark}
 						class="flex min-h-14 w-full cursor-pointer items-center gap-3 border-b border-line text-left text-lg text-ink"
 					>

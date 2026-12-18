@@ -3,7 +3,7 @@
 </script>
 
 <!-- Fast mørkegrønn i begge modusene, så tekstfargene settes her og arves ikke -->
-<footer class="bg-green text-[#F2F0E8]">
+<footer data-track-section="footer" class="bg-green text-[#F2F0E8]">
 	<div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-12">
 		<div>
 			<p class="font-display text-[26px] leading-tight font-extrabold">Stovner Frisbeeklubb</p>
