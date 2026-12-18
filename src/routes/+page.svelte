@@ -126,13 +126,16 @@
 		<div class="flex flex-wrap gap-6">
 			<a href="/banene" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-ink no-underline">
 				<div class="ph aspect-[3/2] rounded">
-					<img src="/forside/banene.webp" alt="Kurv i skogkanten på Stovner Discgolfpark" width="800" height="450" loading="lazy" decoding="async" />
+					<img src="/rocker.jpg" alt="Kurv med gult flagg på gresset foran det røde klubbhuset på Stovner" width="1920" height="1080" loading="lazy" decoding="async" />
 				</div>
 				<span class="h3 text-[28px] group-hover:underline">{stovner.name}</span>
 				<span class="text-muted">{stovner.holes} hull, par {stovner.par}, {km(stovner.distanceM)} m. Teknisk og bratt i Stovnerlia, med kortbane for nybegynnere. T-bane til Rommen.</span>
 			</a>
-			<!-- Forskjøvet 48px ned. Vi har ikke eget bilde fra Forsheimer ennå, så kortet er bare tekst. -->
-			<a href="/banene" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 border-t-[3px] border-green pt-5 text-ink no-underline sm:mt-12 dark:border-line">
+			<!-- Forskjøvet 48px ned -->
+			<a href="/banene" class="group flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 text-ink no-underline sm:mt-12">
+				<div class="ph aspect-[3/2] rounded">
+					<img src="/forsheimer.jpg" alt="Kurv med en oransje disc på en bergknaus i solnedgang på Forsheimer" width="1600" height="1200" loading="lazy" decoding="async" />
+				</div>
 				<span class="h3 text-[28px] group-hover:underline">Forsheimer DiscgolfPark</span>
 				<span class="text-muted">{forsheimer.holes} hull, par {forsheimer.par}, {km(forsheimer.distanceM)} m. Utfordrende terreng med stor høydeforskjell. T-bane til Rommen eller Stovner.</span>
 			</a>

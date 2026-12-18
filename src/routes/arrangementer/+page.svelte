@@ -11,6 +11,11 @@
 		.filter(e => e.endDate && e.endDate < today)
 		.sort((a, b) => b.endDate!.localeCompare(a.endDate!));
 
+	// Avsluttede: de siste vises, resten bak «Vis flere»
+	const ENDED_CUTOFF = 5;
+	let showAllEnded = $state(false);
+	const visibleEnded = $derived(showAllEnded ? ended : ended.slice(0, ENDED_CUTOFF));
+
 	// Ukentlig golf som går nå («Hver torsdag …») får et eget mørkegrønt felt over lista
 	const weekly = upcoming.find(e => e.date.startsWith('Hver'));
 	const listed = upcoming.filter(e => e !== weekly);
@@ -106,11 +111,24 @@
 				<h2 id="avsluttede" class="font-display text-[34px] leading-none font-extrabold md:text-[36px]">Avsluttede</h2>
 				<p class="mt-3 text-muted">Resultater finner du på arrangementets side.</p>
 			</div>
-			<ul class="border-t border-line">
-				{#each ended as event}
-					<EventRow {...event} ended />
-				{/each}
-			</ul>
+			<div>
+				<ul id="avsluttede-liste" class="border-t border-line">
+					{#each visibleEnded as event}
+						<EventRow {...event} ended />
+					{/each}
+				</ul>
+				{#if ended.length > ENDED_CUTOFF}
+					<button
+						type="button"
+						onclick={() => (showAllEnded = !showAllEnded)}
+						aria-expanded={showAllEnded}
+						aria-controls="avsluttede-liste"
+						class="btn btn-outline mt-6 cursor-pointer"
+					>
+						{showAllEnded ? 'Vis færre' : `Vis flere (${ended.length - ENDED_CUTOFF})`}
+					</button>
+				{/if}
+			</div>
 		</section>
 	{/if}
 

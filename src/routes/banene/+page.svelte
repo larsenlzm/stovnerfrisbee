@@ -24,9 +24,9 @@
 		return [yes && `${yes[0].toUpperCase()}${yes.slice(1)} er lov.`, no && `Ingen ${no}.`].filter(Boolean).join(' ');
 	}
 
-	// Bare ekte bilder. Forsheimer har ikke bilde ennå.
 	const photos: Record<string, { src: string; alt: string }> = {
-		'Stovner Discgolfpark': { src: '/bane.jpg', alt: 'Gul DISCatcher-kurv i skogkanten på Stovner Discgolfpark' }
+		'Stovner Discgolfpark': { src: '/rocker.jpg', alt: 'Kurv med gult flagg på gresset foran det røde klubbhuset på Stovner' },
+		'Forsheimer DiscgolfPark 2023': { src: '/forsheimer.jpg', alt: 'Kurv med en oransje disc på en bergknaus i solnedgang på Forsheimer' }
 	};
 </script>
 

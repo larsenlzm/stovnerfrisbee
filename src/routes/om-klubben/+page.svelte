@@ -102,17 +102,17 @@
 			<h2 id="styret-h" class="h2">Styret</h2>
 			<p class="mt-4 text-muted">Spørsmål om turneringer går til <a href="mailto:td@stovnerfrisbee.no" class="link">td@stovnerfrisbee.no</a>.</p>
 		</div>
-		<ul class="grid min-w-0 flex-[999_1_560px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-6">
+		<ul class="grid min-w-0 flex-[999_1_560px] grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-x-8 gap-y-6">
 			{#each boardMembers as member}
 				<li class="flex items-center gap-3.5">
-					<div class="ph size-20 shrink-0 rounded-full">
+					<div class="ph size-16 shrink-0 rounded-full">
 						<img src={member.image} alt="" width="160" height="160" loading="lazy" decoding="async" />
 					</div>
 					<div class="min-w-0">
 						<p class="font-bold">{member.name}</p>
 						<p class="text-muted">{member.role}</p>
 						{#if member.email}
-							<a href="mailto:{member.email}" class="link inline-flex min-h-11 items-center text-base break-all">{member.email}</a>
+							<a href="mailto:{member.email}" class="link inline-flex min-h-11 items-center text-base [overflow-wrap:anywhere]">{member.email}</a>
 						{/if}
 					</div>
 				</li>
