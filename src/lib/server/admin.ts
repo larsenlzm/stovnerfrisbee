@@ -1,4 +1,5 @@
 // Innholdslageret admin bruker. Uten DATABASE_URL lokalt brukes et minnelager med dagens innhold.
+import { readFile } from 'node:fs/promises';
 import { env } from '$env/dynamic/private';
 import { dev } from '$app/environment';
 import { error } from '@sveltejs/kit';
@@ -23,7 +24,7 @@ async function seededMemoryStore(): Promise<ContentStore> {
 	for (const [i, m] of board.entries()) {
 		const id = m.image.match(/\/styret\/([\w-]+)\.jpg$/)![1];
 		await saveItem(s, 'board', id, { order: i + 1, name: m.name, role: m.role, ...(m.email ? { email: m.email } : {}) }, actor, {
-			image: { mime: 'image/jpeg', bytes: new Uint8Array() }
+			image: { mime: 'image/jpeg', bytes: new Uint8Array(await readFile(`static/styret/${id}.jpg`).catch(() => new Uint8Array())) }
 		});
 		await publishItem(s, 'board', id, actor);
 	}
