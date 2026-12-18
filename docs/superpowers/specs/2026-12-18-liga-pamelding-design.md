@@ -15,11 +15,11 @@ Ligaene på Stovner (Vårligaen og Høstligaen, PDGA L-tier på onsdager) har ti
 
 ## Det som ikke må skje
 - At en spiller blir stående som påmeldt uten betaling, eller betaler uten å bli påmeldt.
-- At `/liga` bryter designprinsippene (`docs/design-principles.md`). Mockup skal godkjennes før vi bygger.
+- At ligasidene bryter designprinsippene (`docs/design-principles.md`) utover unntaket eier har godkjent for liga.stovnerfrisbee.no (se beslutningsloggen der).
 - At kontonumre og kontaktinfo ligger lagret lenger enn nødvendig.
 
 ## Måter vi vurderte
-- **A. Bygge inn i dagens SvelteKit-app under `/liga`, Postgres og Vipps ePayment (valgt).** Én kodebase, samme design og én deploy. Subdomenet `liga.stovnerfrisbee.no` kan pekes hit senere.
+- **A. Bygge inn i dagens SvelteKit-app, Postgres og Vipps ePayment (valgt).** Én kodebase og én deploy. Ligaen ligger på `liga.stovnerfrisbee.no`, på samme måte som Norges Cup-siden ligger på `nc.stovnerfrisbee.no` (`src/lib/events/hosts.ts`): rutene ligger under `/liga`, subdomenets `/` viser `/liga`, og andre stier sendes til hoveddomenet.
 - B. Egen app på subdomene. Mer drift og dobbelt design, uten gevinst.
 - C. Fortsette i Tjing eller bytte til UDisc eller DGScene. Ingen av dem har Vipps, og de har høyere gebyrer.
 - Lagring: Google-regnearket ble vurdert og forkastet. Det har ingen transaksjoner og tåler ikke webhooks som kommer samtidig.
@@ -39,7 +39,7 @@ Eier valgte retningen gjennom samtalen: Vipps, ingen innlogging, ace pot med, sc
 - Rundepremie: klassevinner får 30 kr × antall i klassen. Sammenlagt: 20 kr × antall klassedeltakere totalt. Ace pot deles ved flere ace og går videre til neste runde hvis ingen får ace.
 
 ## Spilleren
-- `/liga`: neste runde, pris, plasser igjen og hva avgiften går til. Lenket fra Arrangementer.
+- `liga.stovnerfrisbee.no` (rute `/liga`): utseende etter designet «D · Mer ekte» (Design-canvas `https://claude.ai/code/artifact/257f5489-7bc8-4d8a-b1c6-af8b416638a2`), godkjent av eier 2026-12-18. Mørkegrønt toppbånd med velkomst og bilde, nummerert rundeliste der den åpne runden har «Meld på» som åpner et felt med plasser igjen og påmeldingsknapp, «Fra forrige onsdag» (ace pot, siste ace, klassevinnere), bildegalleri, spilledagen, hva hundrelappen går til, regler, og klubben med sponsorlogoene (Innova, We Are Disc Golf) nederst. Nettsidens egne farger, skrift, meny og footer. Lenket fra Arrangementer.
 - Første gang: divisjon, PDGA-nr. (valgfritt) og kontonummer for premie (valgfritt). Navn, telefon og e-post hentes fra Vipps ved betaling hvis profildeling er mulig, ellers fra et skjema.
 - Spilleren huskes i nettleseren (localStorage med en hemmelig spiller-token), så neste påmelding er «Meld på» og deretter Vipps.
 - Påmeldingen er bekreftet først når Vipps-betalingen er bekreftet. Kvittering på e-post med lenke til egen påmelding.
@@ -67,7 +67,7 @@ Eier valgte retningen gjennom samtalen: Vipps, ingen innlogging, ace pot med, sc
 - Om Vipps-profildeling er tilgjengelig. Hvis ikke brukes skjema for navn, telefon og e-post.
 
 ## Rekkefølge
-1. Eier bestiller Vipps-integrasjon og henter testnøkler. Mockup av `/liga` og admin godkjennes.
+1. Eier bestiller Vipps-integrasjon og henter testnøkler. Ligasiden er godkjent; påmelding og admin følger samme uttrykk.
 2. Påmelding og Vipps i testmiljø.
 3. Admin, PDGA-uttrekk og premier.
 4. Prøverunde med medlemmer i mars–april, deretter lansering 28.04.2027.

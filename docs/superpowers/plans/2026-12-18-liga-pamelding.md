@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Spillere melder seg på ligarunder på `/liga` og betaler med Vipps uten konto. Arrangører styrer deltakere, PDGA-uttrekk og premier i `/liga/admin`.
+**Goal:** Spillere melder seg på ligarunder på `liga.stovnerfrisbee.no` (rute `/liga`) og betaler med Vipps uten konto. Arrangører styrer deltakere, PDGA-uttrekk og premier i `/liga/admin`.
 
 **Architecture:** Server-ruter i den eksisterende SvelteKit-appen på Vercel. Ren forretningslogikk ligger i `src/lib/liga/` og testes uten nettverk. Servertilgang (Postgres, Vipps, e-post) ligger i `src/lib/server/` bak små grensesnitt, så tjenestelaget kan testes med falske implementasjoner i minnet. Vipps-status hentes alltid med GET. Webhook og cron er bare utløsere.
 
@@ -11,7 +11,7 @@
 **Spec:** `docs/superpowers/specs/2026-12-18-liga-pamelding-design.md`
 
 ## Global Constraints
-- All tekst på siden er norsk bokmål. Følg `docs/design-principles.md`: bare farger og skrift fra `src/app.css`, én fylt knapp per seksjon, lyst og mørkt tema.
+- All tekst på siden er norsk bokmål. Ligasidene følger designet «D · Mer ekte» (unntak i beslutningsloggen i `docs/design-principles.md`, 2026-12-18); ellers gjelder designprinsippene: bare farger og skrift fra `src/app.css`, én fylt knapp per seksjon, lyst og mørkt tema.
 - Ingen innlogging for spillere. Admin har Google-innlogging, begrenset til `ADMIN_EMAILS` (kommaseparert).
 - Beløp lagres i hele kroner i databasen og sendes til Vipps i øre (`kr * 100`).
 - Standard for nye ligaer: pris 100 kr, fordeling `{ roundPrize: 30, acePot: 10, seasonPrize: 20, fees: 20, club: 20 }`, maks 90 spillere.
@@ -328,12 +328,13 @@ Hver test skal ha ferdige asserts som i eksemplene i kommentarene.
 - [ ] **Step 4:** Sesongoppgjøret vises på samme side med `seasonReport`: inntekt, premier, gebyrer og klubbens andel.
 - [ ] **Step 5:** Commit («Liga: premier og utbetalingsliste»).
 
-### Task 12: Personvern, sletting, lenking og dokumentasjon
+### Task 12: Subdomene, personvern, sletting, lenking og dokumentasjon
 
 **Files:**
 - Create: `src/routes/personvern/+page.svelte` (eller utvid en eksisterende personvernside hvis den finnes), `docs/liga.md`
 - Modify: footeren (`src/lib/components/Footer.svelte`, lenke til personvern), ligaoppføringene i regnearket via eier (lenken peker til `/liga/<slug>`), `static/sitemap.xml` (legg til `/liga`)
 - Create: `src/lib/server/liga/retention.ts`, med test `retention.test.ts`
+- Modify: `src/lib/events/hosts.ts` (+ `hosts.test.ts`), `src/hooks.ts`/`src/hooks.server.ts`, `vite.config.ts` (`allowedHosts`), `docs/analytics.md` (nytt domene i Authorized URLs): `liga.stovnerfrisbee.no` viser `/liga` på `/`, beholder `/liga/*`, `/api/vipps/*`, `/api/cron/*`, `/_app/`, `/sponsorer/`, `/sf-data/` og bildene siden bruker, og sender andre stier til hoveddomenet. Tester: `liga.stovnerfrisbee.no/` rerutes til `/liga`, `liga.stovnerfrisbee.no/banene` gir 308 til `https://stovnerfrisbee.no/banene`, `nc.stovnerfrisbee.no` oppfører seg som før.
 
 **Interfaces:**
 - Produces: `purgeAccountNumbers(store, leagueId): Promise<number>`, som nuller `accountNumber` for alle spillere i ligaen når alle premiene er betalt, og returnerer antallet.
@@ -343,7 +344,9 @@ Hver test skal ha ferdige asserts som i eksemplene i kommentarene.
 - [ ] **Step 3:** Personvernsiden forklarer hva som lagres (navn, e-post, telefon, PDGA-nr., kontonummer), hvorfor, hvor lenge, hvem som er databehandlere (Vipps, Neon, Vercel, Resend) og hvordan man ber om sletting (`styret@stovnerfrisbee.no`). Påmeldingsskjemaet lenker dit.
 - [ ] **Step 4:** `docs/liga.md` er en kort rutine for styret: opprette liga, rundekvelden, PDGA-uttrekk, premier, avlysning, hvem som får tilgang (`ADMIN_EMAILS`) og hva man gjør ved betalingsfeil (sjekk Vipps-portalen og kjør cron manuelt). Lenk til den fra `CLAUDE.md` under Project.
 - [ ] **Step 5:** Se forsiden, `/liga` og påmeldingen på desktop og mobil med Playwright, i lyst og mørkt tema, og meld fra hvis noe ble travlere. Slett skjermbildene etterpå. Kjør `npm run check` og `npm test`. Forventet: ingen feil.
-- [ ] **Step 6:** Commit («Liga: personvern, sletting og driftsrutine»).
+- [ ] **Step 6:** Commit («Liga: subdomene, personvern, sletting og driftsrutine»).
+
+Utenfor koden: eier legger `liga.stovnerfrisbee.no` til som domene i Vercel og som CNAME hos DNS-leverandøren.
 
 ## Utenfor koden (eier)
 - Bestille Vipps ePayment på salgsstedet og hente test- og produksjonsnøkler.
