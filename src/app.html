@@ -3,8 +3,13 @@
 	<head>
 		<meta charset="utf-8" />
 		<script>
-			const saved = localStorage.getItem('theme');
-			if (saved) document.documentElement.setAttribute('data-theme', saved);
+			// Mørk modus før siden tegnes, så den ikke blinker: lagret valg, ellers systemet
+			(function () {
+				let saved = null;
+				try { saved = localStorage.getItem('theme'); } catch (e) {}
+				const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+				document.documentElement.classList.toggle('dark', dark);
+			})();
 		</script>
 		<link rel="icon" href="%sveltekit.assets%/stovnerlogo.jpg" type="image/jpeg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

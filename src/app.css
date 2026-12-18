@@ -1,15 +1,75 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/source-sans-3/index.css";
 
-@custom-variant dark {
-	/* Systemets mørke tema gjelder bare når siden ikke er satt til lyst, heller ikke på et forelder-element */
-	@media (prefers-color-scheme: dark) {
-		&:where(:not([data-theme="light"], [data-theme="light"] *)) { @slot; }
-	}
-	&:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+/* Mørk modus: klassen .dark på <html>, satt av skriptet i app.html (lagret valg eller systemet) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Fargene fra design.md. Lyse verdier som standard, .dark bytter dem.
+ * Unntak fra tabellen: lys --clay-text er #AD4A21 (ikke #C2562A) og lys --muted3 er #646961 (ikke #6B7068),
+ * fordi de oppgitte verdiene gir under 4.5:1 mot bakgrunnen for små etiketter.
+ */
+:root {
+	--bg: #F2F0E8;
+	--ink: #1A1F1B;
+	--muted: #4A524C;
+	--muted2: #3B423D;
+	--muted3: #646961;
+	--line: #D6D2C4;
+	--panel: #E6E1D0;
+	--ph: #D9D4C3;
+	--link: #1F3D2B;
+	--clay-text: #AD4A21;
+	color-scheme: light;
+}
+
+.dark {
+	--bg: #141A16;
+	--ink: #ECEAE2;
+	--muted: #B3BBB4;
+	--muted2: #C9CFC9;
+	--muted3: #9AA29B;
+	--line: #34413A;
+	--panel: #1F2823;
+	--ph: #26322B;
+	--link: #A8D5B5;
+	--clay-text: #F0936A;
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-bg: var(--bg);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-muted2: var(--muted2);
+	--color-muted3: var(--muted3);
+	--color-line: var(--line);
+	--color-panel: var(--panel);
+	--color-ph: var(--ph);
+	--color-link: var(--link);
+	--color-clay-text: var(--clay-text);
 }
 
 @theme {
-	--color-bg: #F4F8F5;
+	/* Like i begge modusene */
+	--color-green: #1F3D2B;
+	--color-green-2: #2E5440;
+	--color-on-green: #C9D8CC;
+	--color-clay: #C2562A;
+	--color-clay-dark: #A84820;
+	--color-peach: #E8A27C;
+	--color-peach-ink: #1A1F1B;
+
+	--font-sans: 'Source Sans 3 Variable', system-ui, -apple-system, sans-serif;
+	--font-display: 'Bricolage Grotesque Variable', 'Source Sans 3 Variable', system-ui, sans-serif;
+}
+
+/*
+ * Gamle tokens. Brukes bare av Norges cup-siden (eget uttrykk, se design.md).
+ * Ikke bruk dem i nye sider.
+ */
+:root {
 	--color-surface: #FFFFFF;
 	--color-surface-2: #EBF3EE;
 	--color-primary: #1C6B42;
@@ -17,29 +77,10 @@
 	--color-accent: #D4622A;
 	--color-accent-dark: #B5501F;
 	--color-text: #0F1C15;
-	--color-muted: #4D6B5A;
 	--color-border: #D0E4D8;
-
-	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) {
-		--color-bg: #0D1812;
-		--color-surface: #162112;
-		--color-surface-2: #1C2E1F;
-		--color-primary: #4CAF7D;
-		--color-primary-dark: #3D9B6A;
-		--color-accent: #E8784A;
-		--color-accent-dark: #D4622A;
-		--color-text: #E2F0E8;
-		--color-muted: #7FA894;
-		--color-border: #2A4035;
-	}
-}
-
-[data-theme="dark"] {
-	--color-bg: #0D1812;
+.dark {
 	--color-surface: #162112;
 	--color-surface-2: #1C2E1F;
 	--color-primary: #4CAF7D;
@@ -47,7 +88,6 @@
 	--color-accent: #E8784A;
 	--color-accent-dark: #D4622A;
 	--color-text: #E2F0E8;
-	--color-muted: #7FA894;
 	--color-border: #2A4035;
 }
 
@@ -56,7 +96,119 @@ html {
 }
 
 body {
-	background-color: var(--color-bg);
-	color: var(--color-text);
+	background-color: var(--bg);
+	color: var(--ink);
 	font-family: var(--font-sans);
+	font-size: 18px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+	/* Overskrifter: Bricolage 800, tett linjeavstand */
+	.h1 {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: clamp(52px, 10vw, 96px);
+		line-height: 0.95;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+	.h2 {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: clamp(34px, 5vw, 52px);
+		line-height: 1;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+	.h3 {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 26px;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+	}
+	/* Datoer i lister: Bricolage i clay */
+	.date {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 24px;
+		line-height: 1.05;
+		color: var(--clay-text);
+	}
+
+	/* Små etiketter: fet, versaler, sporing 0.04em */
+	.label {
+		font-size: 15px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--clay-text);
+	}
+
+	/* Knapper: pilleform, minst 44px, fet tekst */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: 48px;
+		padding: 10px 22px;
+		border-radius: 999px;
+		font-weight: 700;
+		line-height: 1.2;
+		text-decoration: none;
+		transition: background-color 150ms, color 150ms, border-color 150ms;
+	}
+	.btn-clay {
+		background: var(--color-clay);
+		color: #FFFFFF;
+	}
+	.btn-clay:hover {
+		background: var(--color-clay-dark);
+	}
+	.btn-peach {
+		background: var(--color-peach);
+		color: var(--color-peach-ink);
+	}
+	.btn-peach:hover {
+		background: #F0B896;
+	}
+	.btn-outline {
+		border: 2px solid currentColor;
+		color: var(--ink);
+	}
+	.btn-outline:hover {
+		background: var(--panel);
+	}
+
+	/* Tekstlenke */
+	.link {
+		color: var(--link);
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-thickness: 1.5px;
+	}
+	.link:hover {
+		text-decoration-thickness: 2.5px;
+	}
+
+	/* Bildeplass med fast forhold */
+	.ph {
+		background: var(--ph);
+		overflow: hidden;
+	}
+	.ph > img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.wrap {
+		max-width: 1160px;
+		margin-inline: auto;
+		padding-inline: 24px;
+	}
 }

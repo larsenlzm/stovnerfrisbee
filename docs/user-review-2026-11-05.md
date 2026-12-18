@@ -38,4 +38,4 @@ Siden er ryddig og rask å lese på desktop og mobil. Den fungerer best for **Ko
 
 ## Føringer for oppfølging
 
-Eierens prioritet er at siden forblir ren, pen og lett å navigere. Forslagene over skal løses uten å fylle opp forsiden eller navigasjonen. Se `docs/design-principles.md`.
+Eierens prioritet er at siden forblir ren, pen og lett å navigere. Forslagene over skal løses uten å fylle opp forsiden eller navigasjonen. Se `design.md`.

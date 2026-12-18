@@ -21,8 +21,7 @@
 	{@render children()}
 {:else}
 <Nav />
-<!-- Forsiden slutter i et fullbredde bånd, så den får ikke luft før footeren -->
-<main class="pt-[68px] {$page.url.pathname === '/' ? '' : 'pb-24'}">
+<main>
 	{@render children()}
 </main>
 <Footer />

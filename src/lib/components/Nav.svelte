@@ -3,146 +3,126 @@
 	import { navLinks } from '$lib/data/content';
 
 	let menuOpen = $state(false);
-	let theme = $state<'light' | 'dark' | null>(null);
+	let dark = $state(false);
 
 	const links = navLinks.filter((l) => !l.cta);
 	const cta = navLinks.find((l) => l.cta);
 
+	// Skriptet i app.html har allerede satt .dark ut fra lagret valg eller systemet
 	$effect(() => {
-		const attr = document.documentElement.getAttribute('data-theme');
-		if (attr === 'light' || attr === 'dark') {
-			theme = attr;
-		} else {
-			theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		}
+		dark = document.documentElement.classList.contains('dark');
 	});
 
 	function toggleTheme() {
-		const next = theme === 'dark' ? 'light' : 'dark';
-		theme = next;
-		document.documentElement.setAttribute('data-theme', next);
-		localStorage.setItem('theme', next);
+		dark = !dark;
+		document.documentElement.classList.toggle('dark', dark);
+		try {
+			localStorage.setItem('theme', dark ? 'dark' : 'light');
+		} catch {
+			// Privat modus o.l.: valget gjelder bare denne visningen
+		}
 	}
 
 	function closeMenu() {
 		menuOpen = false;
 	}
+
+	const isCurrent = (href: string) => $page.url.pathname === href || $page.url.pathname.startsWith(`${href}/`);
 </script>
 
-<nav class="fixed top-0 left-0 right-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg)]/95 backdrop-blur-sm">
-	<div class="mx-auto max-w-6xl px-4">
-		<div class="flex h-[68px] items-center justify-between">
-			<!-- Logo -->
-			<a href="/" class="flex items-center gap-3 text-[var(--color-text)] transition-opacity hover:opacity-80" onclick={closeMenu}>
-				<img src="/stovnerlogo.jpg" alt="Stovner Frisbee logo" width="40" height="40" class="rounded-full" />
-				<span class="leading-tight">
-					<span class="block text-[15px] font-bold">Stovner</span>
-					<span class="block text-xs font-normal text-[var(--color-muted)]">Frisbeeklubb</span>
-				</span>
-			</a>
+{#snippet themeIcon()}
+	{#if dark}
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+			<circle cx="12" cy="12" r="4" />
+			<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+		</svg>
+	{:else}
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+		</svg>
+	{/if}
+{/snippet}
 
-			<!-- Desktop links -->
-			<ul class="hidden items-center gap-1 md:flex">
+<header class="sticky top-0 z-50 border-b border-line bg-bg text-ink">
+	<div class="wrap flex min-h-[70px] items-center gap-6 py-3">
+		<a href="/" class="flex grow items-center gap-3 text-ink no-underline" onclick={closeMenu}>
+			<img src="/stovnerlogo.jpg" alt="" width="44" height="44" class="size-11 rounded-full dark:invert" />
+			<span class="text-[17px] font-bold max-sm:sr-only">Stovner Frisbeeklubb</span>
+		</a>
+
+		<nav aria-label="Hovedmeny" class="flex items-center gap-[22px]">
+			<ul class="hidden items-center gap-[22px] text-[17px] min-[900px]:flex">
 				{#each links as link}
 					<li>
 						<a
 							href={link.href}
-							class="block px-3 py-2 text-[11.5px] font-medium uppercase tracking-[0.14em] transition-colors hover:text-[var(--color-primary)]
-								{$page.url.pathname === link.href
-									? 'text-[var(--color-primary)]'
-									: 'text-[var(--color-muted)]'}"
+							aria-current={isCurrent(link.href) ? 'page' : undefined}
+							class="block py-2.5 text-ink no-underline hover:shadow-[inset_0_-3px_0_var(--line)] {isCurrent(link.href)
+								? 'font-bold shadow-[inset_0_-3px_0_var(--clay-text)] hover:shadow-[inset_0_-3px_0_var(--clay-text)]'
+								: ''}"
 						>
 							{link.label}
 						</a>
 					</li>
 				{/each}
-				{#if cta}
+			</ul>
+			{#if cta}
+				<a href={cta.href} data-track="nav-desktop" class="btn btn-clay min-h-11 whitespace-nowrap px-[18px] py-2.5 text-[17px]">
+					{cta.label}
+				</a>
+			{/if}
+			<button
+				onclick={toggleTheme}
+				aria-label="Mørk modus"
+				aria-pressed={dark}
+				class="hidden size-11 cursor-pointer place-items-center rounded-full border border-line text-ink hover:bg-panel min-[900px]:grid"
+			>
+				{@render themeIcon()}
+			</button>
+			<button
+				onclick={() => (menuOpen = !menuOpen)}
+				aria-label="Meny"
+				aria-expanded={menuOpen}
+				aria-controls="mobilmeny"
+				class="-mr-2 grid size-11 cursor-pointer place-items-center text-ink min-[900px]:hidden"
+			>
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+					{#if menuOpen}
+						<path d="M6 6l12 12M18 6L6 18" />
+					{:else}
+						<path d="M4 7h16M4 12h16M4 17h16" />
+					{/if}
+				</svg>
+			</button>
+		</nav>
+	</div>
+
+	{#if menuOpen}
+		<div id="mobilmeny" class="border-t border-line bg-bg pb-6 min-[900px]:hidden">
+			<ul class="wrap">
+				{#each [{ href: '/', label: 'Hjem' }, ...links] as link}
 					<li>
 						<a
-							href={cta.href}
-							data-track="nav-desktop"
-							class="ml-3 block rounded-lg bg-[var(--color-accent)] px-[18px] py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[var(--color-accent-dark)]"
+							href={link.href}
+							onclick={closeMenu}
+							aria-current={(link.href === '/' ? $page.url.pathname === '/' : isCurrent(link.href)) ? 'page' : undefined}
+							class="flex min-h-14 items-center border-b border-line text-lg text-ink no-underline aria-[current=page]:font-bold aria-[current=page]:text-clay-text"
 						>
-							{cta.label}
+							{link.label}
 						</a>
 					</li>
-				{/if}
+				{/each}
 				<li>
 					<button
 						onclick={toggleTheme}
-						aria-label="Bytt tema"
-						class="ml-2 grid size-8 place-items-center rounded-full border border-[var(--color-border)] text-[var(--color-muted)] transition-colors hover:text-[var(--color-primary)]"
+						aria-pressed={dark}
+						class="flex min-h-14 w-full cursor-pointer items-center gap-3 border-b border-line text-left text-lg text-ink"
 					>
-						{#if theme === 'dark'}
-							<!-- Sun icon -->
-							<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<circle cx="12" cy="12" r="4"/>
-								<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-							</svg>
-						{:else}
-							<!-- Moon icon -->
-							<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-							</svg>
-						{/if}
+						{@render themeIcon()}
+						Mørk modus
 					</button>
 				</li>
 			</ul>
-
-			<!-- Mobile: hamburger only -->
-			<button
-				class="-mr-2 flex flex-col gap-1.5 p-2 text-[var(--color-text)] md:hidden"
-				onclick={() => (menuOpen = !menuOpen)}
-				aria-label="Toggle meny"
-				aria-expanded={menuOpen}
-			>
-				<span class="block h-0.5 w-6 bg-current transition-all {menuOpen ? 'translate-y-2 rotate-45' : ''}"></span>
-				<span class="block h-0.5 w-6 bg-current transition-all {menuOpen ? 'opacity-0' : ''}"></span>
-				<span class="block h-0.5 w-6 bg-current transition-all {menuOpen ? '-translate-y-2 -rotate-45' : ''}"></span>
-			</button>
-		</div>
-	</div>
-
-	<!-- Mobile menu -->
-	{#if menuOpen}
-		<div class="border-t border-[var(--color-border)] bg-[var(--color-bg)] pb-6 pt-2 md:hidden">
-			<div class="mx-auto max-w-6xl px-4">
-				<ul>
-					{#each [{ href: '/', label: 'Hjem' }, ...links] as link}
-						<li>
-							<a
-								href={link.href}
-								onclick={closeMenu}
-								class="block border-b border-[var(--color-border)] py-3.5 text-base transition-colors hover:text-[var(--color-primary)]
-									{$page.url.pathname === link.href
-										? 'text-[var(--color-primary)]'
-										: 'text-[var(--color-text)]'}"
-							>
-								{link.label}
-							</a>
-						</li>
-					{/each}
-					<li>
-						<button
-							onclick={toggleTheme}
-							aria-label="Bytt tema"
-							class="block w-full border-b border-[var(--color-border)] py-3.5 text-left text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-primary)]"
-						>
-							{theme === 'dark' ? 'Lyst tema' : 'Mørkt tema'}
-						</button>
-					</li>
-				</ul>
-				{#if cta}
-					<a
-						href={cta.href}
-						data-track="nav-mobile-menu"
-						onclick={closeMenu}
-						class="mt-5 block rounded-lg bg-[var(--color-accent)] py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-dark)]"
-					>
-						{cta.label}
-					</a>
-				{/if}
-			</div>
 		</div>
 	{/if}
-</nav>
+</header>

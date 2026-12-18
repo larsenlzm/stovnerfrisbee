@@ -14,7 +14,7 @@ Arrangementer og styret redigeres i Google-regnearket, se `docs/innholdsredigeri
 
 ## Design
 
-Design quality is the top priority: the site must stay clean, calm and easy to navigate. Before changing any UI, layout or page content, read `docs/design-principles.md` and follow it. Ask the owner before breaking a rule, and show a mockup before building bigger changes.
+Design quality is the top priority. Before changing any UI, layout or page content, always read `design.md` in the repo root and follow it. It covers colours, dark mode, typography, components and accessibility. The design canvas linked there is the visual reference. Everything must work in both light and dark mode, at desktop and phone width. Ask the owner before breaking a rule, and show a mockup before building bigger changes.
 
 ## Analytics
 

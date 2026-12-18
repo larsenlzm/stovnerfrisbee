@@ -75,9 +75,9 @@ export const socialLinks = [
 ];
 
 export const navLinks = [
-{ href: '/om-klubben', label: 'Om klubben' },
+	{ href: '/ny-til-discgolf', label: 'Ny til discgolf' },
 	{ href: '/banene', label: 'Banene' },
 	{ href: '/arrangementer', label: 'Arrangementer' },
-	{ href: '/kontakt', label: 'Kontakt' },
+	{ href: '/om-klubben', label: 'Om klubben' },
 	{ href: '/bli-medlem', label: 'Bli medlem', cta: true }
 ];
