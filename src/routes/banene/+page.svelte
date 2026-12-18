@@ -1,6 +1,6 @@
 <script lang="ts">
 	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { courses, events } from '$lib/data/content';
+	import { courses, courseClosure, events } from '$lib/data/content';
 	import { liveEventAt, osloToday } from '$lib/events/live';
 
 	const today = osloToday();
@@ -42,7 +42,7 @@
 <div class="wrap flex flex-col gap-24 pb-24">
 	{#each courses as course, i}
 		{@const status = liveEventAt(events, course.eventCourse ?? course.name, today)}
-		{@const closed = 'closed' in course && course.closed && today >= course.closed.from ? course.closed : undefined}
+		{@const closed = courseClosure(course.eventCourse ?? course.name, today)}
 		{@const photo = photos[course.name]}
 		{@const id = `bane-${i + 1}`}
 		<section id={i === 0 ? 'stovner' : 'forsheimer'} aria-labelledby={id} class="flex scroll-mt-24 flex-col gap-8">
@@ -62,7 +62,7 @@
 						<span class="mt-[0.55em] size-2.5 shrink-0 rounded-full {status || closed ? 'bg-clay' : 'bg-green dark:bg-link'}" aria-hidden="true"></span>
 						<span>
 							{#if closed}
-								<strong>Vinterstengt.</strong> <span class="text-muted">{closed.text}</span>
+								<strong>{closed.label}.</strong> <span class="text-muted">{closed.text}</span>
 							{:else if status}
 								<strong>{status.when === 'today' ? 'I dag' : 'I morgen'}: {status.event.title}.</strong>
 								<span class="text-muted">Banen kan være stengt for andre spillere.</span>

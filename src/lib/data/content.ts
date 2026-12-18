@@ -1,6 +1,7 @@
 import type { SiteEvent, BoardMember } from '../sheet/types.ts';
 import eventsJson from './sheet/events.json';
 import boardJson from './sheet/board.json';
+import courseStatusJson from './sheet/course-status.json';
 
 export const courses = [
 	{
@@ -28,12 +29,7 @@ export const courses = [
 			'T-bane linje 5 til Rommen, ca. 6 minutter å gå til banen.',
 			'Med bil: parker ved Rommen skole og kultursenter, Karen Platous vei 31. Sjekk skiltingen og følg parkeringsreglene der.'
 		],
-		coords: { lat: 59.967007, lng: 10.915872 },
-		// Vinterstengt fra og med `from` (YYYY-MM-DD). Fjern blokken når kurvene er oppe igjen.
-		closed: {
-			from: '2026-11-29',
-			text: 'Kurvene er tatt ned for vinteren. Vi åpner igjen i slutten av mars.'
-		}
+		coords: { lat: 59.967007, lng: 10.915872 }
 	},
 	{
 		name: 'Forsheimer DiscgolfPark 2023',
@@ -58,9 +54,27 @@ export const courses = [
 	}
 ];
 
-// Banen som er stengt i dag, hvis noen (vises på forsiden og banekortet)
-export function closedCourse(today: string) {
-	return courses.find((c) => 'closed' in c && c.closed && today >= c.closed.from);
+// Banestatus fra admin (course-status.json). `course` er banenavnet arrangementene bruker.
+export type CourseStatus = { course: string; state: 'open' | 'closed' | 'winter'; message?: string; from?: string; to?: string };
+export const courseStatus = courseStatusJson as CourseStatus[];
+
+export type Closure = { label: string; text: string };
+
+// Er banen stengt i dag? Fra og til er valgfrie og gjelder hele dager.
+export function courseClosure(courseName: string, today: string, statuses: CourseStatus[] = courseStatus): Closure | undefined {
+	const s = statuses.find((x) => x.course === courseName);
+	if (!s || s.state === 'open') return undefined;
+	if ((s.from && today < s.from) || (s.to && today > s.to)) return undefined;
+	return { label: s.state === 'winter' ? 'Vinterstengt' : 'Stengt', text: s.message ?? '' };
+}
+
+// Første bane som er stengt i dag, hvis noen (vises i statusstripen)
+export function closedCourse(today: string, statuses: CourseStatus[] = courseStatus) {
+	for (const c of courses) {
+		const closure = courseClosure(c.eventCourse ?? c.name, today, statuses);
+		if (closure) return { name: c.name, ...closure };
+	}
+	return undefined;
 }
 
 export const events: SiteEvent[] = eventsJson;

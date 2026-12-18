@@ -31,12 +31,12 @@
 			{/if}
 		</div>
 	</div>
-{:else if closed?.closed}
+{:else if closed}
 	<div data-track-section="status-banner" class="bg-peach text-peach-ink">
 		<div class="wrap flex flex-col gap-1 py-3 text-[17px] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
 			<p>
-				<span class="mr-1.5 font-bold tracking-[0.04em] uppercase">Vinterstengt:</span>
-				<span class="font-bold">{closed.name}</span>. {closed.closed.text}
+				<span class="mr-1.5 font-bold tracking-[0.04em] uppercase">{closed.label}:</span>
+				<span class="font-bold">{closed.name}</span>. {closed.text}
 			</p>
 			<a href="/banene" data-track="frontpage-closed" class="inline-flex min-h-11 shrink-0 items-center font-bold underline underline-offset-3 hover:decoration-2">Se banene</a>
 		</div>
