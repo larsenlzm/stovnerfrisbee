@@ -14,7 +14,7 @@
 			<h2 class="text-[15px] font-bold tracking-[0.04em] text-peach uppercase">Kontakt</h2>
 			<ul class="mt-3 space-y-1.5 text-on-green">
 				<li><a href="mailto:kontakt@stovnerfrisbee.no" class="font-bold text-[#F2F0E8] underline underline-offset-3 hover:decoration-2">kontakt@stovnerfrisbee.no</a></li>
-				<li><a href="/kontakt" class="text-[#F2F0E8] underline underline-offset-3 hover:decoration-2">Kontakt og styret</a></li>
+				<li><a href="/kontakt" class="text-[#F2F0E8] underline underline-offset-3 hover:decoration-2">Kontakt og sponsorer</a></li>
 				<li><a href="/for-medlemmer" class="text-[#F2F0E8] underline underline-offset-3 hover:decoration-2">For medlemmer</a></li>
 				<li class="pt-1">Idas vei 35, 0981 Oslo</li>
 				<li>Org.nr. 894 417 382</li>
