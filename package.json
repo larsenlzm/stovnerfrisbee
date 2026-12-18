@@ -33,6 +33,6 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/source-sans-3": "^5.3.2",
     "@vercel/analytics": "^2.0.1",
-    "posthog-js": "^1.446.3"
+    "posthog-js": "^1.467.0"
   }
 }
