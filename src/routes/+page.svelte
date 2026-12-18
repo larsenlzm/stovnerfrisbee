@@ -19,7 +19,7 @@
 	const km = (m: number) => m.toLocaleString('nb-NO');
 
 	const strip = [
-		{ src: '/wulf.jpg', alt: 'Spiller i Stovner Frisbeeklubb-drakt ser utover banen', position: 'object-[50%_30%]' },
+		{ src: '/forside/hero.webp', alt: 'Spillere på banen på Stovner, sett gjennom blomstrende busker', position: 'object-[50%_40%]' },
 		{ src: '/ncmaster.jpg', alt: 'Gruppebilde av spillere samlet etter en turnering', position: 'object-center' },
 		{ src: '/sponsor.jpg', alt: 'Spillere samlet under WeAreDiscgolf-teltet ved banen', position: 'object-[50%_40%]' }
 	];
@@ -85,11 +85,11 @@
 		</div>
 		<div class="ph aspect-[4/5] min-w-0 flex-[1_1_420px] rounded-t bg-green-2 max-sm:aspect-[4/3]">
 			<img
-				src="/forside/hero.webp"
-				alt="Spillere på banen på Stovner, sett gjennom blomstrende busker"
-				width="1400"
-				height="1050"
-				class="object-[50%_40%]"
+				src="/wulf.jpg"
+				alt="Spiller i Stovner Frisbeeklubb-drakt ser utover banen"
+				width="1920"
+				height="1080"
+				class="object-[50%_30%]"
 				fetchpriority="high"
 			/>
 		</div>
