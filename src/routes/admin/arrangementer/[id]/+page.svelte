@@ -172,7 +172,7 @@
 			<section class="a-card" aria-labelledby="s3">
 				<h2 id="s3" class="text-[20px] font-bold">3. Påmelding og mer info</h2>
 				<label class="a-lb">Lenke <span class="a-hint">DGScene, UDisc, Tjing eller en side her (starter med /). Tom: siden viser «Mer info kommer».</span>
-					<input class="a-in" type="url" bind:value={ev.link} placeholder="https://www.discgolfscene.com/…" />
+					<input class="a-in" type="text" inputmode="url" autocomplete="off" spellcheck="false" bind:value={ev.link} placeholder="https://www.discgolfscene.com/…" />
 				</label>
 				{#if ev.link}
 					<label class="a-lb">Tekst på lenken
@@ -185,7 +185,7 @@
 					</div>
 				{/if}
 				<label class="a-lb">Resultater <span class="a-hint">Valgfritt. Lenke til PDGA, UDisc eller en resultatside.</span>
-					<input class="a-in" bind:value={ev.resultsLink} placeholder="https://…" />
+					<input class="a-in" type="text" inputmode="url" autocomplete="off" spellcheck="false" bind:value={ev.resultsLink} placeholder="https://…" />
 				</label>
 			</section>
 

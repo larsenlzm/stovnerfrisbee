@@ -80,3 +80,10 @@ describe('styret og banestatus', () => {
 		expect(validateCourseStatus({ state: 'closed', message: 'Turnering', from: '2027-05-02', to: '2027-05-01' })).toEqual(['Til-dato før fra-dato']);
 	});
 });
+
+describe('lenker', () => {
+	it('godtar sider her på nettsiden (starter med /), som /norges-cup', () => {
+		expect(validateEvent({ ...vaarliga, link: '/norges-cup', linkText: 'Til Norges Cup-siden' })).toEqual([]);
+		expect(validateEvent({ ...vaarliga, link: 'norges-cup' })).toContain('Lenken må starte med https:// eller /');
+	});
+});
