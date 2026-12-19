@@ -27,4 +27,4 @@ For a weekly event to show as "spilles i dag", Type must be Ukentlig and Bane mu
 
 ## After filling
 
-Check the preview («Slik ser det ut på nettsiden») and the checklist («Sjekkliste før publisering»). Fix anything it lists. Then press **Lagre utkast** and **Send til godkjenning**: neither makes it public. Never press **Publiser**, even if the person is an approver, unless they explicitly tell you to. Tell the person it's waiting for an approver, and that the site updates 1–2 minutes after publishing.
+Check the preview («Slik ser det ut på nettsiden») and the checklist («Sjekkliste før publisering»). Fix anything it lists. Then press **Lagre utkast** and **Send til godkjenning**: neither makes it public. Never press **Publiser**, even if the person is an approver, unless they explicitly tell you to. Tell the person it's waiting for an approver and that admin sends no notification, so they should message an approver themselves. The site updates 1–2 minutes after publishing.

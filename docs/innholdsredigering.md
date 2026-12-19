@@ -16,7 +16,7 @@ Gå til www.stovnerfrisbee.no/admin og logg inn med Google-kontoen din i klubben
 ### Slik går en endring
 
 1. Du lager eller endrer noe og trykker **Lagre utkast**. Ingen ser det på nettsiden.
-2. Er du fornøyd, trykker du **Send til godkjenning**. Det vises under «Venter på godkjenning» på oversikten.
+2. Er du fornøyd, trykker du **Send til godkjenning**. Det vises under «Venter på godkjenning» på oversikten. Admin sender ingen e-post, så send en melding til en godkjenner.
 3. En godkjenner trykker **Publiser**, eller **Send tilbake**.
 4. Etter publisering bygges nettsiden på nytt. Endringen er ute etter 1–2 minutter.
 
