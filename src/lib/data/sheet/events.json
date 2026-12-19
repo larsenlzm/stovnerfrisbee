@@ -122,14 +122,76 @@
     "category": "Turnering"
   },
   {
-    "title": "Norges Cup #4",
+    "title": "Tråkke ned Forsheimer 2027",
+    "date": "17. april 2027",
+    "startDate": "2027-04-17",
+    "endDate": "2027-04-17",
+    "course": "Forsheimer DiskGolfPark",
+    "description": "Sesongåpning på Forsheimer – lavterskel turnering for alle nivåer, ikke PDGA. Inntektene går til banen.",
+    "link": "https://dgscene.com/ForsheimerSeasonOpener27",
+    "linkText": "Mer info på DGScene",
+    "category": "Turnering"
+  },
+  {
+    "title": "Sesongåpning Stovner 2027",
+    "date": "24. april 2027",
+    "startDate": "2027-04-24",
+    "endDate": "2027-04-24",
+    "course": "Stovner Discgolfpark",
+    "description": "Vi sparker i gang turneringssesongen på Stovner! PDGA C-tier med to runder shotgun-start og premiering i alle klasser. Overskuddet går til Norgescupen på Stovner.",
+    "link": "https://www.discgolfscene.com/tournament/Apningsturnering_Stovner_2027",
+    "linkText": "Mer info på DGScene",
+    "category": "Turnering, PDGA"
+  },
+  {
+    "title": "Vårligaen 2027",
+    "date": "Onsdager 28. apr – 16. jun",
+    "startDate": "2027-04-28",
+    "endDate": "2027-06-16",
+    "weekday": 3,
+    "course": "Stovner Discgolfpark",
+    "description": "Ligaspill på Stovner hver onsdag gjennom våren, åpent for alle nivåer.",
+    "category": "Ukentlig, PDGA"
+  },
+  {
+    "title": "Stovner Open 2027",
+    "date": "29.–30. mai 2027",
+    "startDate": "2027-05-29",
+    "endDate": "2027-05-30",
+    "course": "Stovner Discgolfpark",
+    "description": "Årets store amatør turnering på hjemmebanen – PDGA C-tier over to dager med golfstart, og spillere fra hele landet.",
+    "link": "https://www.discgolfscene.com/tournament/Stovner_Open_2027",
+    "linkText": "Mer info på DGScene",
+    "category": "Turnering, PDGA"
+  },
+  {
+    "title": "NC 4 Oslo Open",
     "date": "6.–8. august 2027",
     "startDate": "2027-08-06",
     "endDate": "2027-08-08",
     "course": "Stovner Discgolfpark",
-    "description": "Stovner Frisbeeklubb arrangerer Norges Cup #4 på hjemmebanen. Mer info kommer.",
+    "description": "Stovner Frisbeeklubb arrangerer Norges Cup #4 Oslo Open på hjemmebanen. Mer info kommer.",
     "link": "/norges-cup",
     "linkText": "Til Norges Cup-siden",
+    "category": "Turnering, PDGA"
+  },
+  {
+    "title": "Høstligaen 2027",
+    "date": "Onsdager 11. aug – 15. sep",
+    "startDate": "2027-08-11",
+    "endDate": "2027-09-15",
+    "weekday": 3,
+    "course": "Stovner Discgolfpark",
+    "description": "Ligaspill på Stovner hver onsdag fra august til midten av september, åpent for alle nivåer.",
+    "category": "Ukentlig, PDGA"
+  },
+  {
+    "title": "Klubbmesterskap 2027",
+    "date": "18. september 2027",
+    "startDate": "2027-09-18",
+    "endDate": "2027-09-18",
+    "course": "Stovner Discgolfpark",
+    "description": "Stovner Frisbeeklubbs klubbmesterskap!",
     "category": "Turnering"
   }
 ]
