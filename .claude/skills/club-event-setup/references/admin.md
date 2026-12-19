@@ -1,36 +1,30 @@
-# Club sheet (stovnerfrisbee.no)
+# Admin on stovnerfrisbee.no
 
-Events on the website come from the Google Sheet **Stovner Frisbee – nettsideinnhold** (Drive folder *stovnerfrisbee.no admin*). Full guide: `docs/innholdsredigering.md`. Never edit `src/lib/data/sheet/*.json` by hand.
+Events on the website come from the admin at **https://www.stovnerfrisbee.no/admin/arrangementer**. Full guide: `docs/innholdsredigering.md`. Never edit `src/lib/data/innhold/*.json` by hand: the build writes them from the database.
 
-Find the sheet with the Google Sheets/Drive connector (search the title), or use `CONTENT_SHEET_ID` from `.env` if it's set.
+The person logs in with their own club Google account (`@stovnerfrisbee.no`). If the login page shows, ask them to log in in the open browser window, then continue.
 
-## Add the row
+## Add the event
 
-Tab **Arrangementer**, first empty row. Write only these columns, matched by the header names in row 1 (don't rely on column letters):
+Open **+ Nytt arrangement** (`/admin/arrangementer/nytt`). For a recurring event that already exists from last year, use **Kopier fra {year}** at the bottom of the list instead, then open the copy and change only what differs.
 
-| Column | From event file |
+Read the form with a snapshot and map fields by their labels:
+
+| Field | From event file |
 |---|---|
-| Tittel | `title` |
-| Startdato | `dates.start` (`yyyy-mm-dd`) |
-| Sluttdato | `dates.end`, only for multi-day; for weekly leagues, the last date of the season |
-| Ukedag | `dates.weekday` (weekly only, e.g. `torsdag`) |
-| Datotekst | only if the auto text would be wrong, e.g. "Hver torsdag 17:30–20:30" or "Onsdager 29. apr – 17. jun" |
-| Bane | `course`, exactly "Stovner Discgolfpark" or "Forsheimer DiskGolfPark" |
-| Beskrivelse | `texts.sheet` |
+| Type | Enkeltarrangement for tournaments and one-offs, Liga for DGScene leagues with rounds, Ukentlig for weekly rounds |
+| Navn | `title` |
+| Datoer | Enkeltarrangement: `dates.start` and `dates.end` (only for multi-day). Liga: first round and number of rounds, then fix single dates or mark rounds Avlyst. Ukentlig: weekday, first and last date |
+| Bane | `course` ("Stovner Discgolfpark" or "Forsheimer DiskGolfPark") |
+| Egen datotekst | only if the automatic text would be wrong, e.g. "Hver torsdag 17:30–20:30" |
+| Kort beskrivelse | `texts.sheet` (the key keeps its old name). Aim for under 140 characters |
 | Lenke | the event's main URL (DGScene for DGScene kinds, UDisc for UDisc events). Leave empty if the page doesn't exist yet: the site then shows «Mer info kommer». Never guess a URL |
-| Lenketekst | `sheet.link_text`, e.g. "Mer info på DGScene" / "Meld deg på". Required only when Lenke is set |
+| Tekst på lenken | `sheet.link_text`, or a preset button (DGScene/UDisc). Only when Lenke is set |
 | Kategori | `sheet.category`, from: Ukentlig, Liga, Turnering, PDGA, DOUBLES |
+| PDGA | the tier, if sanctioned |
 
-Never touch ID, Godkjent, Publisering, Hash, Status or Fjern. They're formulas or approver-only.
+For a weekly event to show as "spilles i dag", Type must be Ukentlig and Bane must be set.
 
-For a weekly league to show as "spilles i dag", Kategori must include Ukentlig, and Ukedag, Startdato, Sluttdato and Bane must all be set.
+## After filling
 
-## After writing
-
-Read the row back and check **Status** shows `✅`. If not, fix what it says. Then tell the person the row is waiting for an approver (admin@ or td@) to tick **Godkjent**. The site updates a few minutes after that.
-
-To change an existing event, edit its row rather than adding a new one. A new row becomes a duplicate entry.
-
-## Known quirks
-
-- 2026-12-16: Rows written through the Sheets connector/API don't fire the sheet's `onEditInstalled` trigger. So ID stays empty, Publisering stays empty, and no approver email is sent. That's harmless: ticking Godkjent in the sheet runs the trigger, which assigns the ID before publishing. But tell the person to notify an approver themselves (or tick Godkjent if they are one).
+Check the preview («Slik ser det ut på nettsiden») and the checklist («Sjekkliste før publisering»). Fix anything it lists. Then press **Lagre utkast** and **Send til godkjenning**: neither makes it public. Never press **Publiser**, even if the person is an approver, unless they explicitly tell you to. Tell the person it's waiting for an approver, and that the site updates 1–2 minutes after publishing.

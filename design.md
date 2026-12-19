@@ -101,7 +101,8 @@ Admin bruker samme farger, med `#F4F3EE` som bakgrunn og hvite kort (`#FFFFFF`, 
 - Felles komponenter: `Nav`, `Footer`, `StatusBanner`, `PageHeader`, `EventRow` og `Disclosure`.
 - **Kontrast:** lys `--clay-text` er `#AD4A21` og lys `--muted3` er `#646961`, ikke verdiene i tabellen. Verdiene i tabellen gir under 4.5:1 mot `bg` for små tekster. Knappefargen `clay` er uendret.
 - På nettsiden vises aldri plassholdere i klammer. Mangler vi innholdet, skjuler vi seksjonen.
-- Statusbanneret styres foreløpig ikke fra admin. Det viser automatisk «Pågår nå» eller «I morgen» når et arrangement bruker en av banene, og ellers «Vinterstengt» fra `closed` i `src/lib/data/content.ts`.
+- Statusbanneret viser automatisk «Pågår nå» eller «I morgen» når et arrangement bruker en av banene. Ellers viser det banestatus fra admin («Stengt» eller «Vinterstengt»), som bygget skriver til `src/lib/data/innhold/course-status.json`.
+- Admin-klassene (`.admin`, `.a-card`, `.a-in`, `.a-btn` osv.) ligger i `@layer components` i `src/app.css`, så Tailwind-klasser kan overstyre dem.
 - Gamle `--color-*`-variabler finnes bare for Norges cup-siden. Ikke bruk dem andre steder.
 
 ## Prosess for hver endring
@@ -120,3 +121,4 @@ Admin bruker samme farger, med `#F4F3EE` som bakgrunn og hvite kort (`#FFFFFF`, 
 | 2026-11-09 | Arrangementssider på egne subdomener (først nc.stovnerfrisbee.no) har eget uttrykk: vimpler, stor tittel, tekst over bildet, logo som arrangør. Gjelder bare disse sidene. |
 | 2026-11-10 | Hull-tegningen på «Ny til discgolf» bruker fargene fra hullskiltene på banen (gress-grønn, tre-grønn, gul, grå). Unntaket gjelder bare denne tegningen, og den beholder lyse farger i mørkt tema. |
 | 2026-12-18 | Nytt design etter designcanvaset. Mørk modus beholdes. Kontakt og For medlemmer flyttes fra toppmenyen til bunnteksten. Statusbanner fra admin og selve admin kommer i senere prosjekter. |
+| 2026-12-19 | Admin på `/admin` etter designcanvaset, bare lyst tema. Banestatus og statusbanneret styres fra admin. |

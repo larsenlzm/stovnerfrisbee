@@ -1,181 +1,120 @@
-# Redigere arrangementer og styret i regnearket
+# Redigere innholdet i admin
 
-Arrangementer og styret på nettsiden hentes fra Google-regnearket **Stovner Frisbee – nettsideinnhold**, som ligger i Drive-mappen **stovnerfrisbee.no admin** sammen med bildemappen **Nettside – styrebilder**. Del 1 er for redaktører. Del 2 er for admin og beskriver oppsettet.
+Arrangementer, styret og banestatus redigeres på **www.stovnerfrisbee.no/admin**. Del 1 er for dem som redigerer. Del 2 beskriver oppsettet.
 
-## Del 1: For redaktører
+## Del 1: For redaktører og godkjennere
 
-### Slik fungerer det
+### Logge inn
 
-- Du skriver i fanene **Arrangementer** og **Styret**. Alt du skriver er et utkast, og ingen ser det på nettsiden.
-- En godkjenner (admin eller TD) leser gjennom og krysser av **Godkjent**. Først da blir raden publisert.
-- Etter godkjenning er endringen vanligvis på nettsiden i løpet av et par minutter.
-- Fanene **Publisert – arrangementer** og **Publisert – styret** er det nettsiden leser. De er låst, så ikke prøv å skrive der.
-- Ikke endre navnet på kolonneoverskriftene i rad 1. De er låst, og skriptet finner kolonnene på navnet.
-- Du kan ikke krysse av Godkjent selv. Kolonnene ID, Godkjent, Publisering og Hash er låst for redaktører.
+Gå til www.stovnerfrisbee.no/admin og logg inn med Google-kontoen din i klubbens Workspace (`navn@stovnerfrisbee.no`). Bare adresser som står på listen over redaktører eller godkjennere, slipper inn.
 
-### Legge til et arrangement
+### Roller
 
-1. Gå til fanen **Arrangementer** og skriv i første tomme rad. ID fylles ut av seg selv.
-2. Fyll ut kolonnene under. Se på **Status**: står det `✅`, er raden klar.
-3. Si fra til en godkjenner. De får også en e-post automatisk (høyst én per rad hvert 30. minutt). Endringer en godkjenner gjør selv, varsles ikke.
+- **Redaktør:** lager og endrer arrangementer, styremedlemmer og banestatus, og sender dem til godkjenning.
+- **Godkjenner:** kan alt en redaktør kan, og publiserer, sender tilbake og tar ned.
 
-| Kolonne | Påkrevd? | Slik fyller du ut |
+### Slik går en endring
+
+1. Du lager eller endrer noe og trykker **Lagre utkast**. Ingen ser det på nettsiden.
+2. Er du fornøyd, trykker du **Send til godkjenning**. Det vises under «Venter på godkjenning» på oversikten.
+3. En godkjenner trykker **Publiser**, eller **Send tilbake**.
+4. Etter publisering bygges nettsiden på nytt. Endringen er ute etter 1–2 minutter.
+
+Det som allerede er publisert, blir stående på nettsiden mens du endrer.
+
+| Merke | Betyr |
+|---|---|
+| Utkast | Ny, aldri publisert |
+| Endret, ikke sendt | Publisert, med endringer som ikke er sendt |
+| Venter på godkjenning | Sendt, en godkjenner må se på den |
+| Venter: ta ned | Noen har bedt om at den tas ned |
+| Publisert | Ute på nettsiden |
+| Tatt ned | Fjernet fra nettsiden, men ligger i admin |
+
+### Arrangementer
+
+- Velg først type: **Enkeltarrangement**, **Liga** eller **Ukentlig**.
+- For en liga skriver du første dato og antall runder, så lages én runde hver uke. Du kan endre en dato eller merke en runde som **Avlyst**.
+- **Lenke** kan stå tom. Da viser nettsiden «Mer info kommer».
+- Beskrivelsen bør være under 140 tegn. Lengre tekst går, men admin varsler.
+- Forhåndsvisningen viser arrangementet slik det blir på nettsiden.
+- **Kopier fra i fjor** i listen lager utkast med samme oppsett og datoene flyttet ett år frem. Lenker og resultater tas ikke med.
+- For at en ukentlig runde skal vises som «spilles i dag», må banen være valgt.
+
+### Banestatus
+
+Velg **Åpen**, **Stengt** eller **Vinterstengt** for hver bane, med en kort melding og eventuelt fra- og til-dato. Status som ikke er åpen, vises som en stripe øverst på nettsiden og på /banene. Arrangementer på banen i dag eller i morgen går foran.
+
+### Styret
+
+Rekkefølge, navn, rolle, e-post og bilde. Bildet kan være JPG, PNG eller WebP på opptil 15 MB, og blir beskåret til et kvadrat på 400 × 400.
+
+### Ta ned noe
+
+Trykk **Ta ned** nederst på siden. En godkjenner fjerner det med en gang. En redaktør sender en forespørsel, som en godkjenner må publisere. Historikken nederst på hver side viser hvem som gjorde hva.
+
+## Del 2: Oppsett
+
+### Slik henger det sammen
+
+- Innholdet ligger i en Postgres-database hos **Neon** (gratisnivået), koblet til Vercel-prosjektet.
+- Admin er en del av SvelteKit-appen under `/admin`. Innlogging går via **Auth.js** med Google, og tilgang styres av to e-postlister.
+- Nettsiden er fortsatt statisk. Ved hvert bygg kjører `npm run content:pull`, som henter det publiserte innholdet og skriver `src/lib/data/innhold/*.json` og `static/styret/*.jpg`. Når noe publiseres, kaller admin en Vercel deploy hook, og bygget starter.
+- Hver publisering starter sitt eget bygg, så ingen endring kan falle mellom to bygg.
+- Filene i `src/lib/data/innhold/` sjekkes inn som reservekopi. Lokalt uten database bruker siden dem. På Vercel stopper bygget heller enn å bruke en gammel kopi, og forrige versjon av nettsiden blir stående.
+- Tabellene lages av SQL-filene i `db/migrations/`. Kjør `npm run db:migrate` for å legge inn nye.
+
+### Miljøvariabler i Vercel (Production)
+
+| Variabel | Hva | Sensitive |
 |---|---|---|
-| Tittel | Ja | Navnet på arrangementet |
-| Startdato | Dato eller Datotekst | Velg fra datovelgeren (format `åååå-mm-dd`) |
-| Sluttdato | Nei | Bare for flerdagers arrangement. Ikke før startdato. Tom Sluttdato betyr samme dag |
-| Ukedag | Nei | Nedtrekk, mandag til søndag. Brukes for ukentlige arrangementer |
-| Datotekst | Dato eller Startdato/Sluttdato | Fritekst som vises på siden, for eksempel «Hver tirsdag kl. 18». Tom: siden lager teksten fra datoene |
-| Bane | Nei | Må være nøyaktig «Stovner Discgolfpark» eller «Forsheimer DiskGolfPark» (nedtrekk; annen tekst godtas, men gir ingen banestatus). Brukes til status på /banene og forsiden. For at en ukentlig liga skal vises som «spilles i dag», må Kategori inneholde «Ukentlig», og Ukedag, Startdato, Sluttdato og Bane må være satt |
-| Beskrivelse | Ja | Kort tekst om arrangementet |
-| Lenke | Nei | Må starte med `https://` eller `/`. Tom: siden viser «Mer info kommer» til lenken er klar |
-| Lenketekst | Når Lenke er fylt ut | Teksten på knappen, for eksempel «Meld deg på» |
-| Kategori | Ja | Nedtrekk: Ukentlig, Liga, Turnering, PDGA, DOUBLES. Du kan velge flere |
-| Resultatlenke | Nei | Hvis satt: må starte med `https://` eller `/` |
-| Fjern | Nei | Se «Fjerne noe» |
+| `DATABASE_URL` (og de andre `PG*`/`POSTGRES_*`) | Satt av Neon-integrasjonen | Ja |
+| `AUTH_SECRET` | Tilfeldig streng som låser innloggingsøkten | Ja |
+| `AUTH_GOOGLE_ID` | Client ID fra Google Cloud | Nei |
+| `AUTH_GOOGLE_SECRET` | Client secret fra Google Cloud | Ja |
+| `APPROVER_EMAILS` | Godkjennere, kommaseparert | Nei |
+| `ADMIN_EMAILS` | Redaktører, kommaseparert. Kan mangle | Nei |
+| `DEPLOY_HOOK_URL` | Deploy hook «admin-publisering» mot `main` | Ja |
 
-Minst en av Startdato, Sluttdato og Datotekst må være fylt ut.
+Innloggings- og hook-variablene finnes bare i Production. Admin-innlogging virker derfor ikke på preview-bygg, og en publisering i en preview kan aldri bygge den ekte nettsiden. Endringer i variablene gjelder fra neste bygg.
 
-### Legge til et styremedlem
+### Google-innlogging
 
-Fanen **Styret**, første tomme rad.
+OAuth-klienten ligger i Google Cloud-prosjektet **stovnerfrisbee nettside**, under Google Auth Platform → Clients. Målgruppen er **Internal**, så bare kontoer i klubbens Workspace kan logge inn. Godkjente redirect-adresser:
 
-| Kolonne | Påkrevd? | Slik fyller du ut |
-|---|---|---|
-| Rekkefølge | Ja | Et tall. Laveste tall vises først |
-| Navn | Ja | Fullt navn |
-| Rolle | Ja | Nedtrekk: Leder, Nestleder, Styremedlem, Varamedlem. Du kan skrive en annen rolle |
-| E-post | Nei | Må se ut som `navn@domene.no` |
-| Bilde | Ja | Delelenke til bildet i Google Drive, se under |
-| Fjern | Nei | Se «Fjerne noe» |
+- `https://www.stovnerfrisbee.no/auth/callback/google`
+- `https://stovnerfrisbee.no/auth/callback/google`
+- `http://localhost:5175/auth/callback/google`
 
-**Bilder:** Last bildet opp i Drive-mappen **Nettside – styrebilder**. Høyreklikk bildet, velg **Del → Kopier lenke**, og lim lenken inn i Bilde-cellen. Du trenger ikke endre delingsinnstillingene på bildet.
+### Bytte redaktører og godkjennere
 
-### Endre noe
+Endre `APPROVER_EMAILS` eller `ADMIN_EMAILS` i Vercel og bygg på nytt (Deployments → Redeploy). Bruk personens egen innloggingsadresse i Workspace, ikke et alias som `styret@`.
 
-Skriv over cellen. Står raden allerede på nettsiden, vises den gamle versjonen helt til en godkjenner har krysset av Godkjent på nytt. Godkjent fjernes automatisk når du endrer en publisert rad, og godkjennerne får e-post.
+### Lokal utvikling
 
-### Fjerne noe
+1. Lag en egen branch i Neon (for eksempel `dev`) og legg tilkoblingen i `.env` som `DATABASE_URL`. Bruk aldri produksjonsdatabasen lokalt.
+2. Sett `ADMIN_DEV_EMAIL` og `APPROVER_EMAILS` til samme adresse, og `AUTH_SECRET` til hva som helst. Da hopper admin over innloggingen lokalt. `ADMIN_DEV_EMAIL` virker aldri i produksjon.
+3. `npm run dev -- --port 5175`, og åpne http://localhost:5175/admin.
 
-**Slett aldri rader.** Å slette en rad tar ikke bort noe fra nettsiden, og det som allerede er publisert blir stående. (Beskyttelsen i arket kan også hindre deg i å slette raden.) Legger du raden inn på nytt, får den ny ID og blir en ekstra oppføring, mens den gamle blir stående.
+Uten `DATABASE_URL` bruker admin et minnelager fylt fra reservekopien, og alt forsvinner ved omstart. Publisering lokalt starter aldri et bygg, fordi `DEPLOY_HOOK_URL` ikke er satt.
 
-For å ta noe ned: kryss av **Fjern** på den opprinnelige raden, og be en godkjenner krysse av **Godkjent**. Etter bygget er det borte fra nettsiden. La raden stå i arket.
+### Sikkerhetskopi
 
-### Status
+GitHub Action-en **Sikkerhetskopi av databasen** (`.github/workflows/db-backup.yml`) tar en kopi hver mandag og lagrer den kryptert som artefakt i 90 dager. Repoet er offentlig, så kopien krypteres med `BACKUP_PASSPHRASE`. Passordet ligger i passordhvelvet.
 
-Status viser den første feilen i raden. Rett opp feilen, så skifter den til `✅`. Er raden helt tom, er Status tom.
+Neon har i tillegg gjenoppretting til et tidspunkt de siste dagene.
 
-| Status | Hva du må gjøre |
-|---|---|
-| `✅` | Raden er klar til godkjenning |
-| `Mangler tittel` | Fyll ut Tittel |
-| `Mangler dato` | Fyll ut Startdato, Sluttdato eller Datotekst |
-| `Sluttdato før startdato` | Rett datoene |
-| `Mangler beskrivelse` | Fyll ut Beskrivelse |
-| `Lenken må starte med https:// eller /` | Rett Lenke |
-| `Mangler lenketekst` | Fyll ut Lenketekst, eller tøm Lenke |
-| `Mangler kategori` | Velg Kategori |
-| `Resultatlenken må starte med https:// eller /` | Rett Resultatlenke eller tøm den |
-| `Mangler rekkefølge` | Skriv et tall i Rekkefølge |
-| `Mangler navn` | Fyll ut Navn |
-| `Mangler rolle` | Fyll ut Rolle |
-| `Ugyldig e-post` | Rett E-post eller tøm den |
-| `Mangler bilde` | Lim inn lenke i Bilde |
-| `Bildet må være en Google Drive-lenke` | Bruk delelenken fra Drive |
+Gjenopprette fra en artefakt:
 
-### Publisering
+```bash
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in backup.dump.enc -out backup.dump
+pg_restore --no-owner --clean --if-exists -d "<tilkobling til en ny Neon-branch>" backup.dump
+```
 
-Kolonnen Publisering fylles ut av arket og viser hvor raden står.
-
-| Publisering | Betyr |
-|---|---|
-| `Venter på godkjenning` | Ny rad som ikke er publisert ennå |
-| `Endret – venter på godkjenning` | Raden er endret etter godkjenning. Gammel versjon ligger fortsatt på nettsiden |
-| `Publisert dd.mm.åååå tt:mm` | Godkjent og publisert. Nettsiden oppdateres vanligvis i løpet av et par minutter |
-| `Publisert (migrert)` | Lagt inn fra den gamle nettsiden |
-| `Fjernet fra nettsiden dd.mm.åååå` | Tatt ned |
-| `Publisering feilet: …` | Noe gikk galt. Godkjenneren får forklaring i arket. Si fra til admin |
-
-Når en godkjenner krysser av Godkjent på en rad som ikke er gyldig, fjernes krysset igjen, og det vises en melding: `Kan ikke godkjennes: …` med Status-teksten. Rett feilen først.
-
-### Hvis noe ble feil: versjonshistorikk
-
-Alle endringer lagres. Du kan gå tilbake i tid:
-
-- En enkelt celle: høyreklikk cellen og velg **Vis redigeringslogg**. Der kan du se tidligere innhold og kopiere det tilbake for hånd. Husk at raden da må godkjennes på nytt.
-- Hele arket (**Fil → Versjonshistorikk**) overlater du til admin. Å gjenopprette en hel versjon ruller også tilbake Publisert-fanene og Hash-kolonnen, og kan gjøre at godkjenninger og publisert innhold ikke lenger stemmer med hverandre.
-
-## Del 2: Oppsett (admin)
-
-Dette gjøres én gang. Arket eies av `admin@stovnerfrisbee.no`. Godkjennere er `admin@stovnerfrisbee.no` og `td@stovnerfrisbee.no`.
-
-### 1. Google Cloud: tjenestekonto
-
-Nettsiden leser det private arket med en tjenestekonto.
-
-1. Logg inn på [console.cloud.google.com](https://console.cloud.google.com) som admin og opprett et prosjekt, for eksempel «Stovner Frisbee nettside».
-2. **APIer og tjenester → Bibliotek**: aktiver **Google Sheets API** og **Google Drive API**.
-3. **IAM og administrasjon → Tjenestekontoer → Opprett tjenestekonto**. Gi den et navn, ingen roller trengs.
-4. Åpne tjenestekontoen → **Nøkler → Legg til nøkkel → Opprett ny nøkkel → JSON**. Filen lastes ned. Behandle den som et passord og ikke legg den i repoet.
-5. Kopier e-postadressen til tjenestekontoen (`…@…iam.gserviceaccount.com`).
-
-### 2. Del med tjenestekontoen
-
-Del mappen **stovnerfrisbee.no admin** med tjenestekontoens e-post som **Leser**. Da får den tilgang til både regnearket og bildemappen.
-
-### 3. Miljøvariabler
-
-| Variabel | Verdi |
-|---|---|
-| `GOOGLE_SERVICE_ACCOUNT_JSON` | Hele innholdet i JSON-nøkkelen, på én linje. Lag den med `jq -c . nøkkel.json` |
-| `CONTENT_SHEET_ID` | ID-en fra arkets URL: `docs.google.com/spreadsheets/d/<ID>/edit` |
-
-- **Vercel**: Project → Settings → Environment Variables. Legg inn begge for alle miljøer (Production, Preview, Development).
-- **Lokalt**: legg dem i `.env` (se `.env.example`). Uten dem brukes den innsjekkede kopien i `src/lib/data/sheet/`.
-
-### 4. Vercel Deploy Hook
-
-1. Vercel: Project → Settings → Git → **Deploy Hooks**. Opprett en hook for branchen `main` og kopier URL-en.
-2. Apps Script (neste punkt): legg URL-en inn som Script Property `DEPLOY_HOOK_URL`.
-
-Mangler eller feiler hooken, får godkjenneren en melding i arket, og nettsiden bygges ikke på nytt.
-
-Hooken svarer OK så snart bygget er startet, også hvis bygget feiler etterpå (for eksempel fordi et bilde ligger utenfor den delte mappen). Sørg derfor for at Vercel sender e-post om mislykkede deployer til `admin@stovnerfrisbee.no` (Vercel: Account/Team → Settings → Notifications → Deployment failed). Årsaken står i build-loggen til den mislykkede deployen.
-
-**Build Command** i Vercel (Project → Settings → Build and Deployment) må stå på standard, `npm run build`. Henting fra arket ligger i det kommandoet; overstyres det, hoppes henting fra arket over uten advarsel.
-
-### 5. Apps Script
-
-1. Åpne regnearket som eier → **Utvidelser → Apps Script**.
-2. Lim inn hele `apps-script/Code.gs` (erstatt det som står der) og lagre.
-3. **Prosjektinnstillinger → Skriptegenskaper**: legg til `DEPLOY_HOOK_URL` med URL-en fra forrige punkt.
-4. Velg funksjonen `setup` og trykk **Kjør**. Godta tilgangene.
-
-`setup()` lager triggerne (`onEditInstalled` ved redigering og `hourlyCheck` hver time), beskytter kolonnene og Publisert-fanene og skjuler Hash-kolonnen. Den kan kjøres på nytt uten skade.
-
-`hourlyCheck` rydder opp i rader der godkjenningen ikke stemmer med innholdet.
-
-### 6. Del mappen
-
-Del mappen **stovnerfrisbee.no admin** med godkjennerne (`td@stovnerfrisbee.no`; `admin@` er eier) og redaktørene som **Redigerer**. Da kan de både redigere arket og laste opp bilder. Godkjennerne må være delt med **før** du kjører `setup()`, ellers kan beskyttelsene feile.
-
-Mappen skal ligge i admin-kontoens Min disk, ikke i klubbens delte disk: der ville alle medlemmer av disken fått redigeringstilgang til arket og skriptet.
-
-Redaktørene kan bruke private Gmail-kontoer. Godkjenning avhenger ikke av hvem som redigerer, bare av at kolonnene er beskyttet. Arket skal ikke deles offentlig.
-
-### Bytte godkjennere
-
-1. Del mappen **stovnerfrisbee.no admin** med den nye personen som **Redigerer**. Gjør dette først.
-2. Endre `CONFIG.approvers` øverst i `Code.gs` (og i `apps-script/Code.gs` i repoet).
-3. Lim koden inn på nytt i Apps Script.
-4. Kjør `setup()` på nytt, slik at beskyttelsene oppdateres.
-
-Eier av arket har alltid tilgang til de beskyttede områdene.
+Gjenopprett til en ny branch først, sjekk innholdet, og bytt så.
 
 ### Når noe går galt
 
-- **Bygget feiler på Vercel**: Vercel beholder forrige versjon, så nettsiden er trygg. Åpne build-loggen og les den norske feilmeldingen. Vanlige årsaker: miljøvariablene mangler, arket er ikke delt med tjenestekontoen, en kolonneoverskrift er endret, et bilde kan ikke lastes ned, eller en Publisert-fane har ingen gyldige rader.
-- **Rader mangler på nettsiden**: Ugyldige rader hoppes over, og bygget skriver `Advarsel:` i loggen, for eksempel `Duplikat ID` eller `Ugyldig ID`. Rett raden og godkjenn på nytt.
-- **Et publisert element mangler arbeidsrad** (raden ble slettet): slett raden med samme ID i den matchende fanen `Publisert – arrangementer` eller `Publisert – styret`. Start så nytt bygg: godkjenn en annen endring (det kaller deploy-hooken), eller trykk Redeploy på siste produksjonsdeploy i Vercel.
-- **Prøv lokalt**: `npm run sheet:pull` (med `.env`) henter arket, og skriver advarsler og feil i terminalen. Resultatet havner i `src/lib/data/sheet/` og `static/styret/`. Ikke rediger disse filene for hånd, unntatt i nødsfall.
-- **Teste godkjenningsflyten**: se sjekklisten i `apps-script/README.md`.
+- **Bygget stopper med «DATABASE_URL må være satt på Vercel»:** Neon-integrasjonen er koblet fra, eller variabelen er fjernet. Sjekk i Vercel.
+- **Publisert, men ikke på nettsiden:** se Deployments i Vercel. Feiler bygget, står feilen i loggen. Admin sier også fra hvis deploy hooken ikke svarte.
+- **Noen kommer ikke inn:** sjekk at adressen står på riktig liste, at det er kontoens hovedadresse, og at det er bygget på nytt etter endringen.

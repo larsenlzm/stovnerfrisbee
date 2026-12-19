@@ -12,8 +12,11 @@ Website for [Stovner Frisbeeklubb](https://stovnerfrisbee.no) — one of Norway'
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env   # then set DATABASE_URL to a Neon dev branch, or leave it empty to use the checked-in content
+npm run dev -- --port 5175
 ```
+
+Admin runs at http://localhost:5175/admin. See `docs/innholdsredigering.md`.
 
 ## Type checking
 
@@ -27,16 +30,21 @@ npm run check
 src/
   lib/
     components/   # Reusable UI components (Nav, Footer, StatusBanner, PageHeader, EventRow, Disclosure, ...)
-    data/         # Site content (courses, events, board members, social links)
+    content/      # Admin content model: types, validation, workflow (draft → pending → published)
+    data/         # Site content; data/innhold/*.json is written from the database at build time
+    server/       # Database, roles, deploy hook (server only)
     analytics.ts  # PostHog setup and tracking (see docs/analytics.md)
   routes/         # Pages (/, /ny-til-discgolf, /banene, /arrangementer, /om-klubben, /bli-medlem, /kontakt, /for-medlemmer)
+    admin/        # Admin: events, course status, board (login with Google)
+db/migrations/    # SQL migrations, run with npm run db:migrate
+scripts/          # content-pull (build), db-migrate, import-snapshot (one-time move from the Sheet)
 ```
 
 ## Design and docs
 
 - `design.md`: design principles, colours, dark mode, typography and components. Read it before changing any UI.
 - `docs/analytics.md`: PostHog setup, events and the dashboard.
-- `docs/innholdsredigering.md`: how events and the board are edited in the Google Sheet.
+- `docs/innholdsredigering.md`: how events, the board and course status are edited in `/admin`, and how the database, login and backups are set up.
 
 ## Norges Cup subdomain
 

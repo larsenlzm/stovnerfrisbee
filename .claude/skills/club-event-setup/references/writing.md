@@ -57,9 +57,9 @@ Påmelding og info: https://www.discgolfscene.com/tournaments/Stovner_Open_2027
 
 Always state if/when the course is occupied. That's the information casual players need.
 
-## Sheet description (stovnerfrisbee.no)
+## Admin description (stovnerfrisbee.no, stored as `texts.sheet`)
 
-One or two sentences, max ~160 characters. What it is and why come. Not the date (shown separately). Examples from the site:
+One or two sentences, under 140 characters (admin warns above that). What it is and why come. Not the date (shown separately). Examples from the site:
 
 - "Norges eldste ukentlige turnering! Åpen for alle nivåer."
 - "Årets store turnering på hjemmebanen — PDGA C-tier."

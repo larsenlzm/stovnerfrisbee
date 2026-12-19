@@ -6,7 +6,7 @@ One YAML file per event, in `docs/arrangementer/<year>-<slug>.yaml`. It is the s
 kind: dgscene-tournament        # udisc-event | dgscene-league | dgscene-tournament
 title: Stovner Open 2027
 slug: stovner-open-2027
-course: Stovner Discgolfpark    # exact sheet value: "Stovner Discgolfpark" or "Forsheimer DiskGolfPark"
+course: Stovner Discgolfpark    # exact admin value: "Stovner Discgolfpark" or "Forsheimer DiskGolfPark"
 
 dates:
   start: 2027-05-29

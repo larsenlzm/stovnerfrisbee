@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Website for Stovner Frisbee (stovnerfrisbee.no). The project uses Docker Compose for local development and deployment.
 
-Arrangementer og styret redigeres i Google-regnearket, se `docs/innholdsredigering.md`. Ikke rediger `src/lib/data/sheet/*.json` for hånd unntatt ved nødsfall.
+Arrangementer, styret og banestatus redigeres i admin på `/admin` og ligger i en Neon Postgres-database, se `docs/innholdsredigering.md`. `src/lib/data/innhold/*.json` og `static/styret/*.jpg` skrives av `npm run content:pull` ved bygg. Ikke rediger dem for hånd, og bruk aldri produksjonsdatabasen lokalt.
 
 ## Working conventions
 

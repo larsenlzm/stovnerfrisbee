@@ -1,0 +1,41 @@
+# Ukentlig sikkerhetskopi av databasen. Lagres kryptert som artefakt i 90 dager.
+# Repoet er offentlig, og artefakter kan lastes ned av alle med GitHub-konto. Derfor krypteres kopien.
+# Krever to repo-secrets:
+#   BACKUP_DATABASE_URL: den direkte tilkoblingen (uten -pooler i vertsnavnet) til main-branchen i Neon.
+#   BACKUP_PASSPHRASE:   passordet kopien krypteres med. Ligger også i passordhvelvet. Uten det kan ingen åpne kopien.
+# Gjenopprett: se docs/innholdsredigering.md, «Sikkerhetskopi».
+name: Sikkerhetskopi av databasen
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # mandager 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: pg_dump
+        env:
+          DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          test -n "$DATABASE_URL" || { echo "BACKUP_DATABASE_URL mangler"; exit 1; }
+          test -n "$BACKUP_PASSPHRASE" || { echo "BACKUP_PASSPHRASE mangler"; exit 1; }
+          # Samme hovedversjon som Neon (Postgres 18). pg_dump må være minst like ny som serveren.
+          docker run --rm -e DATABASE_URL postgres:18 \
+            sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL"' > backup.dump
+          test -s backup.dump
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSPHRASE -in backup.dump -out backup.dump.enc
+          rm backup.dump
+          ls -lh backup.dump.enc
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-${{ github.run_number }}
+          path: backup.dump.enc
+          retention-days: 90

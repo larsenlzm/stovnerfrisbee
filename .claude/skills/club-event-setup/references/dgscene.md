@@ -9,7 +9,7 @@ No public API. Everything goes through the web forms while logged in as club sta
 
 ## Prefer copying for recurring events
 
-DGScene can copy an existing tournament: open last year's event → manage → **Copy tournament**, give a new name and date. Staff, schedule and registration setup come along. Then edit only what changed. This is far less typing than a new post, so suggest it whenever last year's event exists (find the URL in last year's event file or `src/lib/data/sheet/events.json`).
+DGScene can copy an existing tournament: open last year's event → manage → **Copy tournament**, give a new name and date. Staff, schedule and registration setup come along. Then edit only what changed. This is far less typing than a new post, so suggest it whenever last year's event exists (find the URL in last year's event file or `src/lib/data/innhold/events.json`).
 
 ## Tournament: what to fill
 
