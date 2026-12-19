@@ -107,6 +107,15 @@ GitHub Action-en **Sikkerhetskopi av databasen** (`.github/workflows/db-backup.y
 
 Neon har i tillegg gjenoppretting til et tidspunkt de siste dagene.
 
+Oppsett, én gang. På GitHub: repoet → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+
+| Secret | Verdi |
+|---|---|
+| `BACKUP_DATABASE_URL` | Den direkte tilkoblingen til `main`-branchen i Neon (`DATABASE_URL_UNPOOLED` i Vercel, eller **Connect** i Neon med «Connection pooling» av). Vertsnavnet skal ikke inneholde `-pooler` |
+| `BACKUP_PASSPHRASE` | Et langt tilfeldig passord, for eksempel fra `openssl rand -base64 32`. Lagre det i passordhvelvet først: uten det kan ingen åpne kopiene |
+
+Test: **Actions** → **Sikkerhetskopi av databasen** → **Run workflow**. Etter et minutt skal kjøringen være grønn og ha artefakten `db-<nummer>`. Mangler en secret, stopper kjøringen med en melding om hvilken.
+
 Gjenopprette fra en artefakt:
 
 ```bash
@@ -115,6 +124,10 @@ pg_restore --no-owner --clean --if-exists -d "<tilkobling til en ny Neon-branch>
 ```
 
 Gjenopprett til en ny branch først, sjekk innholdet, og bytt så.
+
+### Tidligere: Google-regnearket
+
+Fram til 19. desember 2026 ble innholdet redigert i Google-regnearket «Stovner Frisbee – nettsideinnhold» og hentet med en tjenestekonto. Innholdet ble flyttet til databasen samme dag. Koden for regnearket, Apps Script, deploy hooken for arket og variablene `GOOGLE_SERVICE_ACCOUNT_JSON` og `CONTENT_SHEET_ID` er fjernet. Arket brukes ikke lenger, og endringer der kommer ikke på nettsiden.
 
 ### Når noe går galt
 
