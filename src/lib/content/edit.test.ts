@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { copyForNextYear, generateRounds, normalizeEvent } from './edit.ts';
+import { copyForNextYear, generateRounds, normalizeEvent, pdgaTierFromText, withPdgaTier } from './edit.ts';
 
 describe('skjemahjelpere', () => {
 	it('lager ukentlige runder', () => {
@@ -32,5 +32,43 @@ describe('skjemahjelpere', () => {
 		expect(next.dateText).toBeUndefined();
 		expect(next).not.toHaveProperty('link');
 		expect(next).not.toHaveProperty('resultsLink');
+	});
+});
+
+describe('PDGA', () => {
+	const base = { type: 'single', title: 'X', description: 'Y', startDate: '2027-05-01' };
+
+	it('nivået styrer kategorien PDGA', () => {
+		expect(normalizeEvent({ ...base, categories: ['Turnering'], pdgaTier: 'PDGA C-tier' }).categories).toEqual(['Turnering', 'PDGA']);
+		// «Ikke PDGA» fjerner kategorien, selv om den lå i kategoriene fra før
+		const off = normalizeEvent({ ...base, categories: ['Turnering', 'PDGA'] });
+		expect(off.categories).toEqual(['Turnering']);
+		expect(off.pdgaTier).toBeUndefined();
+	});
+
+	it('kategoriene står i fast rekkefølge, som på nettsiden i dag', () => {
+		const e = normalizeEvent({ ...base, categories: ['DOUBLES', 'Turnering'], pdgaTier: 'PDGA' });
+		expect(e.categories).toEqual(['Turnering', 'PDGA', 'DOUBLES']);
+	});
+
+	it('ukjente nivåer godtas ikke', () => {
+		const e = normalizeEvent({ ...base, categories: ['Turnering'], pdgaTier: 'PDGA Z-tier' });
+		expect(e.pdgaTier).toBeUndefined();
+		expect(e.categories).toEqual(['Turnering']);
+	});
+
+	it('finner nivået i beskrivelsen', () => {
+		expect(pdgaTierFromText('Årets store turnering — PDGA C-tier.')).toBe('PDGA C-tier');
+		expect(pdgaTierFromText('PDGA b-tier presentert av MVP')).toBe('PDGA B-tier');
+		expect(pdgaTierFromText('Sesongåpning, ikke PDGA.')).toBeUndefined();
+	});
+
+	it('gamle arrangementer med kategorien PDGA får nivå når de åpnes', () => {
+		const e = { type: 'single' as const, title: 'X', description: 'PDGA C-tier med to runder', categories: ['Turnering', 'PDGA'] };
+		expect(withPdgaTier(e).pdgaTier).toBe('PDGA C-tier');
+		expect(withPdgaTier({ ...e, description: 'Ukentlig' }).pdgaTier).toBe('PDGA');
+		expect(withPdgaTier({ ...e, categories: ['Turnering'] }).pdgaTier).toBeUndefined();
+		// Et nivå som er satt, beholdes
+		expect(withPdgaTier({ ...e, pdgaTier: 'PDGA B-tier' }).pdgaTier).toBe('PDGA B-tier');
 	});
 });

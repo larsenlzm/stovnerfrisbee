@@ -35,6 +35,7 @@ Det som allerede er publisert, blir stående på nettsiden mens du endrer.
 
 - Velg først type: **Enkeltarrangement**, **Liga** eller **Ukentlig**.
 - For en liga skriver du første dato og antall runder, så lages én runde hver uke. Du kan endre en dato eller merke en runde som **Avlyst**.
+- **PDGA** velges i nedtrekket med nivå (L, C, B eller A-tier), eller «PDGA (nivå ikke satt)». Det gir kategorien PDGA på nettsiden, så PDGA finnes ikke blant kategoriene.
 - **Lenke** kan stå tom. Da viser nettsiden «Mer info kommer».
 - Beskrivelsen bør være under 140 tegn. Lengre tekst går, men admin varsler.
 - Forhåndsvisningen viser arrangementet slik det blir på nettsiden.
@@ -62,7 +63,7 @@ Trykk **Ta ned** nederst på siden. En godkjenner fjerner det med en gang. En re
 - Nettsiden er fortsatt statisk. Ved hvert bygg kjører `npm run content:pull`, som henter det publiserte innholdet og skriver `src/lib/data/innhold/*.json` og `static/styret/*.jpg`. Når noe publiseres, kaller admin en Vercel deploy hook, og bygget starter.
 - Hver publisering starter sitt eget bygg, så ingen endring kan falle mellom to bygg.
 - Filene i `src/lib/data/innhold/` sjekkes inn som reservekopi. Lokalt uten database bruker siden dem. På Vercel stopper bygget heller enn å bruke en gammel kopi, og forrige versjon av nettsiden blir stående.
-- Tabellene lages av SQL-filene i `db/migrations/`. Kjør `npm run db:migrate` for å legge inn nye.
+- Tabellene lages og endres av SQL-filene i `db/migrations/`. Bygget kjører `npm run db:migrate` før `content:pull`, så en ny migrering kjøres mot produksjonsdatabasen ved neste deploy fra `main`. Hver fil kjøres én gang, i en transaksjon, og to bygg samtidig venter på hverandre. Feiler en migrering, stopper bygget og forrige versjon av nettsiden blir stående. Preview-bygg kjører migreringen mot sin egen Neon-kopi først, så den testes der før `main`.
 
 ### Miljøvariabler i Vercel (Production)
 

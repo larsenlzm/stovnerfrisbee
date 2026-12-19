@@ -1,6 +1,6 @@
 // Hjelpere for skjemaet: rydde input, lage ligarunder og kopiere til neste sesong.
 import type { EventData, EventRound, EventType } from './types.ts';
-import { EVENT_TYPES } from './types.ts';
+import { CATEGORIES, EVENT_TYPES, PDGA_TIERS } from './types.ts';
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const opt = (v: unknown) => str(v) || undefined;
@@ -20,6 +20,28 @@ export function generateRounds(first: string, count: number): EventRound[] {
 	return Array.from({ length: n }, (_, i) => ({ date: addDays(first, 7 * i) }));
 }
 
+// Kategoriene i fast rekkefølge (som i CATEGORIES), med PDGA bare når et nivå er valgt.
+function withPdgaCategory(categories: string[], tier: string | undefined): string[] {
+	const set = new Set(categories.filter((c) => c !== 'PDGA'));
+	if (tier) set.add('PDGA');
+	const known = CATEGORIES.filter((c) => set.has(c));
+	const other = [...set].filter((c) => !(CATEGORIES as readonly string[]).includes(c));
+	return [...known, ...other];
+}
+
+// «PDGA C-tier» i en tekst gir nivået C-tier.
+export function pdgaTierFromText(text: string): string | undefined {
+	const m = text.match(/PDGA ([LCBA])-tier/i);
+	return m ? `PDGA ${m[1].toUpperCase()}-tier` : undefined;
+}
+
+// Arrangementer fra før nivåvalget fantes har bare kategorien PDGA. De får nivået fra beskrivelsen, eller «PDGA».
+// Samme regel som db/migrations/002_pdga_niva.sql.
+export function withPdgaTier(e: EventData): EventData {
+	if (e.pdgaTier || !e.categories.includes('PDGA')) return e;
+	return { ...e, pdgaTier: pdgaTierFromText(e.description) ?? 'PDGA' };
+}
+
 // Tar det skjemaet sender (JSON) og gir gyldig form på dataene. Reglene sjekkes etterpå av validateEvent.
 export function normalizeEvent(raw: unknown): EventData {
 	const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
@@ -36,6 +58,8 @@ export function normalizeEvent(raw: unknown): EventData {
 	}
 	const weekday = typeof r.weekday === 'number' ? r.weekday : type !== 'single' && startDate ? weekdayOf(startDate) : undefined;
 	const link = opt(r.link);
+	const pdgaTier = (PDGA_TIERS as readonly string[]).includes(str(r.pdgaTier)) ? str(r.pdgaTier) : undefined;
+	const categories = Array.isArray(r.categories) ? r.categories.map(str).filter(Boolean) : [];
 	return {
 		type,
 		title: str(r.title),
@@ -46,9 +70,10 @@ export function normalizeEvent(raw: unknown): EventData {
 		...(opt(r.dateText) ? { dateText: opt(r.dateText) } : {}),
 		description: str(r.description),
 		...(link ? { link, linkText: str(r.linkText) } : {}),
-		categories: Array.isArray(r.categories) ? [...new Set(r.categories.map(str).filter(Boolean))] : [],
+		categories: withPdgaCategory(categories, pdgaTier),
+		...(pdgaTier ? { pdgaTier } : {}),
 		...(opt(r.resultsLink) ? { resultsLink: opt(r.resultsLink) } : {}),
-		...(opt(r.pdgaTier) ? { pdgaTier: opt(r.pdgaTier) } : {}),
+
 		...(r.showOnFrontpage ? { showOnFrontpage: true } : {}),
 		...(rounds?.length ? { rounds } : {})
 	};

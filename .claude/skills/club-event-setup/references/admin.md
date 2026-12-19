@@ -20,8 +20,8 @@ Read the form with a snapshot and map fields by their labels:
 | Kort beskrivelse | `texts.sheet` (the key keeps its old name). Aim for under 140 characters |
 | Lenke | the event's main URL (DGScene for DGScene kinds, UDisc for UDisc events). Leave empty if the page doesn't exist yet: the site then shows «Mer info kommer». Never guess a URL |
 | Tekst på lenken | `sheet.link_text`, or a preset button (DGScene/UDisc). Only when Lenke is set |
-| Kategori | `sheet.category`, from: Ukentlig, Liga, Turnering, PDGA, DOUBLES |
-| PDGA | the tier, if sanctioned |
+| Kategori | `sheet.category` without PDGA, from: Ukentlig, Liga, Turnering, DOUBLES |
+| PDGA | if `sheet.category` has PDGA: the tier (L/C/B/A-tier), or «PDGA (nivå ikke satt)» if not known yet. This sets the PDGA category on the site |
 
 For a weekly event to show as "spilles i dag", Type must be Ukentlig and Bane must be set.
 

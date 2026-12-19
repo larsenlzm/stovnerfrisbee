@@ -5,7 +5,7 @@
 	import AdminHeader from '$lib/components/admin/AdminHeader.svelte';
 	import Badge from '$lib/components/admin/Badge.svelte';
 	import EventRow from '$lib/components/EventRow.svelte';
-	import { CATEGORIES, COURSES, DESCRIPTION_MAX, type EventData, type EventType } from '$lib/content/types';
+	import { CATEGORIES, COURSES, DESCRIPTION_MAX, PDGA_TIERS, type EventData, type EventType } from '$lib/content/types';
 	import { eventWarnings, toSiteEvent, validateEvent } from '$lib/content/validate';
 	import { generateRounds, normalizeEvent, weekdayOf } from '$lib/content/edit';
 	import { shortDate, WEEKDAYS } from '$lib/content/admin-view';
@@ -123,8 +123,9 @@
 					<label class="a-lb flex-[1_1_200px]">PDGA
 						<select class="a-in" bind:value={ev.pdgaTier}>
 							<option value={undefined}>Ikke PDGA</option>
-							<option>PDGA L-tier</option><option>PDGA C-tier</option><option>PDGA B-tier</option><option>PDGA A-tier</option>
+							{#each PDGA_TIERS as t (t)}<option value={t}>{t === 'PDGA' ? 'PDGA (nivå ikke satt)' : t}</option>{/each}
 						</select>
+						<span class="a-hint">Gir kategorien PDGA på nettsiden.</span>
 					</label>
 				</div>
 			</section>
@@ -195,9 +196,9 @@
 					<textarea class="a-in resize-y" rows="3" bind:value={ev.description} placeholder="F.eks. Lavterskel sesongåpning, for alle nivåer."></textarea>
 				</label>
 				<fieldset class="flex flex-col gap-2">
-					<legend class="text-[15px] font-semibold">Kategori <span class="a-hint">Velg minst én. «Ukentlig» trengs for at en ukentlig liga skal vises som «spilles i dag».</span></legend>
+					<legend class="text-[15px] font-semibold">Kategori <span class="a-hint">Velg minst én. PDGA velges over. «Ukentlig» trengs for at en ukentlig liga skal vises som «spilles i dag».</span></legend>
 					<div class="flex flex-wrap gap-x-5 gap-y-1">
-						{#each CATEGORIES as c (c)}
+						{#each CATEGORIES.filter((c) => c !== 'PDGA') as c (c)}
 							<label class="flex min-h-11 items-center gap-2"><input type="checkbox" class="size-5 accent-green" checked={ev.categories.includes(c)} onchange={() => toggleCategory(c)} />{c}</label>
 						{/each}
 					</div>
@@ -252,7 +253,7 @@
 					<summary class="cursor-pointer font-bold">Historikk</summary>
 					<ul class="text-[14px] text-[#5A615B]">
 						{#each data.history as h, i (i)}
-							<li>{new Date(h.at).toLocaleString('nb-NO', { dateStyle: 'short', timeStyle: 'short' })}: {h.actor} · {({ create: 'opprettet', save: 'lagret', submit: 'sendte til godkjenning', publish: 'publiserte', unpublish: 'tok ned', reject: 'sendte tilbake', request_removal: 'ba om å ta ned' } as Record<string, string>)[h.action] ?? h.action}</li>
+							<li>{new Date(h.at).toLocaleString('nb-NO', { dateStyle: 'short', timeStyle: 'short' })}: {h.actor} · {({ create: 'opprettet', save: 'lagret', submit: 'sendte til godkjenning', publish: 'publiserte', unpublish: 'tok ned', reject: 'sendte tilbake', request_removal: 'ba om å ta ned', pdga_tier: 'satte PDGA-nivå' } as Record<string, string>)[h.action] ?? h.action}</li>
 						{/each}
 					</ul>
 				</details>

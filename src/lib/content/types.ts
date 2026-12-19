@@ -7,6 +7,8 @@ export const EVENT_TYPES = ['single', 'league', 'weekly'] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
 export const CATEGORIES = ['Ukentlig', 'Liga', 'Turnering', 'PDGA', 'DOUBLES'] as const;
+// PDGA velges bare her. Et nivå gir kategorien PDGA på nettsiden. «PDGA» alene betyr at nivået ikke er satt.
+export const PDGA_TIERS = ['PDGA', 'PDGA L-tier', 'PDGA C-tier', 'PDGA B-tier', 'PDGA A-tier'] as const;
 export const COURSES = ['Stovner Discgolfpark', 'Forsheimer DiskGolfPark'] as const;
 export const DESCRIPTION_MAX = 140;
 
