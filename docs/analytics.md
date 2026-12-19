@@ -17,6 +17,7 @@ Bruksstatistikk med PostHog (EU, uten cookies). Mål: måle så mye som er nytti
 - Når sporing er slått av slik, vises en rød strek øverst på siden. Besøkende ser den aldri.
 - `?notrack` stopper også Vercel Analytics (`beforeSend` i `src/routes/+layout.ts`).
 - `?notrack` lagres per domene (localStorage), så den må settes separat på `nc.stovnerfrisbee.no`.
+- `/admin` spores aldri: PostHog dropper hendelsene i `before_send` (`src/lib/analytics.ts`), og Vercel Analytics i `beforeSend`.
 
 ## Hendelser
 

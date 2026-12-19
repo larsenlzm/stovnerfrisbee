@@ -12,5 +12,6 @@ function isOptedOut() {
 
 injectAnalytics({
 	mode: dev ? 'development' : 'production',
-	beforeSend: (event) => (isOptedOut() ? null : event)
+	// Admin telles ikke, som i PostHog.
+	beforeSend: (event) => (isOptedOut() || new URL(event.url).pathname.startsWith('/admin') ? null : event)
 });
