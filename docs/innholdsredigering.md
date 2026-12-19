@@ -22,6 +22,8 @@ Gå til www.stovnerfrisbee.no/admin og logg inn med Google-kontoen din i klubben
 
 Det som allerede er publisert, blir stående på nettsiden mens du endrer.
 
+**Publisere flere på én gang:** godkjennere ser kortet «Ikke publisert» på oversikten. Det viser alt som ikke er ute på nettsiden. Det som er sendt til godkjenning og dine egne utkast er valgt på forhånd, andres utkast ikke, siden de kan være uferdige. Trykk **Publiser valgte**, så publiseres alt samlet og nettsiden bygges én gang. Det som har feil, kan ikke velges, og feilen står under.
+
 | Merke | Betyr |
 |---|---|
 | Utkast | Ny, aldri publisert |

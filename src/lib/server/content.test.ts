@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { memoryStore } from './store.ts';
-import { exportSite, publishItem, requestRemovalOf, saveItem, unpublishItem } from './content.ts';
+import { exportSite, publishItem, publishMany, requestRemovalOf, saveItem, unpublishedChanges, unpublishItem } from './content.ts';
 import type { Actor } from '../content/workflow.ts';
 import type { EventData } from '../content/types.ts';
 
@@ -63,5 +63,46 @@ describe('innholdstjenesten', () => {
 		expect((await exportSite(store)).courseStatus).toEqual([
 			{ course: 'Stovner Discgolfpark', state: 'winter', message: 'Kurvene er tatt ned.', from: '2026-11-29' }
 		]);
+	});
+});
+
+describe('publisere flere', () => {
+	it('lister alt som ikke er publisert, og velger det som er sendt eller endret av godkjenneren selv', async () => {
+		const store = memoryStore();
+		const sent = await saveItem(store, 'event', null, { ...ev, title: 'Sendt' }, editor, { submit: true });
+		const mine = await saveItem(store, 'event', null, { ...ev, title: 'Mitt utkast' }, approver);
+		const theirs = await saveItem(store, 'event', null, { ...ev, title: 'Annens utkast' }, editor);
+		const broken = await saveItem(store, 'event', null, { ...ev, title: 'Uten beskrivelse', description: '' }, approver);
+		const done = await saveItem(store, 'event', null, { ...ev, title: 'Ferdig' }, approver);
+		await publishItem(store, 'event', done.id, approver);
+
+		const list = await unpublishedChanges(store, approver);
+		const byId = Object.fromEntries(list.map((c) => [c.id, c]));
+		expect(list.map((c) => c.id).sort()).toEqual([sent.id, mine.id, theirs.id, broken.id].sort());
+		expect(byId[sent.id].selected).toBe(true);
+		expect(byId[mine.id].selected).toBe(true);
+		expect(byId[theirs.id].selected).toBe(false);
+		expect(byId[broken.id].selected).toBe(false);
+		expect(byId[broken.id].problems).toContain('Mangler beskrivelse');
+	});
+
+	it('publiserer de valgte og forteller hvilke som ikke kunne publiseres', async () => {
+		const store = memoryStore();
+		const a = await saveItem(store, 'event', null, { ...ev, title: 'A' }, approver);
+		const b = await saveItem(store, 'event', null, { ...ev, title: 'B' }, editor, { submit: true });
+		const bad = await saveItem(store, 'event', null, { ...ev, title: 'C', description: '' }, approver);
+
+		const r = await publishMany(store, [{ kind: 'event', id: a.id }, { kind: 'event', id: b.id }, { kind: 'event', id: bad.id }], approver);
+		expect(r.published).toEqual(['A', 'B']);
+		expect(r.failed).toEqual([{ title: 'C', error: 'Kan ikke publiseres: Mangler beskrivelse' }]);
+		expect((await exportSite(store)).events.map((e) => e.title).sort()).toEqual(['A', 'B']);
+	});
+
+	it('bare godkjennere kan publisere flere', async () => {
+		const store = memoryStore();
+		const a = await saveItem(store, 'event', null, ev, editor);
+		const r = await publishMany(store, [{ kind: 'event', id: a.id }], editor);
+		expect(r.published).toEqual([]);
+		expect(r.failed[0].error).toMatch(/godkjenner/i);
 	});
 });

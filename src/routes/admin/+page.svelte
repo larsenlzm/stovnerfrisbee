@@ -1,8 +1,29 @@
 <script lang="ts">
 	import AdminHeader from '$lib/components/admin/AdminHeader.svelte';
 	import Badge from '$lib/components/admin/Badge.svelte';
+	import { enhance } from '$app/forms';
+	import { untrack } from 'svelte';
 
-	let { data } = $props();
+	let { data, form } = $props();
+	// Hva som er krysset av. Starter med forslaget fra serveren og følger nye data etter publisering.
+	// Valget du har gjort, beholdes når listen oppdateres etter publisering.
+	const suggest = (prev: Record<string, boolean>) => Object.fromEntries(data.changes.map((c) => [c.key, prev[c.key] ?? c.selected]));
+	let picked: Record<string, boolean> = $state(untrack(() => suggest({})));
+	$effect.pre(() => {
+		data.changes;
+		untrack(() => (picked = suggest(picked)));
+	});
+	const count = $derived(data.changes.filter((c) => picked[c.key] && !c.problems.length).length);
+	let busy = $state(false);
+	const submitting = () => {
+		busy = true;
+		return async ({ update }: { update: () => Promise<void> }) => {
+			await update();
+			busy = false;
+		};
+	};
+	const statusText = (c: (typeof data.changes)[number]) =>
+		c.removeRequested ? `Ta ned · bedt om av ${c.updatedBy}` : c.status === 'pending' ? `Sendt til godkjenning av ${c.updatedBy}` : `Utkast, ikke sendt · endret av ${c.updatedBy}`;
 	const firstName = $derived(data.admin?.name.split(/[\s@]/)[0] ?? '');
 	const approver = $derived(data.admin?.role === 'approver');
 </script>
@@ -22,7 +43,37 @@
 		</a>
 	</section>
 
-	{#if data.pending.length}
+	{#if form?.message}
+		<p role="status" class="rounded-lg p-3 {form.failed ? 'a-draft' : 'a-published'}">{form.message}</p>
+	{/if}
+
+	{#if approver && data.changes.length}
+		<section class="a-card border-peach" aria-labelledby="klar">
+			<form method="POST" action="?/publiserValgte" use:enhance={submitting} class="flex flex-col gap-3">
+				<div class="flex flex-wrap items-center justify-between gap-3">
+					<h2 id="klar" class="text-[20px] font-bold">Ikke publisert ({data.changes.length})</h2>
+					<button class="a-btn a-btn-primary" disabled={busy || count === 0}>{busy ? 'Publiserer …' : `Publiser valgte (${count})`}</button>
+				</div>
+				<p class="text-[15px] text-[#5A615B]">Det som er sendt til godkjenning og dine egne utkast er valgt. Alt publiseres samlet, og nettsiden bygges én gang.</p>
+				<ul>
+					{#each data.changes as c (c.key)}
+						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#EAE6DA] py-3 last:border-0">
+							<label class="flex min-h-11 flex-[1_1_260px] items-center gap-3">
+								<input type="checkbox" name="item" value={c.key} class="size-5 shrink-0 accent-green" bind:checked={picked[c.key]} disabled={c.problems.length > 0} />
+								<span>
+									<span class="text-[14px] text-[#5A615B]">{c.kindLabel}</span><br />
+									<strong>{c.title}</strong><br />
+									<span class="text-[14px] text-[#5A615B]">{statusText(c)}</span>
+									{#if c.problems.length}<br /><span class="text-[14px] text-[#7A2E0E]">Kan ikke publiseres: {c.problems.join(', ')}</span>{/if}
+								</span>
+							</label>
+							<a href={c.href} class="a-btn a-btn-outline">Åpne</a>
+						</li>
+					{/each}
+				</ul>
+			</form>
+		</section>
+	{:else if data.pending.length}
 		<section class="a-card border-peach" aria-labelledby="venter">
 			<h2 id="venter" class="text-[20px] font-bold">Venter på godkjenning ({data.pending.length})</h2>
 			<ul>

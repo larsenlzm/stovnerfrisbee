@@ -77,6 +77,54 @@ export async function rejectItem(store: ContentStore, kind: ContentKind, id: str
 	return r.item;
 }
 
+// Tittelen admin viser for et element.
+export function itemTitle(item: ContentItem): string {
+	if (item.kind === 'event') return (item.data as EventData).title;
+	if (item.kind === 'board') return (item.data as BoardData).name;
+	return COURSE_IDS[item.id as keyof typeof COURSE_IDS] ?? item.id;
+}
+
+export type UnpublishedChange = {
+	kind: ContentKind; id: string; title: string; status: ContentItem['status'];
+	removeRequested: boolean; updatedBy: string; problems: string[]; selected: boolean;
+};
+
+// Alt som har endringer som ikke er ute på nettsiden: sendt til godkjenning, eller lagret som utkast.
+// Forhåndsvalgt er det som er sendt, og godkjennerens egne utkast. Andres utkast kan være uferdige.
+export async function unpublishedChanges(store: ContentStore, actor: Actor): Promise<UnpublishedChange[]> {
+	const items = [...(await store.list('event')), ...(await store.list('board')), ...(await store.list('course_status'))];
+	const out: UnpublishedChange[] = [];
+	for (const item of items) {
+		if (item.status !== 'pending' && item.status !== 'draft') continue;
+		const problems = item.removeRequested ? [] : await problemsFor(store, item);
+		const wanted = item.status === 'pending' || item.updatedBy === actor.email;
+		out.push({
+			kind: item.kind, id: item.id, title: itemTitle(item), status: item.status,
+			removeRequested: item.removeRequested, updatedBy: item.updatedBy, problems,
+			selected: wanted && problems.length === 0
+		});
+	}
+	return out;
+}
+
+// Publiserer flere på én gang. Et element som feiler stopper ikke de andre.
+export async function publishMany(store: ContentStore, refs: { kind: ContentKind; id: string }[], actor: Actor, now = new Date()) {
+	const published: string[] = [];
+	const failed: { title: string; error: string }[] = [];
+	for (const ref of refs) {
+		const item = await store.get(ref.kind, ref.id);
+		if (!item) continue;
+		try {
+			await publishItem(store, ref.kind, ref.id, actor, now);
+			published.push(itemTitle(item));
+		} catch (e) {
+			if (!(e instanceof WorkflowError)) throw e;
+			failed.push({ title: itemTitle(item), error: e.message });
+		}
+	}
+	return { published, failed };
+}
+
 // Banenavnene nettsiden bruker. Nøkkelen er id-en på banestatusen.
 export const COURSE_IDS = { stovner: 'Stovner Discgolfpark', forsheimer: 'Forsheimer DiskGolfPark' } as const;
 export type SiteCourseStatus = CourseStatusData & { course: string };
