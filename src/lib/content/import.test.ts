@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import events from '../data/sheet/events.json';
-import board from '../data/sheet/board.json';
+import events from '../data/innhold/events.json';
+import board from '../data/innhold/board.json';
 import { fromSiteEvent } from './import.ts';
 import { memoryStore } from '../server/store.ts';
 import { exportSite, publishItem, saveItem } from '../server/content.ts';
 import type { Actor } from './workflow.ts';
-import type { SiteEvent } from '../sheet/types.ts';
+import type { SiteEvent } from './site.ts';
 
 const actor: Actor = { email: 'import', role: 'approver' };
 

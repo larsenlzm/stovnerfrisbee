@@ -8,9 +8,9 @@ import { memoryStore, type ContentStore } from './store.ts';
 import { publishItem, saveItem } from './content.ts';
 import { fromSiteEvent } from '../content/import.ts';
 import type { Actor } from '../content/workflow.ts';
-import type { SiteEvent } from '../sheet/types.ts';
-import events from '../data/sheet/events.json';
-import board from '../data/sheet/board.json';
+import type { SiteEvent } from '../content/site.ts';
+import events from '../data/innhold/events.json';
+import board from '../data/innhold/board.json';
 
 let store: ContentStore | null = null;
 

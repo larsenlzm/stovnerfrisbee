@@ -1,5 +1,5 @@
 // Fra formatet regnearket ga (events.json) til admin-data. Brukes ved engangsflyttingen.
-import type { SiteEvent } from '../sheet/types.ts';
+import type { SiteEvent } from './site.ts';
 import type { EventData, EventType } from './types.ts';
 
 function eventType(categories: string[], e: SiteEvent): EventType {

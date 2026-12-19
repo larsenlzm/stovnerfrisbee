@@ -25,6 +25,14 @@ export const load = async ({ params }) => {
 	};
 };
 
+// Sjekker filsignaturen før sharp ser filen: JPEG, PNG eller WebP.
+function isPhoto(b: Buffer): boolean {
+	const jpeg = b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+	const png = b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+	const webp = b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP';
+	return jpeg || png || webp;
+}
+
 async function readForm(form: FormData): Promise<{ data: BoardData; image?: Image; error?: string }> {
 	const s = (k: string) => String(form.get(k) ?? '').trim();
 	const data: BoardData = { order: Number(s('order').replace(',', '.')), name: s('name'), role: s('role'), ...(s('email') ? { email: s('email') } : {}) };
@@ -32,7 +40,10 @@ async function readForm(form: FormData): Promise<{ data: BoardData; image?: Imag
 	if (!(file instanceof File) || file.size === 0) return { data };
 	if (file.size > MAX_UPLOAD) return { data, error: 'Bildet er for stort (maks 15 MB).' };
 	try {
-		const bytes = await sharp(Buffer.from(await file.arrayBuffer())).rotate().resize(400, 400, { fit: 'cover' }).jpeg({ quality: 85 }).toBuffer();
+		const input = Buffer.from(await file.arrayBuffer());
+		// Bare vanlige bildeformater. Andre (SVG, HEIF, TIFF …) dekodes aldri, så feil i de dekoderne kan ikke nås.
+		if (!isPhoto(input)) throw new Error('format');
+		const bytes = await sharp(input).rotate().resize(400, 400, { fit: 'cover' }).jpeg({ quality: 85 }).toBuffer();
 		return { data, image: { mime: 'image/jpeg', bytes: new Uint8Array(bytes) } };
 	} catch {
 		return { data, error: 'Kunne ikke lese bildet. Bruk JPG, PNG eller WebP.' };

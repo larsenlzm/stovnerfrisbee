@@ -1,7 +1,7 @@
-import type { SiteEvent, BoardMember } from '../sheet/types.ts';
-import eventsJson from './sheet/events.json';
-import boardJson from './sheet/board.json';
-import courseStatusJson from './sheet/course-status.json';
+import type { SiteEvent, BoardMember } from '../content/site.ts';
+import eventsJson from './innhold/events.json';
+import boardJson from './innhold/board.json';
+import courseStatusJson from './innhold/course-status.json';
 
 export const courses = [
 	{

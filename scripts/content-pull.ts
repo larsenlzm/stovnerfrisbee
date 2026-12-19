@@ -9,7 +9,7 @@ import { assertSiteContent, decideContentSource } from '../src/lib/content/sourc
 const root = new URL('../', import.meta.url);
 const imageDir = new URL('static/styret/', root);
 const writeJson = (name: string, data: unknown) =>
-	writeFile(new URL(`src/lib/data/sheet/${name}`, root), JSON.stringify(data, null, 2) + '\n');
+	writeFile(new URL(`src/lib/data/innhold/${name}`, root), JSON.stringify(data, null, 2) + '\n');
 
 async function main() {
 	const envFile = new URL('.env', root);

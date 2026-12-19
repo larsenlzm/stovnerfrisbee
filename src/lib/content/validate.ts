@@ -1,6 +1,6 @@
 // Samme regler som Status-kolonnen i regnearket hadde. Tom liste betyr klar til publisering.
-import { dateLabel, sortEvents } from '../sheet/parse.ts';
-import type { SiteEvent } from '../sheet/types.ts';
+import { dateLabel, sortEvents } from './site.ts';
+import type { SiteEvent } from './site.ts';
 import type { BoardData, CourseStatusData, EventData } from './types.ts';
 import { COURSE_STATES, DESCRIPTION_MAX, EVENT_TYPES } from './types.ts';
 

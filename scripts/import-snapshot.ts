@@ -6,7 +6,7 @@ import { connect } from '../src/lib/server/db.ts';
 import { newId, publishItem, saveItem } from '../src/lib/server/content.ts';
 import { fromSiteEvent } from '../src/lib/content/import.ts';
 import type { Actor } from '../src/lib/content/workflow.ts';
-import type { BoardMember, SiteEvent } from '../src/lib/sheet/types.ts';
+import type { BoardMember, SiteEvent } from '../src/lib/content/site.ts';
 
 const root = new URL('../', import.meta.url);
 const actor: Actor = { email: 'import fra regnearket', role: 'approver' };
@@ -21,13 +21,13 @@ async function main() {
 		const [{ n }] = await db.sql('select count(*)::int as n from content_items');
 		if (Number(n) > 0) throw new Error(`Databasen har allerede ${n} elementer. Ingenting er endret.`);
 
-		const events = await readJson<SiteEvent[]>('src/lib/data/sheet/events.json');
+		const events = await readJson<SiteEvent[]>('src/lib/data/innhold/events.json');
 		for (const e of events) {
 			const item = await saveItem(db.store, 'event', newId(), fromSiteEvent(e), actor);
 			await publishItem(db.store, 'event', item.id, actor);
 		}
 
-		const board = await readJson<BoardMember[]>('src/lib/data/sheet/board.json');
+		const board = await readJson<BoardMember[]>('src/lib/data/innhold/board.json');
 		for (const [i, m] of board.entries()) {
 			const id = m.image.match(/\/styret\/([\w-]+)\.jpg$/)?.[1];
 			if (!id) throw new Error(`Fant ikke id i bildestien ${m.image}`);

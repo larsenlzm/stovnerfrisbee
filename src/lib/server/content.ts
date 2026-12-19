@@ -1,6 +1,6 @@
 // Handlinger admin utfører: lagre, sende til godkjenning, publisere og ta ned. Samler store, regler og logg.
 import type { ContentStore, Image } from './store.ts';
-import type { BoardMember, SiteEvent } from '../sheet/types.ts';
+import type { BoardMember, SiteEvent } from '../content/site.ts';
 import type { BoardData, ContentItem, ContentKind, CourseStatusData, DataOf, EventData } from '../content/types.ts';
 import { toSiteEvents, validateBoard, validateCourseStatus, validateEvent } from '../content/validate.ts';
 import { createItem, publish, reject, requestRemoval, save, unpublish, WorkflowError } from '../content/workflow.ts';
