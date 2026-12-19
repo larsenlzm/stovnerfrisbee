@@ -31,7 +31,10 @@ async function main() {
 		for (const m of site.board) {
 			const img = await db.store.getImage('board', m.id, 'published');
 			if (!img) throw new Error(`Styremedlem ${m.name} (${m.id}) mangler publisert bilde`);
-			const jpg = await sharp(img.bytes).resize(400, 400, { fit: 'cover' }).jpeg({ quality: 82 }).toBuffer();
+			// Admin lagrer allerede 400x400 jpeg. Skriv det som det er, så bildet ikke komprimeres på nytt ved hvert bygg.
+			const meta = await sharp(img.bytes).metadata();
+			const ready = meta.format === 'jpeg' && meta.width === 400 && meta.height === 400;
+			const jpg = ready ? img.bytes : await sharp(img.bytes).resize(400, 400, { fit: 'cover' }).jpeg({ quality: 82 }).toBuffer();
 			await writeFile(new URL(`${m.id}.jpg`, imageDir), jpg);
 			keep.add(`${m.id}.jpg`);
 		}
