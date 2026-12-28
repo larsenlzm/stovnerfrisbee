@@ -32,11 +32,11 @@ Bruksstatistikk med PostHog (EU, uten cookies). Mål: måle så mye som er nytti
 | `theme_toggle` | Bytte mellom lys og mørk modus | `to` (`light`/`dark`), `source` (`header`/`mobile-menu`) |
 | `mobile_menu_open` | Åpne menyen på mobil | `from_path` |
 | `ended_events_toggle` | «Vis flere»/«Vis færre» under Avsluttede på Arrangementer | `open` |
-| `disclosure_toggle` | Åpne eller lukke en sammenleggbar seksjon (For medlemmer) | `id`, `title`, `open` |
+| `disclosure_toggle` | Åpne eller lukke en sammenleggbar seksjon (For medlemmer, «Når du har spilt litt» på Ny til discgolf) | `id`, `title`, `open` |
 | `results_view` | Bytte divisjon, visning eller runde på resultatsiden | `event_title`, `division`, `view`, `round` |
 | `page_error` | Feilside vises (404 o.l.) | `status`, `path`, `referrer` |
 
-Alle hendelser har superegenskapen `theme` (`light`/`dark`), så vi ser hvor mange som bruker mørk modus. Alle lenkeklikk har `section`: nærmeste `data-track-section` (`header`, `mobile-menu`, `footer`, `hero`, `page-header`, `status-banner`), ellers id-en til seksjonens overskrift (`aria-labelledby`, f.eks. `det-skjer`, `baner`, `bli-med`).
+Alle hendelser har superegenskapen `theme` (`light`/`dark`), så vi ser hvor mange som bruker mørk modus. Alle lenkeklikk har `section`: nærmeste `data-track-section` (`header`, `mobile-menu`, `footer`, `hero`, `page-header`, `status-banner`, `toc` for «På denne siden» på Ny til discgolf), ellers id-en til seksjonens overskrift (`aria-labelledby`, f.eks. `det-skjer`, `baner`, `bli-med`).
 
 `$pageleave` (på) gir hvor langt ned folk scroller (`$prev_pageview_max_scroll_percentage`) og tid på siden. Heatmaps og web vitals er slått på i prosjektet.
 
