@@ -1,5 +1,5 @@
 // Samme regler som Status-kolonnen i regnearket hadde. Tom liste betyr klar til publisering.
-import { dateLabel, sortEvents } from './site.ts';
+import { autoDateText, sortEvents } from './site.ts';
 import type { SiteEvent } from './site.ts';
 import type { BoardData, CourseStatusData, EventData } from './types.ts';
 import { COURSE_STATES, DESCRIPTION_MAX, EVENT_TYPES } from './types.ts';
@@ -61,7 +61,7 @@ export function toSiteEvent(e: EventData): SiteEvent {
 	const dateText = e.dateText?.trim();
 	return {
 		title: e.title.trim(),
-		date: dateText || dateLabel(startDate, endDate),
+		date: dateText || autoDateText({ ...e, startDate, endDate }),
 		...(startDate ? { startDate } : {}),
 		...(endDate ? { endDate } : {}),
 		...(e.weekday !== undefined ? { weekday: e.weekday } : {}),

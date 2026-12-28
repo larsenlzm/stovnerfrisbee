@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { copyForNextYear, generateRounds, normalizeEvent, pdgaTierFromText, withPdgaTier } from './edit.ts';
+import { copyForNextYear, generateRounds, normalizeEvent, pdgaTierFromText, withoutAutoDateText, withPdgaTier } from './edit.ts';
 
 describe('skjemahjelpere', () => {
 	it('lager ukentlige runder', () => {
@@ -70,5 +70,19 @@ describe('PDGA', () => {
 		expect(withPdgaTier({ ...e, categories: ['Turnering'] }).pdgaTier).toBeUndefined();
 		// Et nivå som er satt, beholdes
 		expect(withPdgaTier({ ...e, pdgaTier: 'PDGA B-tier' }).pdgaTier).toBe('PDGA B-tier');
+	});
+});
+
+describe('datotekst', () => {
+	const e = { type: 'single' as const, title: 'X', description: 'Y', categories: ['Turnering'], startDate: '2027-05-29', endDate: '2027-05-30' };
+	it('fjerner en datotekst som bare gjentar datoene, så den følger datoene videre', () => {
+		expect(withoutAutoDateText({ ...e, dateText: '29.–30. mai 2027' }).dateText).toBeUndefined();
+		expect(withoutAutoDateText({ ...e, type: 'league', weekday: 3, startDate: '2027-04-28', endDate: '2027-06-16', dateText: 'Onsdager 28. apr – 16. jun' }).dateText).toBeUndefined();
+	});
+	it('beholder egen tekst', () => {
+		expect(withoutAutoDateText({ ...e, dateText: 'Hver torsdag 17:30–20:30' }).dateText).toBe('Hver torsdag 17:30–20:30');
+	});
+	it('skjemaet lagrer ikke en tekst som er lik den automatiske', () => {
+		expect(normalizeEvent({ ...e, dateText: '29.–30. mai 2027' }).dateText).toBeUndefined();
 	});
 });

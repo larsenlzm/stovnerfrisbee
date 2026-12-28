@@ -45,3 +45,18 @@ export function sortEvents(events: SiteEvent[]): SiteEvent[] {
 		.sort((a, b) => (a.startDate! < b.startDate! ? -1 : a.startDate! > b.startDate! ? 1 : 0));
 	return [...undated, ...dated];
 }
+
+const SHORT_MONTHS = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
+const WEEKDAYS_PLURAL = ['Søndager', 'Mandager', 'Tirsdager', 'Onsdager', 'Torsdager', 'Fredager', 'Lørdager'];
+
+// Teksten nettsiden viser når «Egen datotekst» er tom. Ligaer og ukentlige: «Onsdager 28. apr – 16. jun».
+// Samme regel som db/migrations/003_datotekst.sql.
+export function autoDateText(e: { type: string; weekday?: number; startDate?: string; endDate?: string }): string {
+	const { startDate: s, endDate: end, weekday } = e;
+	if ((e.type === 'league' || e.type === 'weekly') && weekday !== undefined && s && end && s !== end) {
+		const a = parts(s);
+		const b = parts(end);
+		return `${WEEKDAYS_PLURAL[weekday]} ${a.d}. ${SHORT_MONTHS[a.m - 1]} – ${b.d}. ${SHORT_MONTHS[b.m - 1]}`;
+	}
+	return dateLabel(s, end);
+}

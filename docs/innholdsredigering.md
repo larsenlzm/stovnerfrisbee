@@ -38,6 +38,7 @@ Det som allerede er publisert, blir stående på nettsiden mens du endrer.
 - Velg først type: **Enkeltarrangement**, **Liga** eller **Ukentlig**.
 - For en liga skriver du første dato og antall runder, så lages én runde hver uke. Du kan endre en dato eller merke en runde som **Avlyst**.
 - **PDGA** velges i nedtrekket med nivå (L, C, B eller A-tier), eller «PDGA (nivå ikke satt)». Det gir kategorien PDGA på nettsiden, så PDGA finnes ikke blant kategoriene.
+- **Egen datotekst** bør stå tom. Da lager nettsiden teksten fra datoene, for eksempel «29.–30. mai 2027» eller «Onsdager 28. apr – 16. jun» for ligaer, og teksten følger med når datoene endres. Skriv bare egen tekst når den automatiske ikke passer, for eksempel «Hver torsdag 17:30–20:30».
 - **Lenke** kan stå tom. Da viser nettsiden «Mer info kommer».
 - Beskrivelsen bør være under 140 tegn. Lengre tekst går, men admin varsler.
 - Forhåndsvisningen viser arrangementet slik det blir på nettsiden.

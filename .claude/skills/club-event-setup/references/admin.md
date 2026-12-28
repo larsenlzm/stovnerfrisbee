@@ -16,7 +16,7 @@ Read the form with a snapshot and map fields by their labels:
 | Navn | `title` |
 | Datoer | Enkeltarrangement: `dates.start` and `dates.end` (only for multi-day). Liga: first round and number of rounds, then fix single dates or mark rounds Avlyst. Ukentlig: weekday, first and last date |
 | Bane | `course` ("Stovner Discgolfpark" or "Forsheimer DiskGolfPark") |
-| Egen datotekst | only if the automatic text would be wrong, e.g. "Hver torsdag 17:30–20:30" |
+| Egen datotekst | leave empty: the site builds it from the dates ("Onsdager 28. apr – 16. jun" for leagues). Only fill in when that would be wrong, e.g. "Hver torsdag 17:30–20:30" |
 | Kort beskrivelse | `texts.sheet` (the key keeps its old name). Aim for under 140 characters |
 | Lenke | the event's main URL (DGScene for DGScene kinds, UDisc for UDisc events). Leave empty if the page doesn't exist yet: the site then shows «Mer info kommer». Never guess a URL |
 | Tekst på lenken | `sheet.link_text`, or a preset button (DGScene/UDisc). Only when Lenke is set |

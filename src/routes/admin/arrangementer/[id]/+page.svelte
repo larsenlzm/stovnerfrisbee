@@ -9,6 +9,7 @@
 	import { eventWarnings, toSiteEvent, validateEvent } from '$lib/content/validate';
 	import { generateRounds, normalizeEvent, weekdayOf } from '$lib/content/edit';
 	import { shortDate, WEEKDAYS } from '$lib/content/admin-view';
+	import { autoDateText } from '$lib/content/site';
 
 	let { data, form } = $props();
 
@@ -164,8 +165,9 @@
 						<p class="a-hint">Velg første runde, så lages rundene.</p>
 					{/if}
 				{/if}
-				<label class="a-lb">Egen datotekst <span class="a-hint">Valgfritt. F.eks. «Hver torsdag 17:30–20:30». Tom: siden lager teksten fra datoene.</span>
-					<input class="a-in" bind:value={ev.dateText} />
+				<label class="a-lb">Egen datotekst <span class="a-hint">Valgfritt. Bare når teksten fra datoene ikke passer, f.eks. «Hver torsdag 17:30–20:30».</span>
+					<input class="a-in" bind:value={ev.dateText} placeholder={autoDateText(clean) || 'Velg dato først'} />
+					{#if !ev.dateText?.trim() && autoDateText(clean)}<span class="a-hint">Nettsiden viser «{autoDateText(clean)}», og teksten følger datoene.</span>{/if}
 				</label>
 			</section>
 
@@ -253,7 +255,7 @@
 					<summary class="cursor-pointer font-bold">Historikk</summary>
 					<ul class="text-[14px] text-[#5A615B]">
 						{#each data.history as h, i (i)}
-							<li>{new Date(h.at).toLocaleString('nb-NO', { dateStyle: 'short', timeStyle: 'short' })}: {h.actor} · {({ create: 'opprettet', save: 'lagret', submit: 'sendte til godkjenning', publish: 'publiserte', unpublish: 'tok ned', reject: 'sendte tilbake', request_removal: 'ba om å ta ned', pdga_tier: 'satte PDGA-nivå' } as Record<string, string>)[h.action] ?? h.action}</li>
+							<li>{new Date(h.at).toLocaleString('nb-NO', { dateStyle: 'short', timeStyle: 'short' })}: {h.actor} · {({ create: 'opprettet', save: 'lagret', submit: 'sendte til godkjenning', publish: 'publiserte', unpublish: 'tok ned', reject: 'sendte tilbake', request_removal: 'ba om å ta ned', pdga_tier: 'satte PDGA-nivå', date_text: 'lot datoteksten følge datoene' } as Record<string, string>)[h.action] ?? h.action}</li>
 						{/each}
 					</ul>
 				</details>

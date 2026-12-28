@@ -1,6 +1,7 @@
 // Hjelpere for skjemaet: rydde input, lage ligarunder og kopiere til neste sesong.
 import type { EventData, EventRound, EventType } from './types.ts';
 import { CATEGORIES, EVENT_TYPES, PDGA_TIERS } from './types.ts';
+import { autoDateText } from './site.ts';
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const opt = (v: unknown) => str(v) || undefined;
@@ -42,6 +43,14 @@ export function withPdgaTier(e: EventData): EventData {
 	return { ...e, pdgaTier: pdgaTierFromText(e.description) ?? 'PDGA' };
 }
 
+// En datotekst som er lik den nettsiden lager selv, gjør bare at teksten ikke følger datoene. Den fjernes.
+// Samme regel som db/migrations/003_datotekst.sql.
+export function withoutAutoDateText(e: EventData): EventData {
+	if (!e.dateText || e.dateText.trim() !== autoDateText(e)) return e;
+	const { dateText: _d, ...rest } = e;
+	return rest;
+}
+
 // Tar det skjemaet sender (JSON) og gir gyldig form på dataene. Reglene sjekkes etterpå av validateEvent.
 export function normalizeEvent(raw: unknown): EventData {
 	const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
@@ -60,7 +69,7 @@ export function normalizeEvent(raw: unknown): EventData {
 	const link = opt(r.link);
 	const pdgaTier = (PDGA_TIERS as readonly string[]).includes(str(r.pdgaTier)) ? str(r.pdgaTier) : undefined;
 	const categories = Array.isArray(r.categories) ? r.categories.map(str).filter(Boolean) : [];
-	return {
+	return withoutAutoDateText({
 		type,
 		title: str(r.title),
 		...(opt(r.course) ? { course: opt(r.course) } : {}),
@@ -76,7 +85,7 @@ export function normalizeEvent(raw: unknown): EventData {
 
 		...(r.showOnFrontpage ? { showOnFrontpage: true } : {}),
 		...(rounds?.length ? { rounds } : {})
-	};
+	});
 }
 
 // Samme oppsett neste år: datoer flyttes 52 uker (samme ukedag), årstall i tittelen oppdateres,

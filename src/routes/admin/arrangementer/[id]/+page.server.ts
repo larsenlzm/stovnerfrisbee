@@ -2,7 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { getStore, requireActor } from '$lib/server/admin';
 import { publishItem, rejectItem, requestRemovalOf, saveItem, unpublishItem, WorkflowError } from '$lib/server/content';
 import { deployMessage, triggerDeploy } from '$lib/server/deploy';
-import { copyForNextYear, normalizeEvent, withPdgaTier } from '$lib/content/edit';
+import { copyForNextYear, normalizeEvent, withoutAutoDateText, withPdgaTier } from '$lib/content/edit';
 import { eventWarnings, validateEvent } from '$lib/content/validate';
 import { statusBadge } from '$lib/content/admin-view';
 import type { EventData } from '$lib/content/types';
@@ -16,7 +16,7 @@ export const load = async ({ params }) => {
 	if (!item) error(404, 'Fant ikke arrangementet');
 	return {
 		id: item.id,
-		data: withPdgaTier(item.data),
+		data: withoutAutoDateText(withPdgaTier(item.data)),
 		status: item.status,
 		badge: statusBadge(item),
 		published: item.published !== null,
