@@ -128,7 +128,7 @@ Gjenopprett til en ny branch først, sjekk innholdet, og bytt så.
 
 ### Tidligere: Google-regnearket
 
-Fram til 19. desember 2026 ble innholdet redigert i Google-regnearket «Stovner Frisbee – nettsideinnhold» og hentet med en tjenestekonto. Innholdet ble flyttet til databasen samme dag. Koden for regnearket, Apps Script, deploy hooken for arket og variablene `GOOGLE_SERVICE_ACCOUNT_JSON` og `CONTENT_SHEET_ID` er fjernet. Arket brukes ikke lenger, og endringer der kommer ikke på nettsiden.
+Fram til 19. desember 2026 ble innholdet redigert i Google-regnearket «Stovner Frisbee – nettsideinnhold» og hentet med en tjenestekonto. Innholdet ble flyttet til databasen samme dag. Koden for regnearket, Apps Script, deploy hooken for arket og variablene `GOOGLE_SERVICE_ACCOUNT_JSON` og `CONTENT_SHEET_ID` er fjernet. Drive-mappen «stovnerfrisbee.no admin» med arket og styrebildene, og tjenestekontoen, ble slettet 28. desember 2026.
 
 ### Når noe går galt
 
